@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELEMENTAL LAB - Cyber Periodic System & Chemical Sandbox</title>
+  
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Top Application Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(90 12 12)" fill="none" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">ELEMENTAL LAB</div>
+        <span class="brand-sub">Periodic System & Chemical Sandbox</span>
+      </div>
+    </div>
+
+    <!-- Navigation View Switcher Tabs -->
+    <nav class="view-nav" aria-label="Main Navigation">
+      <button class="nav-tab-btn active" data-tab="grid" title="Periodic Grid (1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Periodic Grid</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="3d" title="3D Helix (2)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <span>3D Helix</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="atom" title="Bohr Orbitals (3)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle></svg>
+        <span>Bohr Orbitals</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="lab" title="Alchemist Lab (4)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.69 19.3A2 2 0 0 0 6.44 22h11.12a2 2 0 0 0 1.75-2.7L14 9.31V2"></path><line x1="8.5" y1="2" x2="15.5" y2="2"></line><line x1="14" y1="9.3" x2="10" y2="9.3"></line></svg>
+        <span>Alchemist Lab</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="quiz" title="Element Detective (5)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Detective Quiz</span>
+      </button>
+    </nav>
+
+    <!-- Header Actions Right -->
+    <div class="header-actions">
+      <!-- Search Input -->
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="global-search" placeholder="Search (Press /)..." autocomplete="off" spellcheck="false">
+        <button id="search-clear" class="search-clear" title="Clear search">×</button>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button id="btn-sound-toggle" class="icon-btn" title="Toggle Sound (M)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button id="btn-theme-toggle" class="icon-btn" title="Cycle Theme (T)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+
+      <!-- Shortcuts / Help -->
+      <button id="btn-help" class="icon-btn" title="Keyboard Shortcuts (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="app-main">
+
+    <!-- ===================================================================
+         VIEW 1: PERIODIC TABLE GRID
+         =================================================================== -->
+    <section id="view-grid" class="view-section active">
+      <!-- Category Filter Bar -->
+      <div class="grid-controls-bar">
+        <div class="filter-group">
+          <span class="control-label">Categories:</span>
+          <div class="category-chips" id="category-chips">
+            <button class="cat-chip active" data-category="all">
+              <span class="cat-dot" style="--chip-color: #00f3ff;"></span>All
+            </button>
+            <button class="cat-chip" data-category="alkali metal">
+              <span class="cat-dot" style="--chip-color: var(--cat-alkali);"></span>Alkali
+            </button>
+            <button class="cat-chip" data-category="alkaline earth">
+              <span class="cat-dot" style="--chip-color: var(--cat-alkaline);"></span>Alkaline Earth
+            </button>
+            <button class="cat-chip" data-category="transition metal">
+              <span class="cat-dot" style="--chip-color: var(--cat-transition);"></span>Transition
+            </button>
+            <button class="cat-chip" data-category="post-transition">
+              <span class="cat-dot" style="--chip-color: var(--cat-post-transition);"></span>Post-Transition
+            </button>
+            <button class="cat-chip" data-category="metalloid">
+              <span class="cat-dot" style="--chip-color: var(--cat-metalloid);"></span>Metalloid
+            </button>
+            <button class="cat-chip" data-category="nonmetal">
+              <span class="cat-dot" style="--chip-color: var(--cat-nonmetal);"></span>Nonmetal
+            </button>
+            <button class="cat-chip" data-category="noble gas">
+              <span class="cat-dot" style="--chip-color: var(--cat-noble);"></span>Noble Gas
+            </button>
+            <button class="cat-chip" data-category="lanthanide">
+              <span class="cat-dot" style="--chip-color: var(--cat-lanthanide);"></span>Lanthanide
+            </button>
+            <button class="cat-chip" data-category="actinide">
+              <span class="cat-dot" style="--chip-color: var(--cat-actinide);"></span>Actinide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Controls: Heatmap & Temperature Scrubber -->
+      <div class="secondary-controls-bar">
+        <!-- Property Heatmap Dropdown -->
+        <div class="heatmap-controls">
+          <span class="control-label">Heatmap:</span>
+          <select id="heatmap-select" class="custom-select">
+            <option value="none">None (Standard)</option>
+            <option value="electronegativity">Electronegativity (Pauling)</option>
+            <option value="mass">Atomic Mass (u)</option>
+            <option value="density">Density (g/cm³)</option>
+            <option value="melt">Melting Point (K)</option>
+            <option value="boil">Boiling Point (K)</option>
+            <option value="discovery">Discovery Year</option>
+          </select>
+
+          <!-- Heatmap Legend -->
+          <div id="heatmap-legend" class="heatmap-legend">
+            <span id="legend-min" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">0</span>
+            <div class="legend-bar"></div>
+            <span id="legend-max" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">100</span>
+          </div>
+        </div>
+
+        <!-- Temperature Scrubber (0K - 6000K) -->
+        <div class="temp-scrubber">
+          <span class="control-label">Temperature:</span>
+          <span id="temp-readout" class="temp-readout">298 K (+25 °C)</span>
+          <input type="range" id="temp-slider" class="temp-slider" min="0" max="6000" step="10" value="298">
+          
+          <div class="temp-presets">
+            <button class="temp-preset-btn" data-k="0" title="Absolute Zero (0 K)">0K</button>
+            <button class="temp-preset-btn" data-k="77" title="Liquid Nitrogen (77 K)">77K</button>
+            <button class="temp-preset-btn" data-k="298" title="Room Temp (298 K)">298K</button>
+            <button class="temp-preset-btn" data-k="373" title="Boiling Water (373 K)">373K</button>
+            <button class="temp-preset-btn" data-k="1800" title="Molten Iron (1800 K)">1800K</button>
+            <button class="temp-preset-btn" data-k="5778" title="Sun's Surface (5778 K)">5778K</button>
+          </div>
+
+          <!-- Phase Count Badges -->
+          <div class="phase-counts">
+            <span class="phase-tag phase-solid"><span class="dot"></span>Solid: <strong id="cnt-solid">-</strong></span>
+            <span class="phase-tag phase-liquid"><span class="dot"></span>Liquid: <strong id="cnt-liquid">-</strong></span>
+            <span class="phase-tag phase-gas"><span class="dot"></span>Gas: <strong id="cnt-gas">-</strong></span>
+            <span class="phase-tag phase-unknown"><span class="dot"></span>Unknown: <strong id="cnt-unknown">-</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Container Wrapper -->
+      <div class="grid-container-wrapper" id="periodic-table-grid-container">
+        <!-- Rendered by table.js -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: 3D SPIRAL / CYLINDER VIEW
+         =================================================================== -->
+    <section id="view-3d" class="view-section">
+      <canvas id="canvas-3d"></canvas>
+
+      <!-- 3D HUD Overlay -->
+      <div class="hud-overlay">
+        <div class="hud-top">
+          <div class="hud-card">
+            <div style="font-weight: 700; font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 2px;">TELLURIC HELIX 3D</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Orbit: Drag | Zoom: Wheel | Inspect: Click</div>
+          </div>
+
+          <div class="hud-controls-group">
+            <select id="select-3d-mode" class="custom-select">
+              <option value="spiral">Telluric Spiral Helix</option>
+              <option value="cylinder">Periodic Cylinder Rings</option>
+            </select>
+            <button id="btn-3d-autorotate" class="hud-btn active">Auto-Rotate</button>
+            <button id="btn-3d-reset" class="hud-btn">Reset View</button>
+          </div>
+        </div>
+
+        <!-- Hover info popup -->
+        <div id="hud-hover-info" class="hud-card hud-hover-info hidden">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: BOHR ATOMIC ORBITAL SIMULATOR
+         =================================================================== -->
+    <section id="view-atom" class="view-section">
+      <div class="atom-top-bar glass-panel" style="padding: 0.75rem 1.25rem;">
+        <div class="atom-element-select-box">
+          <span class="control-label">Target Element:</span>
+          <select id="select-atom-element" class="custom-select" style="min-width: 220px;">
+            <!-- Populated from elements -->
+          </select>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <button id="btn-atom-play" class="btn-secondary">Pause</button>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="control-label">Speed:</span>
+            <input type="range" id="slider-atom-speed" min="0.2" max="3.0" step="0.1" value="1.0" class="temp-slider" style="width: 100px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="atom-sim-workspace">
+        <!-- Canvas Stage -->
+        <div class="atom-canvas-stage">
+          <canvas id="canvas-atom"></canvas>
+          <div class="atom-stage-overlay">
+            <span style="font-size: 0.75rem; color: var(--text-muted); background: rgba(0,0,0,0.5); padding: 4px 8px; border-radius: 4px;">
+              Hover orbits for principal energy level details
+            </span>
+          </div>
+        </div>
+
+        <!-- Side Stats & Electron Shell Information -->
+        <div class="atom-info-panel">
+          <div class="atom-header-card glass-panel">
+            <div id="atom-symbol" class="atom-big-symbol">C</div>
+            <div>
+              <div id="atom-name" style="font-size: 1.25rem; font-weight: 800;">Carbon (Z = 6)</div>
+              <div id="atom-category" class="drawer-cat-badge">Reactive Nonmetal</div>
+            </div>
+          </div>
+
+          <!-- Nucleus Properties -->
+          <div class="glass-panel" style="padding: 1rem;">
+            <div class="drawer-section-title">Nucleus Composition</div>
+            <div class="props-grid">
+              <div class="prop-card">
+                <div class="label">Protons (p⁺)</div>
+                <div class="val" id="atom-protons">6</div>
+              </div>
+              <div class="prop-card">
+                <div class="label">Neutrons (n⁰)</div>
+                <div class="val" id="atom-neutrons">6</div>
+              </div>
+              <div class="prop-card" style="grid-column: span 2;">
+                <div class="label">Standard Mass</div>
+                <div class="val" id="atom-mass">12.011 u</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Electron Shells Occupancy -->
+          <div class="glass-panel" style="padding: 1rem; flex: 1;">
+            <div class="drawer-section-title">Electron Shells (n = 1..7)</div>
+            <table class="shells-table">
+              <thead>
+                <tr>
+                  <th>Shell</th>
+                  <th>Electrons</th>
+                  <th>Capacity (2n²)</th>
+                  <th>Occupancy</th>
+                </tr>
+              </thead>
+              <tbody id="atom-shells-tbody">
+                <!-- Dynamically generated -->
+              </tbody>
+            </table>
+
+            <div style="margin-top: 1rem;">
+              <div class="drawer-section-title">Configuration Notation</div>
+              <div id="atom-electron-config" class="electron-config-box">1s² 2s² 2p²</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: ALCHEMIST LAB WORKBENCH
+         =================================================================== -->
+    <section id="view-lab" class="view-section">
+      <div class="lab-workbench-grid">
+        
+        <!-- Left: Reactant Shelf -->
+        <div class="reactant-shelf glass-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="drawer-section-title" style="margin: 0;">Reactant Palette</span>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">118 Stock</span>
+          </div>
+
+          <div class="shelf-search">
+            <input type="text" id="shelf-search-input" placeholder="Search element to add..." autocomplete="off">
+          </div>
+
+          <div class="shelf-elements-grid" id="shelf-elements-grid">
+            <!-- Populated by lab.js -->
+          </div>
+        </div>
+
+        <!-- Center: Reaction Crucible -->
+        <div class="crucible-panel glass-panel">
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="drawer-section-title" style="margin: 0;">Synthesis Crucible</span>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Combine elements in exact stoichiometric proportions</div>
+            </div>
+            <button id="btn-lab-hint" class="btn-secondary" style="font-size: 0.75rem;">Get Recipe Hint</button>
+          </div>
+
+          <!-- Interactive Beaker -->
+          <div class="crucible-visual">
+            <div class="beaker-container">
+              <div class="beaker-liquid" id="beaker-liquid">
+                <div class="beaker-liquid-surface"></div>
+                <div class="beaker-bubbles" id="beaker-bubbles"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inside Beaker Reactants Tray -->
+          <div style="width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="control-label">Crucible Reactants:</span>
+              <button id="btn-clear-beaker" class="btn-secondary" style="font-size: 0.7rem; padding: 2px 6px;">Clear</button>
+            </div>
+            <div class="crucible-reactants-tray" id="crucible-reactants-tray">
+              <!-- Reactant chips -->
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="crucible-actions">
+            <button id="btn-synthesize" class="btn-primary-action" disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              <span>Synthesize Compound</span>
+            </button>
+          </div>
+
+          <!-- Reaction Log / Terminal -->
+          <div class="reaction-log" id="reaction-log">
+            [STANDBY] Crucible ready. Add reactants from the palette to synthesize.
+          </div>
+        </div>
+
+        <!-- Right: The Molecule Codex -->
+        <div class="codex-panel glass-panel">
+          <div class="codex-header">
+            <div>
+              <span class="drawer-section-title" style="margin: 0;">The Molecule Codex</span>
+              <div class="control-label" style="margin-top: 2px;">Synthesized Compounds</div>
+            </div>
+            <span id="codex-stats" style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan);">0 / 42 (0%)</span>
+          </div>
+
+          <div class="codex-progress-bar">
+            <div class="codex-progress-fill" id="codex-progress-fill"></div>
+          </div>
+
+          <div class="codex-filter-tabs" id="codex-filter-tabs">
+            <button class="codex-tab active" data-rarity="all">All</button>
+            <button class="codex-tab" data-rarity="common">Common</button>
+            <button class="codex-tab" data-rarity="rare">Rare</button>
+            <button class="codex-tab" data-rarity="legendary">Legendary</button>
+            <button class="codex-tab" data-rarity="exotic">Exotic</button>
+          </div>
+
+          <div class="codex-list" id="codex-list">
+            <!-- Populated by lab.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: ELEMENT DETECTIVE QUIZ ARENA
+         =================================================================== -->
+    <section id="view-quiz" class="view-section">
+      <div class="quiz-arena-box glass-panel">
+        
+        <!-- Header -->
+        <div class="quiz-header-bar">
+          <div>
+            <div style="font-weight: 800; font-size: 1.25rem; color: #fff;">ELEMENT DETECTIVE</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Deduce mystery elements from progressive scientific clues</div>
+          </div>
+          <div class="quiz-stats">
+            <div id="quiz-streak" class="streak-counter">Streak: 0 (1x)</div>
+            <div id="quiz-score" class="score-counter">Score: 0</div>
+            <div style="color: var(--text-muted); font-size: 0.8rem; display: flex; align-items: center; gap: 4px;">High: <strong id="quiz-highscore" style="color: var(--accent-cyan);">0</strong></div>
+          </div>
+        </div>
+
+        <!-- Timer bar -->
+        <div class="quiz-timer-bar">
+          <div class="quiz-timer-fill" id="quiz-timer-fill"></div>
+        </div>
+
+        <!-- Clue Cards Area -->
+        <div class="clue-deck" id="clue-deck">
+          <!-- Populated by quiz.js -->
+        </div>
+
+        <div class="clue-actions">
+          <button id="btn-reveal-clue" class="btn-secondary">Request Next Clue (-200 pts)</button>
+        </div>
+
+        <!-- 4 Multiple Choice Buttons -->
+        <div class="quiz-choices-grid" id="quiz-choices-grid">
+          <!-- Populated by quiz.js -->
+        </div>
+
+        <!-- Result / Explanation Banner -->
+        <div class="quiz-result-banner" id="quiz-result-banner">
+          <!-- Populated on answer -->
+        </div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button id="btn-next-case" class="btn-primary-action" style="display: none; padding: 0.6rem 1.25rem;">
+            <span>Next Case File</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       SLIDE-OVER ELEMENT DETAIL DRAWER
+       =================================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="element-drawer" id="element-drawer" aria-label="Element Detail Drawer">
+    <div class="drawer-header">
+      <span class="control-label">Element Dossier</span>
+      <button class="drawer-close-btn" id="btn-drawer-close" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Hero -->
+      <div class="drawer-hero">
+        <div class="drawer-symbol-badge" id="drawer-symbol-badge">
+          <span class="d-num" id="drawer-number">1</span>
+          <span class="d-sym" id="drawer-symbol">H</span>
+        </div>
+        <div class="drawer-title-info">
+          <div class="drawer-name" id="drawer-name">Hydrogen</div>
+          <span class="drawer-cat-badge" id="drawer-category">Diatomic Nonmetal</span>
+          <span style="font-size: 0.75rem; color: var(--text-muted);" id="drawer-discovery">Discovered 1766</span>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="drawer-quick-actions">
+        <button id="btn-drawer-audio" class="drawer-quick-btn" title="Play Element Frequency">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span>Tone</span>
+        </button>
+        <button id="btn-drawer-3d" class="drawer-quick-btn" title="Inspect in 3D Helix">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          <span>3D Helix</span>
+        </button>
+        <button id="btn-drawer-bohr" class="drawer-quick-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle></svg>
+          <span>Bohr</span>
+        </button>
+        <button id="btn-drawer-lab" class="drawer-quick-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.69 19.3A2 2 0 0 0 6.44 22h11.12a2 2 0 0 0 1.75-2.7L14 9.31V2"></path></svg>
+          <span>Add to Lab</span>
+        </button>
+      </div>
+
+      <!-- Physical Properties Grid -->
+      <div>
+        <div class="drawer-section-title">Physical & Chemical Properties</div>
+        <div class="props-grid">
+          <div class="prop-card">
+            <div class="label">Atomic Mass</div>
+            <div class="val" id="drawer-mass">1.008 u</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">Electronegativity</div>
+            <div class="val" id="drawer-electronegativity">2.20</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">Density</div>
+            <div class="val" id="drawer-density">0.000089 g/cm³</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">Phase (298K)</div>
+            <div class="val" id="drawer-phase">Gas</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">Melting Point</div>
+            <div class="val" id="drawer-melt">14.0 K</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">Boiling Point</div>
+            <div class="val" id="drawer-boil">20.3 K</div>
+          </div>
+          <div class="prop-card" style="grid-column: span 2;">
+            <div class="label">Electron Configuration</div>
+            <div class="val" id="drawer-config">1s¹</div>
+          </div>
+          <div class="prop-card" style="grid-column: span 2;">
+            <div class="label">Periodic Coordinate</div>
+            <div class="val" id="drawer-block">s-block (Period 1, Group 1)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Everyday Uses -->
+      <div>
+        <div class="drawer-section-title">Everyday Uses & Applications</div>
+        <div class="info-text-box" id="drawer-uses">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Fun Facts / Lore -->
+      <div>
+        <div class="drawer-section-title">Chemical Lore & Trivia</div>
+        <div class="info-text-box" id="drawer-trivia">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div>
+        <div class="drawer-section-title">Scientific Summary</div>
+        <div class="info-text-box" id="drawer-summary" style="font-size: 0.8rem;">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================
+       SYNTHESIS CELEBRATION MODAL
+       =================================================================== -->
+  <div class="modal-overlay" id="synthesis-modal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+        <div>
+          <span id="synth-modal-rarity" class="rarity-badge rarity-common">Common</span>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Molecule Synthesized!</div>
+        </div>
+        <button id="synth-modal-close" class="drawer-close-btn">×</button>
+      </div>
+
+      <div style="text-align: center; margin: 1.5rem 0;">
+        <div id="synth-modal-formula" style="font-family: var(--font-mono); font-size: 2.4rem; font-weight: 800; color: var(--accent-cyan); text-shadow: 0 0 20px rgba(0,243,255,0.6);">
+          H2O
+        </div>
+        <div id="synth-modal-name" style="font-size: 1.3rem; font-weight: 700; margin-top: 0.25rem;">
+          Water
+        </div>
+        <div id="synth-modal-recipe" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">
+          2 × H + 1 × O
+        </div>
+      </div>
+
+      <div id="synth-modal-msg" class="info-text-box" style="margin-bottom: 1.25rem; font-size: 0.85rem;">
+        A sharp POP as hydrogen combusts in oxygen!
+      </div>
+
+      <button onclick="document.getElementById('synthesis-modal').classList.remove('open')" class="btn-primary-action" style="width: 100%;">
+        Add to Molecule Codex
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       KEYBOARD SHORTCUTS MODAL
+       =================================================================== -->
+  <div class="modal-overlay" id="shortcuts-modal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <div style="font-size: 1.1rem; font-weight: 800;">Keyboard Shortcuts & Controls</div>
+        <button id="shortcuts-modal-close" class="drawer-close-btn">×</button>
+      </div>
+
+      <table class="shells-table" style="font-size: 0.85rem;">
+        <tbody>
+          <tr><td><kbd class="choice-key">1</kbd></td><td>Switch to Periodic Table Grid</td></tr>
+          <tr><td><kbd class="choice-key">2</kbd></td><td>Switch to 3D Telluric Helix View</td></tr>
+          <tr><td><kbd class="choice-key">3</kbd></td><td>Switch to Bohr Atomic Orbitals</td></tr>
+          <tr><td><kbd class="choice-key">4</kbd></td><td>Switch to Alchemist Lab Workbench</td></tr>
+          <tr><td><kbd class="choice-key">5</kbd></td><td>Switch to Element Detective Quiz</td></tr>
+          <tr><td><kbd class="choice-key">/</kbd></td><td>Focus Global Search</td></tr>
+          <tr><td><kbd class="choice-key">T</kbd></td><td>Cycle Color Theme (Cyber / Light / Synth)</td></tr>
+          <tr><td><kbd class="choice-key">M</kbd></td><td>Toggle Polyphonic Sound Audio</td></tr>
+          <tr><td><kbd class="choice-key">A, B, C, D</kbd></td><td>Answer Quiz Options</td></tr>
+          <tr><td><kbd class="choice-key">Esc</kbd></td><td>Close Drawer or Modals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/atom.js"></script>
+  <script src="js/view3d.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
