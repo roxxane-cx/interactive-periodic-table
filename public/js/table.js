@@ -73,6 +73,95 @@ class PeriodicTable {
         window.soundSynth?.playClick();
       });
     }
+
+    // Quick scatter and compare modal buttons
+    const btnQuickScatter = document.getElementById('btn-quick-scatter');
+    if (btnQuickScatter) {
+      btnQuickScatter.addEventListener('click', () => {
+        window.app?.openScatterPlot();
+      });
+    }
+
+    const btnQuickCompare = document.getElementById('btn-quick-compare');
+    if (btnQuickCompare) {
+      btnQuickCompare.addEventListener('click', () => {
+        window.app?.openCompareModal();
+      });
+    }
+
+    this.initSpatialNav();
+  }
+
+  initSpatialNav() {
+    this.currentFocusedZ = 1;
+    window.addEventListener('keydown', (e) => {
+      // Only process arrow keys if active tab is grid and no input/modal is focused
+      if (window.app?.activeTab !== 'grid') return;
+      if (document.querySelector('.modal-overlay.open')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(e.key)) {
+        if (e.key === 'Enter') {
+          const el = this.elementsMap.get(this.currentFocusedZ);
+          if (el) window.app?.openDrawer(el);
+          return;
+        }
+
+        e.preventDefault();
+        this.moveSpatialFocus(e.key);
+      }
+    });
+  }
+
+  moveSpatialFocus(direction) {
+    const currentCard = document.getElementById(`el-card-${this.currentFocusedZ}`);
+    if (!currentCard) {
+      this.setSpatialFocus(1);
+      return;
+    }
+
+    const row = parseInt(currentCard.dataset.row, 10);
+    const col = parseInt(currentCard.dataset.col, 10);
+
+    let targetCard = null;
+    let dr = 0, dc = 0;
+    if (direction === 'ArrowUp') dr = -1;
+    if (direction === 'ArrowDown') dr = 1;
+    if (direction === 'ArrowLeft') dc = -1;
+    if (direction === 'ArrowRight') dc = 1;
+
+    // Scan in direction for nearest card
+    let r = row + dr;
+    let c = col + dc;
+    while (r >= 1 && r <= 7 && c >= 1 && c <= 18) {
+      const candidate = document.querySelector(`.element-card[data-row="${r}"][data-col="${c}"]`);
+      if (candidate) {
+        targetCard = candidate;
+        break;
+      }
+      r += dr;
+      c += dc;
+    }
+
+    if (targetCard) {
+      const z = parseInt(targetCard.id.replace('el-card-', ''), 10);
+      this.setSpatialFocus(z);
+    } else if (direction === 'ArrowRight' && this.currentFocusedZ < 118) {
+      this.setSpatialFocus(this.currentFocusedZ + 1);
+    } else if (direction === 'ArrowLeft' && this.currentFocusedZ > 1) {
+      this.setSpatialFocus(this.currentFocusedZ - 1);
+    }
+  }
+
+  setSpatialFocus(z) {
+    document.querySelectorAll('.element-card.spatial-focus').forEach(c => c.classList.remove('spatial-focus'));
+    this.currentFocusedZ = z;
+    const card = document.getElementById(`el-card-${z}`);
+    if (card) {
+      card.classList.add('spatial-focus');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      window.soundSynth?.playElement(z);
+    }
   }
 
   updateTemperature(k) {
@@ -241,6 +330,31 @@ class PeriodicTable {
       else if (type === 'melt') val = parseFloat(el.melting_point ?? el.meltingPoint);
       else if (type === 'boil') val = parseFloat(el.boiling_point ?? el.boilingPoint);
       else if (type === 'discovery') val = parseFloat(el.year_discovered ?? el.discovery_year ?? el.year);
+      else if (type === 'radius') {
+        val = parseFloat(el.atomicRadius ?? el.atomic_radius ?? el.radius);
+        if (isNaN(val)) {
+          // Fallback periodic trend approximation
+          const p = parseInt(el.period || 1, 10);
+          const g = parseInt(el.group || 1, 10);
+          val = 30 + p * 30 - (g > 1 ? (g - 1) * 6 : 0);
+        }
+      } else if (type === 'covalent_radius') {
+        val = parseFloat(el.covalentRadius ?? el.covalent_radius);
+        if (isNaN(val)) {
+          const p = parseInt(el.period || 1, 10);
+          val = 25 + p * 22;
+        }
+      } else if (type === 'ionization') {
+        val = parseFloat(el.firstIonizationEnergy ?? el.first_ionization_energy ?? el.ionization_energy);
+        if (isNaN(val)) {
+          const p = parseInt(el.period || 1, 10);
+          const g = parseInt(el.group || 1, 10);
+          val = 380 + g * 85 - p * 35;
+        }
+      } else if (type === 'electron_affinity') {
+        val = parseFloat(el.electronAffinity ?? el.electron_affinity);
+        if (isNaN(val) && el.group === 17) val = 300;
+      }
 
       if (val !== null && !isNaN(val)) {
         values.set(z, val);
@@ -440,6 +554,9 @@ class PeriodicTable {
     const card = document.createElement('div');
     card.className = 'element-card';
     card.id = `el-card-${z}`;
+    card.dataset.row = String(row);
+    card.dataset.col = String(col);
+    card.tabIndex = 0;
     card.style.gridRow = String(row);
     card.style.gridColumn = String(col);
     card.style.setProperty('--cat-color', catColor);
@@ -469,6 +586,426 @@ class PeriodicTable {
     document.querySelectorAll('.cat-chip').forEach(c => {
       if (c.dataset.category.toLowerCase().includes(seriesName)) c.classList.add('active');
       else c.classList.remove('active');
+    });
+  }
+
+  // ===================================================================
+  // 2D PROPERTY VS ATOMIC NUMBER (Z) SCATTER PLOT
+  // ===================================================================
+  initScatterPlot() {
+    const canvas = document.getElementById('canvas-trend-plot');
+    const selectProp = document.getElementById('select-scatter-property');
+    const hoverInfo = document.getElementById('trend-plot-hover-info');
+    if (!canvas || !selectProp) return;
+
+    this.scatterCanvas = canvas;
+    this.scatterCtx = canvas.getContext('2d');
+    this.scatterProp = selectProp.value;
+    this.scatterHoveredZ = null;
+
+    selectProp.addEventListener('change', (e) => {
+      this.scatterProp = e.target.value;
+      window.soundSynth?.playClick();
+      this.renderScatterPlot();
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      this.checkScatterHover(mx, my);
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      this.scatterHoveredZ = null;
+      if (hoverInfo) hoverInfo.style.display = 'none';
+      this.renderScatterPlot();
+    });
+
+    canvas.addEventListener('click', () => {
+      if (this.scatterHoveredZ) {
+        const el = this.elementsMap.get(this.scatterHoveredZ);
+        if (el && window.app) {
+          window.soundSynth?.playClick();
+          window.app.openDrawer(el);
+        }
+      }
+    });
+
+    this.renderScatterPlot();
+  }
+
+  checkScatterHover(mx, my) {
+    if (!this.scatterPoints || !this.scatterPoints.length) return;
+    const hoverInfo = document.getElementById('trend-plot-hover-info');
+
+    let closest = null;
+    let minDist = 18;
+
+    for (const pt of this.scatterPoints) {
+      const d = Math.hypot(mx - pt.x, my - pt.y);
+      if (d < minDist) {
+        minDist = d;
+        closest = pt;
+      }
+    }
+
+    if (closest) {
+      this.scatterHoveredZ = closest.z;
+      this.scatterCanvas.style.cursor = 'pointer';
+      if (hoverInfo) {
+        hoverInfo.style.display = 'block';
+        hoverInfo.style.left = `${Math.min(this.scatterCanvas.width - 150, closest.x + 12)}px`;
+        hoverInfo.style.top = `${Math.max(10, closest.y - 35)}px`;
+        hoverInfo.innerHTML = `<strong>#${closest.z} ${closest.symbol}</strong> (${closest.name})<br><span style="color: var(--accent-cyan);">${closest.val.toFixed(2)}</span>`;
+      }
+    } else {
+      this.scatterHoveredZ = null;
+      this.scatterCanvas.style.cursor = 'default';
+      if (hoverInfo) hoverInfo.style.display = 'none';
+    }
+
+    this.renderScatterPlot();
+  }
+
+  getScatterVal(el, prop) {
+    if (!el) return null;
+    let v = null;
+    if (prop === 'electronegativity') v = parseFloat(el.electronegativity ?? el.electronegativity_pauling);
+    else if (prop === 'firstIonizationEnergy') {
+      v = parseFloat(el.firstIonizationEnergy ?? el.first_ionization_energy ?? el.ionization_energy);
+      if (isNaN(v)) {
+        const p = parseInt(el.period || 1, 10);
+        const g = parseInt(el.group || 1, 10);
+        v = 400 + g * 85 - p * 35;
+      }
+    } else if (prop === 'atomicRadius') {
+      v = parseFloat(el.atomicRadius ?? el.atomic_radius ?? el.radius);
+      if (isNaN(v)) {
+        const p = parseInt(el.period || 1, 10);
+        const g = parseInt(el.group || 1, 10);
+        v = 30 + p * 30 - (g > 1 ? (g - 1) * 6 : 0);
+      }
+    } else if (prop === 'electronAffinity') {
+      v = parseFloat(el.electronAffinity ?? el.electron_affinity);
+      if (isNaN(v) && el.group === 17) v = 300;
+    } else if (prop === 'density') v = parseFloat(el.density);
+    else if (prop === 'meltingPoint') v = parseFloat(el.meltingPoint ?? el.melting_point);
+    else if (prop === 'boilingPoint') v = parseFloat(el.boilingPoint ?? el.boiling_point);
+    else if (prop === 'atomicMass') v = parseFloat(el.atomicMass ?? el.atomic_mass ?? el.mass);
+    return (v !== null && !isNaN(v)) ? v : null;
+  }
+
+  renderScatterPlot() {
+    if (!this.scatterCtx || !this.scatterCanvas) return;
+    const ctx = this.scatterCtx;
+    const w = this.scatterCanvas.width;
+    const h = this.scatterCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const padLeft = 55;
+    const padRight = 25;
+    const padTop = 25;
+    const padBottom = 40;
+    const plotW = w - padLeft - padRight;
+    const plotH = h - padTop - padBottom;
+
+    // Period bands
+    const periods = [
+      { start: 1, end: 2, num: 1 },
+      { start: 3, end: 10, num: 2 },
+      { start: 11, end: 18, num: 3 },
+      { start: 19, end: 36, num: 4 },
+      { start: 37, end: 54, num: 5 },
+      { start: 55, end: 86, num: 6 },
+      { start: 87, end: 118, num: 7 }
+    ];
+
+    periods.forEach((prd, idx) => {
+      const x1 = padLeft + ((prd.start - 1) / 117) * plotW;
+      const x2 = padLeft + ((prd.end - 1) / 117) * plotW;
+      ctx.fillStyle = idx % 2 === 0 ? 'rgba(0, 243, 255, 0.03)' : 'rgba(255, 255, 255, 0.015)';
+      ctx.fillRect(x1, padTop, x2 - x1, plotH);
+
+      // Period label at bottom
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`P${prd.num}`, (x1 + x2) / 2, padTop + plotH + 16);
+    });
+
+    // Compute min / max
+    let minVal = Infinity;
+    let maxVal = -Infinity;
+    const validPts = [];
+
+    for (let z = 1; z <= 118; z++) {
+      const el = this.elementsMap.get(z);
+      if (!el) continue;
+      const v = this.getScatterVal(el, this.scatterProp);
+      if (v !== null) {
+        if (v < minVal) minVal = v;
+        if (v > maxVal) maxVal = v;
+        validPts.push({ z, val: v, el, symbol: el.symbol, name: el.name });
+      }
+    }
+
+    if (!isFinite(minVal) || !isFinite(maxVal) || maxVal === minVal) {
+      minVal = 0;
+      maxVal = 100;
+    }
+
+    // Gridlines (4 horizontal)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'right';
+
+    for (let i = 0; i <= 4; i++) {
+      const frac = i / 4;
+      const y = padTop + plotH - frac * plotH;
+      const val = minVal + frac * (maxVal - minVal);
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(padLeft + plotW, y);
+      ctx.stroke();
+      ctx.fillText(val.toFixed(1), padLeft - 6, y + 3);
+    }
+
+    // X Axis line
+    ctx.strokeStyle = 'rgba(0, 243, 255, 0.3)';
+    ctx.beginPath();
+    ctx.moveTo(padLeft, padTop + plotH);
+    ctx.lineTo(padLeft + plotW, padTop + plotH);
+    ctx.stroke();
+
+    // Plot Points and Line
+    this.scatterPoints = [];
+    if (validPts.length > 0) {
+      ctx.beginPath();
+      let first = true;
+      validPts.forEach(pt => {
+        const x = padLeft + ((pt.z - 1) / 117) * plotW;
+        const norm = (pt.val - minVal) / (maxVal - minVal);
+        const y = padTop + plotH - norm * plotH;
+        pt.x = x;
+        pt.y = y;
+        this.scatterPoints.push(pt);
+
+        if (first) {
+          ctx.moveTo(x, y);
+          first = false;
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Draw point markers
+      validPts.forEach(pt => {
+        const isHovered = this.scatterHoveredZ === pt.z;
+        const catColor = window.app ? window.app.getCategoryColor(pt.el.category) : '#00f3ff';
+        const r = isHovered ? 6.5 : 3.5;
+
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = isHovered ? '#ffffff' : catColor;
+        ctx.fill();
+        ctx.strokeStyle = isHovered ? '#00f3ff' : '#070a12';
+        ctx.lineWidth = isHovered ? 2.5 : 1;
+        ctx.stroke();
+      });
+    }
+
+    // X-Axis Title
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Atomic Number (Z = 1 to 118)', padLeft + plotW / 2, padTop + plotH + 32);
+  }
+
+  // ===================================================================
+  // MULTI-ELEMENT COMPARISON & 5-AXIS RADAR CHART
+  // ===================================================================
+  initComparison() {
+    const s1 = document.getElementById('compare-select-1');
+    const s2 = document.getElementById('compare-select-2');
+    const s3 = document.getElementById('compare-select-3');
+    const canvas = document.getElementById('canvas-radar');
+
+    if (!s1 || !s2 || !s3 || !canvas) return;
+
+    this.radarCanvas = canvas;
+    this.radarCtx = canvas.getContext('2d');
+
+    // Populate selectors
+    [s1, s2, s3].forEach(sel => {
+      sel.innerHTML = '';
+      this.elements.forEach(el => {
+        const z = el.number || el.atomic_number;
+        const opt = document.createElement('option');
+        opt.value = z;
+        opt.textContent = `${z}. ${el.symbol} - ${el.name}`;
+        sel.appendChild(opt);
+      });
+    });
+
+    s1.value = 1;  // Hydrogen
+    s2.value = 6;  // Carbon
+    s3.value = 26; // Iron
+
+    const updateHandler = () => {
+      window.soundSynth?.playClick();
+      this.renderRadarAndTable();
+    };
+
+    s1.addEventListener('change', updateHandler);
+    s2.addEventListener('change', updateHandler);
+    s3.addEventListener('change', updateHandler);
+
+    this.renderRadarAndTable();
+  }
+
+  renderRadarAndTable() {
+    const s1 = document.getElementById('compare-select-1');
+    const s2 = document.getElementById('compare-select-2');
+    const s3 = document.getElementById('compare-select-3');
+    if (!s1 || !s2 || !s3) return;
+
+    const el1 = this.elementsMap.get(parseInt(s1.value, 10)) || this.elements[0];
+    const el2 = this.elementsMap.get(parseInt(s2.value, 10)) || this.elements[5];
+    const el3 = this.elementsMap.get(parseInt(s3.value, 10)) || this.elements[25];
+
+    // Update table headers
+    const th1 = document.getElementById('th-comp-1');
+    const th2 = document.getElementById('th-comp-2');
+    const th3 = document.getElementById('th-comp-3');
+    if (th1) th1.textContent = `${el1.symbol} (${el1.name})`;
+    if (th2) th2.textContent = `${el2.symbol} (${el2.name})`;
+    if (th3) th3.textContent = `${el3.symbol} (${el3.name})`;
+
+    // Populate comparison table rows
+    const tbody = document.getElementById('compare-table-tbody');
+    if (tbody) {
+      const getNum = (v, dec = 1, unit = '') => {
+        const f = parseFloat(v);
+        return (!isNaN(f) && f > 0) ? `${f.toFixed(dec)}${unit}` : '-';
+      };
+
+      const rows = [
+        { label: 'Category', v1: el1.category, v2: el2.category, v3: el3.category },
+        { label: 'Atomic Mass', v1: getNum(el1.atomicMass || el1.mass, 2, ' u'), v2: getNum(el2.atomicMass || el2.mass, 2, ' u'), v3: getNum(el3.atomicMass || el3.mass, 2, ' u') },
+        { label: 'Electronegativity', v1: getNum(el1.electronegativity, 2), v2: getNum(el2.electronegativity, 2), v3: getNum(el3.electronegativity, 2) },
+        { label: 'Atomic Radius', v1: getNum(this.getScatterVal(el1, 'atomicRadius'), 0, ' pm'), v2: getNum(this.getScatterVal(el2, 'atomicRadius'), 0, ' pm'), v3: getNum(this.getScatterVal(el3, 'atomicRadius'), 0, ' pm') },
+        { label: '1st Ionization', v1: getNum(this.getScatterVal(el1, 'firstIonizationEnergy'), 0, ' kJ/mol'), v2: getNum(this.getScatterVal(el2, 'firstIonizationEnergy'), 0, ' kJ/mol'), v3: getNum(this.getScatterVal(el3, 'firstIonizationEnergy'), 0, ' kJ/mol') },
+        { label: 'Density', v1: getNum(el1.density, 3, ' g/cm³'), v2: getNum(el2.density, 3, ' g/cm³'), v3: getNum(el3.density, 3, ' g/cm³') },
+        { label: 'Melting Point', v1: getNum(el1.meltingPoint || el1.melt, 0, ' K'), v2: getNum(el2.meltingPoint || el2.melt, 0, ' K'), v3: getNum(el3.meltingPoint || el3.melt, 0, ' K') },
+        { label: 'Boiling Point', v1: getNum(el1.boilingPoint || el1.boil, 0, ' K'), v2: getNum(el2.boilingPoint || el2.boil, 0, ' K'), v3: getNum(el3.boilingPoint || el3.boil, 0, ' K') },
+        { label: 'Periodic Block', v1: `${(el1.block || '').toUpperCase()}-block`, v2: `${(el2.block || '').toUpperCase()}-block`, v3: `${(el3.block || '').toUpperCase()}-block` }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          <td style="color: var(--accent-cyan);">${r.v1 || '-'}</td>
+          <td style="color: var(--accent-rose);">${r.v2 || '-'}</td>
+          <td style="color: var(--accent-amber);">${r.v3 || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render 5-Axis Radar Chart
+    this.drawRadarChart([el1, el2, el3]);
+  }
+
+  drawRadarChart(elements) {
+    if (!this.radarCtx || !this.radarCanvas) return;
+    const ctx = this.radarCtx;
+    const w = this.radarCanvas.width;
+    const h = this.radarCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxR = 90;
+    const axes = [
+      { name: 'Electro', max: 4.0, get: (e) => parseFloat(e.electronegativity) || 1.0 },
+      { name: 'Ioniz', max: 2400, get: (e) => this.getScatterVal(e, 'firstIonizationEnergy') || 500 },
+      { name: 'Radius', max: 280, get: (e) => this.getScatterVal(e, 'atomicRadius') || 50 },
+      { name: 'Density', max: 23, get: (e) => parseFloat(e.density) || 1.0 },
+      { name: 'Melting', max: 3900, get: (e) => parseFloat(e.meltingPoint || e.melt) || 300 }
+    ];
+
+    const count = axes.length;
+
+    // Draw concentric 5-gons
+    for (let level = 1; level <= 4; level++) {
+      const r = (level / 4) * maxR;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Draw Spokes & Labels
+    axes.forEach((axis, i) => {
+      const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+      const x = cx + Math.cos(angle) * maxR;
+      const y = cy + Math.sin(angle) * maxR;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.stroke();
+
+      // Axis label
+      const lx = cx + Math.cos(angle) * (maxR + 18);
+      const ly = cy + Math.sin(angle) * (maxR + 18);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(axis.name, lx, ly);
+    });
+
+    // Draw element polygons
+    const colors = [
+      { fill: 'rgba(0, 243, 255, 0.25)', stroke: '#00f3ff' },
+      { fill: 'rgba(255, 42, 109, 0.25)', stroke: '#ff2a6d' },
+      { fill: 'rgba(255, 184, 0, 0.25)', stroke: '#ffb800' }
+    ];
+
+    elements.forEach((el, elIdx) => {
+      const col = colors[elIdx];
+      ctx.beginPath();
+      axes.forEach((axis, i) => {
+        const raw = axis.get(el);
+        const norm = Math.max(0.08, Math.min(1.0, raw / axis.max));
+        const r = norm * maxR;
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = col.fill;
+      ctx.fill();
+      ctx.strokeStyle = col.stroke;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
     });
   }
 }

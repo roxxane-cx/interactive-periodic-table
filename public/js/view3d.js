@@ -17,7 +17,8 @@ class PeriodicView3D {
     this.rotVelY = 0;
     this.cameraDist = 650;
     this.autoRotate = true;
-    this.mode = 'spiral'; // 'spiral' or 'cylinder'
+    this.mode = 'spiral'; // 'spiral', 'cylinder', or 'vsepr'
+    this.vseprMolecule = 'H2O';
 
     // Mouse Interaction
     this.isDragging = false;
@@ -30,8 +31,19 @@ class PeriodicView3D {
 
     if (this.canvas) {
       this.initEvents();
+      this.initVsepr();
       this.resize();
       window.addEventListener('resize', () => this.resize());
+    }
+  }
+
+  initVsepr() {
+    const selVsepr = document.getElementById('select-vsepr-molecule');
+    if (selVsepr) {
+      selVsepr.addEventListener('change', (e) => {
+        this.vseprMolecule = e.target.value;
+        window.soundSynth?.playClick();
+      });
     }
   }
 
@@ -159,6 +171,10 @@ class PeriodicView3D {
 
   setMode(mode) {
     this.mode = mode;
+    const selVsepr = document.getElementById('select-vsepr-molecule');
+    if (selVsepr) {
+      selVsepr.style.display = mode === 'vsepr' ? 'inline-block' : 'none';
+    }
   }
 
   resetCamera() {
@@ -205,6 +221,12 @@ class PeriodicView3D {
     const cx = width / 2;
     const cy = height / 2;
     const fov = 450;
+
+    if (this.mode === 'vsepr') {
+      this.renderVSEPR(cx, cy, fov);
+      return;
+    }
+
     const pointsToRender = [];
     this.projectedPoints = [];
 
@@ -349,6 +371,255 @@ class PeriodicView3D {
 
       this.ctx.restore();
     }
+  }
+
+  // ===================================================================
+  // 3D VSEPR MOLECULAR GEOMETRY RENDERER
+  // ===================================================================
+  getVseprData() {
+    const key = this.vseprMolecule || 'H2O';
+    const molecules = {
+      'H2O': {
+        name: 'Water',
+        formula: 'H₂O',
+        shape: 'Bent (AX₂E₂)',
+        angle: '104.5°',
+        atoms: [
+          { sym: 'O', x: 0, y: 15, z: 0, color: '#ef4444', r: 24 },
+          { sym: 'H', x: 58, y: -28, z: 0, color: '#ffffff', r: 14 },
+          { sym: 'H', x: -58, y: -28, z: 0, color: '#ffffff', r: 14 }
+        ],
+        bonds: [[0, 1], [0, 2]]
+      },
+      'CO2': {
+        name: 'Carbon Dioxide',
+        formula: 'CO₂',
+        shape: 'Linear (AX₂)',
+        angle: '180.0°',
+        atoms: [
+          { sym: 'C', x: 0, y: 0, z: 0, color: '#475569', r: 22 },
+          { sym: 'O', x: -85, y: 0, z: 0, color: '#ef4444', r: 22 },
+          { sym: 'O', x: 85, y: 0, z: 0, color: '#ef4444', r: 22 }
+        ],
+        bonds: [[0, 1], [0, 2]]
+      },
+      'CH4': {
+        name: 'Methane',
+        formula: 'CH₄',
+        shape: 'Tetrahedral (AX₄)',
+        angle: '109.5°',
+        atoms: [
+          { sym: 'C', x: 0, y: 0, z: 0, color: '#475569', r: 24 },
+          { sym: 'H', x: 0, y: 78, z: 0, color: '#ffffff', r: 14 },
+          { sym: 'H', x: 74, y: -26, z: 0, color: '#ffffff', r: 14 },
+          { sym: 'H', x: -37, y: -26, z: 64, color: '#ffffff', r: 14 },
+          { sym: 'H', x: -37, y: -26, z: -64, color: '#ffffff', r: 14 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3], [0, 4]]
+      },
+      'NH3': {
+        name: 'Ammonia',
+        formula: 'NH₃',
+        shape: 'Trigonal Pyramidal (AX₃E)',
+        angle: '107.0°',
+        atoms: [
+          { sym: 'N', x: 0, y: 25, z: 0, color: '#3b82f6', r: 23 },
+          { sym: 'H', x: 0, y: -30, z: 68, color: '#ffffff', r: 14 },
+          { sym: 'H', x: 59, y: -30, z: -34, color: '#ffffff', r: 14 },
+          { sym: 'H', x: -59, y: -30, z: -34, color: '#ffffff', r: 14 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3]]
+      },
+      'BF3': {
+        name: 'Boron Trifluoride',
+        formula: 'BF₃',
+        shape: 'Trigonal Planar (AX₃)',
+        angle: '120.0°',
+        atoms: [
+          { sym: 'B', x: 0, y: 0, z: 0, color: '#f472b6', r: 20 },
+          { sym: 'F', x: 0, y: 80, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: 69, y: -40, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: -69, y: -40, z: 0, color: '#10b981', r: 18 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3]]
+      },
+      'PCl5': {
+        name: 'Phosphorus Pentachloride',
+        formula: 'PCl₅',
+        shape: 'Trigonal Bipyramidal (AX₅)',
+        angle: '90° / 120°',
+        atoms: [
+          { sym: 'P', x: 0, y: 0, z: 0, color: '#f97316', r: 24 },
+          { sym: 'Cl', x: 0, y: 90, z: 0, color: '#22c55e', r: 19 },
+          { sym: 'Cl', x: 0, y: -90, z: 0, color: '#22c55e', r: 19 },
+          { sym: 'Cl', x: 80, y: 0, z: 0, color: '#22c55e', r: 19 },
+          { sym: 'Cl', x: -40, y: 0, z: 69, color: '#22c55e', r: 19 },
+          { sym: 'Cl', x: -40, y: 0, z: -69, color: '#22c55e', r: 19 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]
+      },
+      'SF6': {
+        name: 'Sulfur Hexafluoride',
+        formula: 'SF₆',
+        shape: 'Octahedral (AX₆)',
+        angle: '90.0°',
+        atoms: [
+          { sym: 'S', x: 0, y: 0, z: 0, color: '#eab308', r: 24 },
+          { sym: 'F', x: 80, y: 0, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: -80, y: 0, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: 0, y: 80, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: 0, y: -80, z: 0, color: '#10b981', r: 18 },
+          { sym: 'F', x: 0, y: 0, z: 80, color: '#10b981', r: 18 },
+          { sym: 'F', x: 0, y: 0, z: -80, color: '#10b981', r: 18 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6]]
+      },
+      'C2H4': {
+        name: 'Ethylene',
+        formula: 'C₂H₄',
+        shape: 'Planar (sp²)',
+        angle: '121.3°',
+        atoms: [
+          { sym: 'C', x: -40, y: 0, z: 0, color: '#475569', r: 22 },
+          { sym: 'C', x: 40, y: 0, z: 0, color: '#475569', r: 22 },
+          { sym: 'H', x: -85, y: 45, z: 0, color: '#ffffff', r: 13 },
+          { sym: 'H', x: -85, y: -45, z: 0, color: '#ffffff', r: 13 },
+          { sym: 'H', x: 85, y: 45, z: 0, color: '#ffffff', r: 13 },
+          { sym: 'H', x: 85, y: -45, z: 0, color: '#ffffff', r: 13 }
+        ],
+        bonds: [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5]]
+      },
+      'C6H6': {
+        name: 'Benzene',
+        formula: 'C₆H₆',
+        shape: 'Planar Ring (Aromatic)',
+        angle: '120.0°',
+        atoms: (function() {
+          const list = [];
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3;
+            list.push({ sym: 'C', x: Math.cos(a) * 60, y: Math.sin(a) * 60, z: 0, color: '#475569', r: 20 });
+          }
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3;
+            list.push({ sym: 'H', x: Math.cos(a) * 98, y: Math.sin(a) * 98, z: 0, color: '#ffffff', r: 13 });
+          }
+          return list;
+        })(),
+        bonds: [
+          [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0],
+          [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]
+        ]
+      }
+    };
+
+    return molecules[key] || molecules['H2O'];
+  }
+
+  renderVSEPR(cx, cy, fov) {
+    const data = this.getVseprData();
+    const ctx = this.ctx;
+    const projectedAtoms = [];
+
+    // Project atoms
+    data.atoms.forEach((atom, idx) => {
+      const cosX = Math.cos(this.rotX);
+      const sinX = Math.sin(this.rotX);
+      const yRot = atom.y * cosX - atom.z * sinX;
+      const zRot1 = atom.y * sinX + atom.z * cosX;
+
+      const cosY = Math.cos(this.rotY);
+      const sinY = Math.sin(this.rotY);
+      const xRot = atom.x * cosY + zRot1 * sinY;
+      const zRot = -atom.x * sinY + zRot1 * cosY + this.cameraDist;
+
+      if (zRot > 10) {
+        const scale = fov / zRot;
+        const sx = cx + xRot * scale;
+        const sy = cy + yRot * scale;
+        projectedAtoms.push({
+          idx,
+          atom,
+          sx,
+          sy,
+          z: zRot,
+          scale,
+          radius: atom.r * scale
+        });
+      }
+    });
+
+    // Draw Bonds
+    data.bonds.forEach(([i, j]) => {
+      const a = projectedAtoms.find(p => p.idx === i);
+      const b = projectedAtoms.find(p => p.idx === j);
+      if (a && b) {
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.lineWidth = Math.max(3, 6 * ((a.scale + b.scale) / 2));
+        ctx.stroke();
+      }
+    });
+
+    // Painter's algorithm: sort atoms by depth
+    projectedAtoms.sort((a, b) => b.z - a.z);
+
+    // Draw 3D Shaded Spheres
+    projectedAtoms.forEach(pt => {
+      const r = Math.max(8, pt.radius);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+
+      // Radial 3D specular gradient
+      const grad = ctx.createRadialGradient(
+        pt.sx - r * 0.35,
+        pt.sy - r * 0.35,
+        r * 0.08,
+        pt.sx,
+        pt.sy,
+        r
+      );
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.35, pt.atom.color);
+      grad.addColorStop(1, '#000000');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Atom symbol label inside sphere
+      ctx.fillStyle = pt.atom.sym === 'H' ? '#070a12' : '#ffffff';
+      ctx.font = `bold ${Math.max(8, Math.round(r * 0.75))}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pt.atom.sym, pt.sx, pt.sy);
+      ctx.restore();
+    });
+
+    // VSEPR Geometry HUD Overlay
+    ctx.save();
+    ctx.fillStyle = 'rgba(12, 18, 32, 0.85)';
+    ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(16, 60, 240, 95, [8]);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#00f3ff';
+    ctx.font = 'bold 14px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${data.name} (${data.formula})`, 28, 84);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.fillText(`Shape: ${data.shape}`, 28, 106);
+
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.9)';
+    ctx.fillText(`Bond Angle: ${data.angle}`, 28, 126);
+    ctx.fillText('Drag to orbit | Wheel to zoom', 28, 142);
+    ctx.restore();
   }
 }
 

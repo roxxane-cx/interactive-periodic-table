@@ -143,3 +143,39 @@
   pointer-events: none;
   animation: bubbleFloat 2s infinite ease-in;
 }
+
+@keyframes precipitateSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.85;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-25px) scale(1.2);
+  }
+}
+
+.anim-precipitate {
+  animation: precipitateSettle 0.8s ease-out forwards;
+}
+
+.anim-steam {
+  animation: steamRise 1.5s infinite ease-out;
+}

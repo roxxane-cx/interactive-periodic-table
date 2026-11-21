@@ -66,9 +66,29 @@
         <button id="search-clear" class="search-clear" title="Clear search">×</button>
       </div>
 
+      <!-- Volume Slider -->
+      <div class="volume-slider-box" title="Volume">
+        <input type="range" id="sound-volume-slider" min="0" max="1" step="0.05" value="0.25" class="temp-slider" style="width: 55px;" title="Adjust Volume">
+      </div>
+
       <!-- Sound Toggle -->
       <button id="btn-sound-toggle" class="icon-btn" title="Toggle Sound (M)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+
+      <!-- 2D Trends Scatter Plot Button -->
+      <button id="btn-open-scatter" class="icon-btn" title="2D Trends Scatter Plot (P)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      </button>
+
+      <!-- Element Comparison Button -->
+      <button id="btn-open-compare" class="icon-btn" title="Compare Elements (C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="5"></circle><circle cx="16" cy="12" r="5"></circle></svg>
+      </button>
+
+      <!-- Achievement Trophies Button -->
+      <button id="btn-open-trophies" class="icon-btn" title="Achievement Trophies (A)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M6 2h12v7a6 6 0 0 1-12 0V2z"></path></svg>
       </button>
 
       <!-- Theme Switcher -->
@@ -142,6 +162,10 @@
             <option value="melt">Melting Point (K)</option>
             <option value="boil">Boiling Point (K)</option>
             <option value="discovery">Discovery Year</option>
+            <option value="radius">Atomic Radius (pm)</option>
+            <option value="covalent_radius">Covalent Radius (pm)</option>
+            <option value="ionization">1st Ionization Energy (kJ/mol)</option>
+            <option value="electron_affinity">Electron Affinity (kJ/mol)</option>
           </select>
 
           <!-- Heatmap Legend -->
@@ -149,6 +173,11 @@
             <span id="legend-min" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">0</span>
             <div class="legend-bar"></div>
             <span id="legend-max" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">100</span>
+          </div>
+
+          <div class="grid-aux-tools" style="display: flex; gap: 0.4rem; margin-left: 0.5rem;">
+            <button id="btn-quick-scatter" class="btn-secondary" style="font-size: 0.7rem; padding: 3px 8px;">📈 2D Plot</button>
+            <button id="btn-quick-compare" class="btn-secondary" style="font-size: 0.7rem; padding: 3px 8px;">⚖️ Compare</button>
           </div>
         </div>
 
@@ -201,6 +230,18 @@
             <select id="select-3d-mode" class="custom-select">
               <option value="spiral">Telluric Spiral Helix</option>
               <option value="cylinder">Periodic Cylinder Rings</option>
+              <option value="vsepr">3D Molecular Geometry (VSEPR)</option>
+            </select>
+            <select id="select-vsepr-molecule" class="custom-select" style="display: none; min-width: 175px;">
+              <option value="H2O">Water (H₂O) - Bent 104.5°</option>
+              <option value="CO2">Carbon Dioxide (CO₂) - Linear 180°</option>
+              <option value="CH4">Methane (CH₄) - Tetrahedral 109.5°</option>
+              <option value="NH3">Ammonia (NH₃) - Trigonal Pyramidal</option>
+              <option value="BF3">Boron Trifluoride (BF₃) - Trigonal Planar</option>
+              <option value="PCl5">Phosphorus Pentachloride (PCl₅)</option>
+              <option value="SF6">Sulfur Hexafluoride (SF₆) - Octahedral</option>
+              <option value="C2H4">Ethylene (C₂H₄) - Planar</option>
+              <option value="C6H6">Benzene (C₆H₆) - Aromatic Ring</option>
             </select>
             <button id="btn-3d-autorotate" class="hud-btn active">Auto-Rotate</button>
             <button id="btn-3d-reset" class="hud-btn">Reset View</button>
@@ -226,23 +267,87 @@
           </select>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 1rem;">
+        <!-- Subtabs: Bohr / Aufbau / Flame Test -->
+        <div class="atom-subtabs-nav">
+          <button class="atom-subtab-btn active" data-subtab="bohr">Bohr Model</button>
+          <button class="atom-subtab-btn" data-subtab="aufbau">Aufbau Subshells</button>
+          <button class="atom-subtab-btn" data-subtab="flame">Flame Test & Spectra</button>
+        </div>
+
+        <div id="atom-bohr-controls" style="display: flex; align-items: center; gap: 1rem;">
           <button id="btn-atom-play" class="btn-secondary">Pause</button>
           <div style="display: flex; align-items: center; gap: 0.5rem;">
             <span class="control-label">Speed:</span>
-            <input type="range" id="slider-atom-speed" min="0.2" max="3.0" step="0.1" value="1.0" class="temp-slider" style="width: 100px;">
+            <input type="range" id="slider-atom-speed" min="0.2" max="3.0" step="0.1" value="1.0" class="temp-slider" style="width: 80px;">
           </div>
         </div>
       </div>
 
       <div class="atom-sim-workspace">
-        <!-- Canvas Stage -->
+        <!-- Center Stage: 3 switchable views -->
         <div class="atom-canvas-stage">
-          <canvas id="canvas-atom"></canvas>
-          <div class="atom-stage-overlay">
-            <span style="font-size: 0.75rem; color: var(--text-muted); background: rgba(0,0,0,0.5); padding: 4px 8px; border-radius: 4px;">
-              Hover orbits for principal energy level details
-            </span>
+          <!-- 1. Bohr Canvas -->
+          <div id="atom-subview-bohr" class="atom-subview active">
+            <canvas id="canvas-atom"></canvas>
+            <div class="atom-stage-overlay">
+              <span style="font-size: 0.75rem; color: var(--text-muted); background: rgba(0,0,0,0.5); padding: 4px 8px; border-radius: 4px;">
+                Hover orbits for principal energy level details
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. Aufbau Quantum Subshells View -->
+          <div id="atom-subview-aufbau" class="atom-subview" style="display: none; padding: 1.5rem; overflow-y: auto; height: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div>
+                <span class="drawer-section-title" style="margin: 0;">Aufbau Orbital Energy Diagram</span>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Energy increases with (n + l) according to Madelung rule</div>
+              </div>
+              <span id="aufbau-valence-badge" class="rarity-badge rarity-common">Valence: 4 e⁻</span>
+            </div>
+            <div id="aufbau-subshells-grid" class="aufbau-grid">
+              <!-- Dynamically populated subshell boxes with spin arrows -->
+            </div>
+          </div>
+
+          <!-- 3. Flame Test & Emission Spectra View -->
+          <div id="atom-subview-flame" class="atom-subview" style="display: none; padding: 1.5rem; height: 100%; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div>
+                <span class="drawer-section-title" style="margin: 0;">Spectroscopy & Bunsen Burner Flame Test</span>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Characteristic atomic emission wavelengths & optical colors</div>
+              </div>
+              <button id="btn-ignite-flame" class="btn-primary-action" style="padding: 0.4rem 0.9rem; font-size: 0.8rem;">
+                🔥 Ignite Sample
+              </button>
+            </div>
+
+            <!-- Flame Test Chamber -->
+            <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-height: 240px;">
+              <div class="glass-panel" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #0b1329 0%, #030712 100%);">
+                <canvas id="canvas-flame" width="300" height="260"></canvas>
+                <div style="position: absolute; bottom: 8px; left: 12px; font-size: 0.75rem; color: var(--text-muted);">
+                  Flame: <strong id="flame-color-name" style="color: #fff;">Natural Methane Flame</strong>
+                </div>
+              </div>
+
+              <!-- Optical Emission Spectra -->
+              <div class="glass-panel" style="padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="drawer-section-title" style="font-size: 0.8rem;">Spectral Emission Signature (380 - 750 nm)</div>
+                  <canvas id="canvas-spectra" width="300" height="70" style="width: 100%; height: 70px; border-radius: 6px; margin: 0.75rem 0; border: 1px solid var(--border-subtle);"></canvas>
+                  <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);">
+                    <span>380nm (UV/Violet)</span>
+                    <span>500nm (Cyan)</span>
+                    <span>600nm (Amber)</span>
+                    <span>750nm (Infrared/Red)</span>
+                  </div>
+                </div>
+                <div class="info-text-box" id="flame-spectral-notes" style="font-size: 0.75rem; margin-top: 0.5rem;">
+                  Select an element to view its characteristic atomic spectral lines.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -311,11 +416,14 @@
         <div class="reactant-shelf glass-panel">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span class="drawer-section-title" style="margin: 0;">Reactant Palette</span>
-            <span style="font-size: 0.7rem; color: var(--text-muted);">118 Stock</span>
+            <div class="palette-tabs" id="palette-tabs" style="display: flex; gap: 4px;">
+              <button class="cat-chip active" data-shelf="elements" style="padding: 2px 8px; font-size: 0.7rem;">Elements</button>
+              <button class="cat-chip" data-shelf="reagents" style="padding: 2px 8px; font-size: 0.7rem;">Reagents</button>
+            </div>
           </div>
 
           <div class="shelf-search">
-            <input type="text" id="shelf-search-input" placeholder="Search element to add..." autocomplete="off">
+            <input type="text" id="shelf-search-input" placeholder="Search element or compound..." autocomplete="off">
           </div>
 
           <div class="shelf-elements-grid" id="shelf-elements-grid">
@@ -328,17 +436,40 @@
           <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
             <div>
               <span class="drawer-section-title" style="margin: 0;">Synthesis Crucible</span>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">Combine elements in exact stoichiometric proportions</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Combine reactants in stoichiometric proportions</div>
             </div>
             <button id="btn-lab-hint" class="btn-secondary" style="font-size: 0.75rem;">Get Recipe Hint</button>
+          </div>
+
+          <!-- Virtual Laboratory Instrumentation Bar -->
+          <div class="lab-instrument-bar" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0;">
+            <div class="instrument-card glass-panel" style="padding: 0.4rem 0.6rem; text-align: center;">
+              <div class="label" style="font-size: 0.65rem; color: var(--text-muted);">Thermometer</div>
+              <div id="lab-thermometer-val" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #ff9f43;">298.15 K <span id="lab-temp-delta" style="font-size: 0.7rem; color: var(--text-muted);">(ΔT 0.0 K)</span></div>
+            </div>
+            <div class="instrument-card glass-panel" style="padding: 0.4rem 0.6rem; text-align: center;">
+              <div class="label" style="font-size: 0.65rem; color: var(--text-muted);">pH Probe</div>
+              <div id="lab-ph-val" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--accent-green);">pH 7.00 <span id="lab-ph-tag" class="drawer-cat-badge" style="font-size: 0.65rem; padding: 1px 4px;">Neutral</span></div>
+            </div>
+            <div class="instrument-card glass-panel" style="padding: 0.4rem 0.6rem; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <div class="label" style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 2px;">Indicator</div>
+              <select id="select-lab-indicator" class="custom-select" style="font-size: 0.7rem; padding: 2px 6px; width: 100%;">
+                <option value="universal">Universal</option>
+                <option value="phenolphthalein">Phenolphthalein</option>
+                <option value="bromothymol">Bromothymol Blue</option>
+              </select>
+            </div>
           </div>
 
           <!-- Interactive Beaker -->
           <div class="crucible-visual">
             <div class="beaker-container">
+              <div class="beaker-steam" id="beaker-steam"></div>
+              <div class="beaker-frost" id="beaker-frost"></div>
               <div class="beaker-liquid" id="beaker-liquid">
                 <div class="beaker-liquid-surface"></div>
                 <div class="beaker-bubbles" id="beaker-bubbles"></div>
+                <div class="beaker-precipitate" id="beaker-precipitate"></div>
               </div>
             </div>
           </div>
@@ -398,7 +529,7 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 5: ELEMENT DETECTIVE QUIZ ARENA
+         VIEW 5: CHEMISTRY GAMIFICATION ARENA (Detective, Blitz, Balancer)
          =================================================================== -->
     <section id="view-quiz" class="view-section">
       <div class="quiz-arena-box glass-panel">
@@ -406,45 +537,123 @@
         <!-- Header -->
         <div class="quiz-header-bar">
           <div>
-            <div style="font-weight: 800; font-size: 1.25rem; color: #fff;">ELEMENT DETECTIVE</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">Deduce mystery elements from progressive scientific clues</div>
+            <div style="font-weight: 800; font-size: 1.25rem; color: #fff;">CHEMISTRY GAME HUB</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Interactive deduction, periodic speed blitz & equation balancing</div>
           </div>
+          
+          <div class="quiz-mode-nav" style="display: flex; gap: 6px;">
+            <button class="cat-chip active" id="btn-quiz-mode-detective" data-quizmode="detective">Detective</button>
+            <button class="cat-chip" id="btn-quiz-mode-blitz" data-quizmode="blitz">⚡ Speed Blitz</button>
+            <button class="cat-chip" id="btn-quiz-mode-balancer" data-quizmode="balancer">⚖️ Equation Balancer</button>
+          </div>
+
           <div class="quiz-stats">
             <div id="quiz-streak" class="streak-counter">Streak: 0 (1x)</div>
             <div id="quiz-score" class="score-counter">Score: 0</div>
             <div style="color: var(--text-muted); font-size: 0.8rem; display: flex; align-items: center; gap: 4px;">High: <strong id="quiz-highscore" style="color: var(--accent-cyan);">0</strong></div>
+            <button id="btn-quiz-trophies" class="btn-secondary" style="font-size: 0.7rem; padding: 2px 6px;" title="View Achievements">🏆 Badges</button>
           </div>
         </div>
 
-        <!-- Timer bar -->
-        <div class="quiz-timer-bar">
-          <div class="quiz-timer-fill" id="quiz-timer-fill"></div>
+        <!-- MODE 1: ELEMENT DETECTIVE -->
+        <div id="quiz-subview-detective" class="quiz-subview active">
+          <!-- Timer bar -->
+          <div class="quiz-timer-bar">
+            <div class="quiz-timer-fill" id="quiz-timer-fill"></div>
+          </div>
+
+          <!-- Clue Cards Area -->
+          <div class="clue-deck" id="clue-deck">
+            <!-- Populated by quiz.js -->
+          </div>
+
+          <div class="clue-actions">
+            <button id="btn-reveal-clue" class="btn-secondary">Request Next Clue (-200 pts)</button>
+          </div>
+
+          <!-- 4 Multiple Choice Buttons -->
+          <div class="quiz-choices-grid" id="quiz-choices-grid">
+            <!-- Populated by quiz.js -->
+          </div>
+
+          <!-- Result / Explanation Banner -->
+          <div class="quiz-result-banner" id="quiz-result-banner">
+            <!-- Populated on answer -->
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button id="btn-next-case" class="btn-primary-action" style="display: none; padding: 0.6rem 1.25rem;">
+              <span>Next Case File</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
         </div>
 
-        <!-- Clue Cards Area -->
-        <div class="clue-deck" id="clue-deck">
-          <!-- Populated by quiz.js -->
+        <!-- MODE 2: PERIODIC SPEED BLITZ -->
+        <div id="quiz-subview-blitz" class="quiz-subview" style="display: none; text-align: center; padding: 1.5rem 1rem;">
+          <div style="margin-bottom: 1.5rem;">
+            <span class="rarity-badge rarity-legendary" style="font-size: 0.8rem;">PERIODIC MAP SPEED BLITZ</span>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem;">Locate and click the target element directly on the Periodic Grid within 5 seconds!</div>
+          </div>
+
+          <div class="blitz-prompt-card glass-panel" style="max-width: 480px; margin: 0 auto 1.5rem auto; padding: 1.5rem;">
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Target Suspect</div>
+            <div id="blitz-target-name" style="font-size: 2.2rem; font-weight: 800; color: var(--accent-cyan); margin: 0.5rem 0;">Press Start to Begin</div>
+            <div id="blitz-target-hint" style="font-size: 0.9rem; color: var(--text-secondary);">Test your visual spatial knowledge of the 118 elements</div>
+          </div>
+
+          <!-- Blitz timer circle / bar -->
+          <div style="max-width: 480px; margin: 0 auto 1.5rem auto;">
+            <div class="quiz-timer-bar">
+              <div class="quiz-timer-fill" id="blitz-timer-fill" style="width: 100%; background: linear-gradient(90deg, #ff2a6d, #ffb800);"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-family: var(--font-mono); margin-top: 4px;">
+              <span>Time Left: <strong id="blitz-time-readout">5.0s</strong></span>
+              <span>Blitz Score: <strong id="blitz-score-val" style="color: var(--accent-cyan);">0</strong></span>
+            </div>
+          </div>
+
+          <div id="blitz-action-row">
+            <button id="btn-start-blitz" class="btn-primary-action" style="padding: 0.75rem 2rem; font-size: 1rem; margin: 0 auto;">
+              🚀 Start Speed Blitz
+            </button>
+          </div>
+
+          <div id="blitz-feedback" class="quiz-result-banner" style="margin-top: 1rem;"></div>
         </div>
 
-        <div class="clue-actions">
-          <button id="btn-reveal-clue" class="btn-secondary">Request Next Clue (-200 pts)</button>
-        </div>
+        <!-- MODE 3: CHEMICAL EQUATION BALANCER PUZZLE -->
+        <div id="quiz-subview-balancer" class="quiz-subview" style="display: none; padding: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+              <span class="drawer-section-title" style="margin: 0;">Stoichiometric Equation Balancer</span>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Adjust coefficients until law of conservation of mass is satisfied</div>
+            </div>
+            <button id="btn-new-balance-equation" class="btn-secondary" style="font-size: 0.75rem;">Next Equation</button>
+          </div>
 
-        <!-- 4 Multiple Choice Buttons -->
-        <div class="quiz-choices-grid" id="quiz-choices-grid">
-          <!-- Populated by quiz.js -->
-        </div>
+          <!-- Equation Interactive Builder -->
+          <div class="balancer-stage glass-panel" style="padding: 1.5rem; text-align: center; margin-bottom: 1.25rem;">
+            <div id="balancer-equation-row" class="balancer-equation-row" style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.75rem;">
+              <!-- Generated coefficient spinners and formula tokens -->
+            </div>
+          </div>
 
-        <!-- Result / Explanation Banner -->
-        <div class="quiz-result-banner" id="quiz-result-banner">
-          <!-- Populated on answer -->
-        </div>
+          <!-- Atom Scale Balance Readout -->
+          <div class="glass-panel" style="padding: 1rem; margin-bottom: 1.25rem;">
+            <div class="drawer-section-title" style="font-size: 0.75rem; margin-bottom: 0.5rem;">Elemental Conservation Tally</div>
+            <div id="balancer-atom-tally" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem;">
+              <!-- Atom balance indicator chips (e.g. H: 4 vs 4 ✓) -->
+            </div>
+          </div>
 
-        <div style="display: flex; justify-content: flex-end;">
-          <button id="btn-next-case" class="btn-primary-action" style="display: none; padding: 0.6rem 1.25rem;">
-            <span>Next Case File</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </button>
+          <div style="display: flex; justify-content: center; gap: 1rem;">
+            <button id="btn-check-balance" class="btn-primary-action" style="padding: 0.6rem 1.75rem;">
+              ⚖️ Verify Balance
+            </button>
+          </div>
+
+          <div id="balancer-feedback" class="quiz-result-banner" style="margin-top: 1rem;"></div>
         </div>
       </div>
     </section>
@@ -483,6 +692,10 @@
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
           <span>Tone</span>
         </button>
+        <button id="btn-drawer-pronounce" class="drawer-quick-btn" title="Pronounce Element Name">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>Speak</span>
+        </button>
         <button id="btn-drawer-3d" class="drawer-quick-btn" title="Inspect in 3D Helix">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
           <span>3D Helix</span>
@@ -510,6 +723,14 @@
             <div class="val" id="drawer-electronegativity">2.20</div>
           </div>
           <div class="prop-card">
+            <div class="label">Atomic Radius</div>
+            <div class="val" id="drawer-radius">-</div>
+          </div>
+          <div class="prop-card">
+            <div class="label">1st Ionization</div>
+            <div class="val" id="drawer-ionization">-</div>
+          </div>
+          <div class="prop-card">
             <div class="label">Density</div>
             <div class="val" id="drawer-density">0.000089 g/cm³</div>
           </div>
@@ -532,6 +753,22 @@
           <div class="prop-card" style="grid-column: span 2;">
             <div class="label">Periodic Coordinate</div>
             <div class="val" id="drawer-block">s-block (Period 1, Group 1)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hazard Ratings & Safety (GHS / NFPA 704) -->
+      <div>
+        <div class="drawer-section-title">Safety & Hazard Profile (GHS / NFPA 704)</div>
+        <div class="glass-panel" style="padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-around; margin-bottom: 0.5rem;">
+          <div class="nfpa-diamond-container" title="NFPA 704 Standard Fire Diamond">
+            <div class="nfpa-box nfpa-health" id="nfpa-health" title="Health Hazard">0</div>
+            <div class="nfpa-box nfpa-fire" id="nfpa-fire" title="Flammability">0</div>
+            <div class="nfpa-box nfpa-reactivity" id="nfpa-reactivity" title="Instability / Reactivity">0</div>
+            <div class="nfpa-box nfpa-special" id="nfpa-special" title="Special Hazard">-</div>
+          </div>
+          <div id="drawer-ghs-container" class="ghs-badges-row" style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <!-- GHS Badges -->
           </div>
         </div>
       </div>
@@ -614,13 +851,136 @@
           <tr><td><kbd class="choice-key">3</kbd></td><td>Switch to Bohr Atomic Orbitals</td></tr>
           <tr><td><kbd class="choice-key">4</kbd></td><td>Switch to Alchemist Lab Workbench</td></tr>
           <tr><td><kbd class="choice-key">5</kbd></td><td>Switch to Element Detective Quiz</td></tr>
+          <tr><td><kbd class="choice-key">P</kbd></td><td>Open 2D Trend Scatter Plot</td></tr>
+          <tr><td><kbd class="choice-key">C</kbd></td><td>Open Element Comparison Tool</td></tr>
+          <tr><td><kbd class="choice-key">A</kbd></td><td>Open Achievement Trophies</td></tr>
+          <tr><td><kbd class="choice-key">Arrow Keys</kbd></td><td>Navigate Periodic Grid Cells</td></tr>
           <tr><td><kbd class="choice-key">/</kbd></td><td>Focus Global Search</td></tr>
           <tr><td><kbd class="choice-key">T</kbd></td><td>Cycle Color Theme (Cyber / Light / Synth)</td></tr>
           <tr><td><kbd class="choice-key">M</kbd></td><td>Toggle Polyphonic Sound Audio</td></tr>
-          <tr><td><kbd class="choice-key">A, B, C, D</kbd></td><td>Answer Quiz Options</td></tr>
           <tr><td><kbd class="choice-key">Esc</kbd></td><td>Close Drawer or Modals</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 1: 2D TREND SCATTER PLOT
+       =================================================================== -->
+  <div class="modal-overlay" id="trend-plot-modal">
+    <div class="modal-card" style="max-width: 760px; width: 95%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div>
+          <div style="font-size: 1.15rem; font-weight: 800; color: #fff;">2D Periodic Property vs. Atomic Number (Z)</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Visualizes periodicity, peaks, and troughs across periods 1-7</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <select id="select-scatter-property" class="custom-select" style="min-width: 190px;">
+            <option value="electronegativity">Electronegativity (Pauling)</option>
+            <option value="firstIonizationEnergy">1st Ionization Energy (kJ/mol)</option>
+            <option value="atomicRadius">Atomic Radius (pm)</option>
+            <option value="electronAffinity">Electron Affinity (kJ/mol)</option>
+            <option value="density">Density (g/cm³)</option>
+            <option value="meltingPoint">Melting Point (K)</option>
+            <option value="boilingPoint">Boiling Point (K)</option>
+            <option value="atomicMass">Atomic Mass (u)</option>
+          </select>
+          <button id="trend-plot-modal-close" class="drawer-close-btn">×</button>
+        </div>
+      </div>
+
+      <div style="position: relative; background: rgba(5, 9, 20, 0.7); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.5rem; overflow: hidden;">
+        <canvas id="canvas-trend-plot" width="700" height="340" style="width: 100%; height: 340px; display: block;"></canvas>
+        <div id="trend-plot-hover-info" class="trend-hover-badge" style="display: none; position: absolute; pointer-events: none;"></div>
+      </div>
+
+      <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+        <span>Hover or click any data point to inspect element dossier</span>
+        <span>Periods indicated by alternating vertical bands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: SIDE-BY-SIDE ELEMENT COMPARISON & RADAR CHART
+       =================================================================== -->
+  <div class="modal-overlay" id="compare-modal">
+    <div class="modal-card" style="max-width: 820px; width: 95%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div>
+          <div style="font-size: 1.15rem; font-weight: 800; color: #fff;">Multi-Element Comparison Workbench</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Compare chemical and physical properties side-by-side with 5-axis Radar</div>
+        </div>
+        <button id="compare-modal-close" class="drawer-close-btn">×</button>
+      </div>
+
+      <!-- Element Selectors Row -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+        <div class="glass-panel" style="padding: 0.5rem;">
+          <span class="control-label">Element A (Cyan):</span>
+          <select id="compare-select-1" class="custom-select" style="width: 100%; margin-top: 4px;"></select>
+        </div>
+        <div class="glass-panel" style="padding: 0.5rem;">
+          <span class="control-label">Element B (Rose):</span>
+          <select id="compare-select-2" class="custom-select" style="width: 100%; margin-top: 4px;"></select>
+        </div>
+        <div class="glass-panel" style="padding: 0.5rem;">
+          <span class="control-label">Element C (Amber):</span>
+          <select id="compare-select-3" class="custom-select" style="width: 100%; margin-top: 4px;"></select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 280px 1fr; gap: 1rem; align-items: center;">
+        <!-- 5-Axis Spider Radar Chart Canvas -->
+        <div class="glass-panel" style="padding: 0.5rem; text-align: center; background: rgba(5, 9, 20, 0.7);">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">5-Axis Normalized Radar Chart</div>
+          <canvas id="canvas-radar" width="260" height="260" style="display: block; margin: 0 auto;"></canvas>
+          <div style="display: flex; justify-content: center; gap: 10px; font-size: 0.7rem; margin-top: 4px;">
+            <span style="color: var(--accent-cyan);">● El A</span>
+            <span style="color: var(--accent-rose);">● El B</span>
+            <span style="color: var(--accent-amber);">● El C</span>
+          </div>
+        </div>
+
+        <!-- Comparative Metrics Table -->
+        <div style="overflow-y: auto; max-height: 310px;">
+          <table class="shells-table" style="font-size: 0.75rem;">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th id="th-comp-1" style="color: var(--accent-cyan);">Element A</th>
+                <th id="th-comp-2" style="color: var(--accent-rose);">Element B</th>
+                <th id="th-comp-3" style="color: var(--accent-amber);">Element C</th>
+              </tr>
+            </thead>
+            <tbody id="compare-table-tbody">
+              <!-- Populated by table.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 3: ACHIEVEMENT TROPHY SHELF
+       =================================================================== -->
+  <div class="modal-overlay" id="trophies-modal">
+    <div class="modal-card" style="max-width: 780px; width: 95%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div>
+          <div style="font-size: 1.15rem; font-weight: 800; color: #fff;">Alchemist Achievement Trophy Shelf</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Milestone badges unlocked through discovery, synthesis, and deduction</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span id="trophies-unlock-count" class="rarity-badge rarity-legendary">0 / 16 Unlocked</span>
+          <button id="trophies-modal-close" class="drawer-close-btn">×</button>
+        </div>
+      </div>
+
+      <div class="trophies-grid" id="trophies-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; max-height: 420px; overflow-y: auto; padding-right: 4px;">
+        <!-- 16 Achievement Badges -->
+      </div>
     </div>
   </div>
 

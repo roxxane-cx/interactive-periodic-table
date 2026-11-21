@@ -16,6 +16,25 @@ class AlchemistLab {
 
     this.shelfSearchQuery = '';
     this.isReacting = false;
+    this.shelfTab = 'elements'; // 'elements' or 'reagents'
+    this.currentTempK = 298.15;
+    this.deltaTK = 0.0;
+    this.currentPH = 7.0;
+    this.indicator = 'universal';
+
+    this.stockReagents = [
+      { formula: 'HCl', name: 'Hydrochloric Acid', type: 'acid', pH: 1.0, elements: { H: 1, Cl: 1 } },
+      { formula: 'NaOH', name: 'Sodium Hydroxide', type: 'base', pH: 13.5, elements: { Na: 1, O: 1, H: 1 } },
+      { formula: 'H2SO4', name: 'Sulfuric Acid', type: 'acid', pH: 0.8, elements: { H: 2, S: 1, O: 4 } },
+      { formula: 'NH3', name: 'Ammonia', type: 'base', pH: 11.2, elements: { N: 1, H: 3 } },
+      { formula: 'AgNO3', name: 'Silver Nitrate', type: 'salt', pH: 6.5, elements: { Ag: 1, N: 1, O: 3 } },
+      { formula: 'NaCl', name: 'Sodium Chloride', type: 'salt', pH: 7.0, elements: { Na: 1, Cl: 1 } },
+      { formula: 'BaCl2', name: 'Barium Chloride', type: 'salt', pH: 6.8, elements: { Ba: 1, Cl: 2 } },
+      { formula: 'CuSO4', name: 'Copper(II) Sulfate', type: 'salt', pH: 5.5, elements: { Cu: 1, S: 1, O: 4 }, color: '#00d2d3' },
+      { formula: 'KI', name: 'Potassium Iodide', type: 'salt', pH: 7.0, elements: { K: 1, I: 1 } },
+      { formula: 'Pb(NO3)2', name: 'Lead(II) Nitrate', type: 'salt', pH: 4.8, elements: { Pb: 1, N: 2, O: 6 } },
+      { formula: 'H2O', name: 'Water', type: 'neutral', pH: 7.0, elements: { H: 2, O: 1 } }
+    ];
 
     this.initEvents();
   }
@@ -31,6 +50,30 @@ class AlchemistLab {
   }
 
   initEvents() {
+    // Palette tabs (Elements vs Reagents)
+    const palTabs = document.getElementById('palette-tabs');
+    if (palTabs) {
+      palTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-chip');
+        if (!btn) return;
+        this.shelfTab = btn.dataset.shelf;
+        palTabs.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        window.soundSynth?.playClick();
+        this.renderShelf();
+      });
+    }
+
+    // Indicator selector
+    const selInd = document.getElementById('select-lab-indicator');
+    if (selInd) {
+      selInd.addEventListener('change', (e) => {
+        this.indicator = e.target.value;
+        window.soundSynth?.playClick();
+        this.updateBeakerUI();
+      });
+    }
+
     // Shelf search
     const shelfSearch = document.getElementById('shelf-search-input');
     if (shelfSearch) {
@@ -78,6 +121,33 @@ class AlchemistLab {
     if (!shelfContainer) return;
 
     shelfContainer.innerHTML = '';
+
+    if (this.shelfTab === 'reagents') {
+      const filtered = this.stockReagents.filter(r => {
+        if (!this.shelfSearchQuery) return true;
+        return r.formula.toLowerCase().includes(this.shelfSearchQuery) ||
+               r.name.toLowerCase().includes(this.shelfSearchQuery);
+      });
+
+      filtered.forEach(reagent => {
+        const btn = document.createElement('div');
+        btn.className = 'shelf-element-btn';
+        btn.style.width = 'auto';
+        btn.style.padding = '4px 8px';
+        btn.title = `Add ${reagent.name} (${reagent.formula}) to crucible`;
+        btn.innerHTML = `
+          <span class="sym" style="font-size: 0.85rem; color: ${reagent.type === 'acid' ? '#ff2a6d' : reagent.type === 'base' ? '#00f3ff' : '#ffe600'}">${reagent.formula}</span>
+          <span style="font-size: 0.65rem; color: var(--text-muted); display: block;">${reagent.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          this.addReagentToBeaker(reagent);
+        });
+        shelfContainer.appendChild(btn);
+      });
+      return;
+    }
+
+    // Default: 118 Elements
     const filtered = this.elements.filter(el => {
       if (!this.shelfSearchQuery) return true;
       const sym = (el.symbol || '').toLowerCase();
@@ -103,6 +173,21 @@ class AlchemistLab {
       });
       shelfContainer.appendChild(btn);
     });
+  }
+
+  addReagentToBeaker(reagent) {
+    window.soundSynth?.playBeakerAdd();
+    // Add its constituent atoms or the compound formula
+    if (reagent.elements) {
+      Object.entries(reagent.elements).forEach(([sym, qty]) => {
+        const cur = this.beaker.get(sym) || 0;
+        this.beaker.set(sym, cur + qty);
+      });
+    } else {
+      const cur = this.beaker.get(reagent.formula) || 0;
+      this.beaker.set(reagent.formula, cur + 1);
+    }
+    this.updateBeakerUI();
   }
 
   addElementToBeaker(symbol) {
@@ -177,16 +262,20 @@ class AlchemistLab {
       const heightPercent = Math.min(85, Math.max(15, totalAtoms * 12));
       beakerLiquid.style.height = `${heightPercent}%`;
 
-      // Calculate dynamic liquid hue from reactants
-      const hue = this.calculateLiquidHue();
-      beakerLiquid.style.background = `linear-gradient(180deg, hsla(${hue}, 85%, 60%, 0.8), hsla(${hue}, 95%, 45%, 0.95))`;
+      // Calculate pH & indicator color
+      this.calculateSolutionPH();
+      const liquidColor = this.getIndicatorColor();
+      beakerLiquid.style.background = liquidColor;
     }
+
+    // Instrumentation updates
+    this.updateInstrumentsUI();
 
     // Spawn bubbles
     if (bubbleContainer) {
       bubbleContainer.innerHTML = '';
       if (totalAtoms > 0) {
-        const bubbleCount = Math.min(15, totalAtoms * 2);
+        const bubbleCount = Math.min(20, totalAtoms * 3);
         for (let i = 0; i < bubbleCount; i++) {
           const b = document.createElement('div');
           b.className = 'bubble';
@@ -194,11 +283,100 @@ class AlchemistLab {
           b.style.width = `${size}px`;
           b.style.height = `${size}px`;
           b.style.left = `${10 + Math.random() * 80}%`;
-          b.style.animationDuration = `${1.2 + Math.random() * 1.8}s`;
-          b.style.animationDelay = `${Math.random() * 2}s`;
+          b.style.animationDuration = `${1.0 + Math.random() * 1.5}s`;
+          b.style.animationDelay = `${Math.random() * 1.5}s`;
           bubbleContainer.appendChild(b);
         }
       }
+    }
+  }
+
+  calculateSolutionPH() {
+    if (this.beaker.size === 0) {
+      this.currentPH = 7.0;
+      return;
+    }
+
+    let hPlus = 0;
+    let ohMinus = 0;
+
+    // Check acid/base species
+    const h = this.beaker.get('H') || 0;
+    const cl = this.beaker.get('Cl') || 0;
+    const o = this.beaker.get('O') || 0;
+    const na = this.beaker.get('Na') || 0;
+    const k = this.beaker.get('K') || 0;
+    const n = this.beaker.get('N') || 0;
+
+    // If HCl in solution
+    hPlus += Math.min(h, cl);
+    // If NaOH / KOH in solution
+    ohMinus += Math.min(o, Math.max(na, k));
+    if (n > 0 && h > 0) ohMinus += 1; // NH3 weak base
+
+    if (hPlus > ohMinus) {
+      const diff = hPlus - ohMinus;
+      this.currentPH = Math.max(1.0, 7.0 - diff * 2.2);
+    } else if (ohMinus > hPlus) {
+      const diff = ohMinus - hPlus;
+      this.currentPH = Math.min(13.8, 7.0 + diff * 2.2);
+    } else {
+      this.currentPH = 7.0;
+    }
+  }
+
+  getIndicatorColor() {
+    const ph = this.currentPH;
+    const ind = this.indicator || 'universal';
+
+    if (ind === 'phenolphthalein') {
+      if (ph < 8.2) return 'linear-gradient(180deg, rgba(200, 230, 255, 0.35), rgba(150, 200, 255, 0.5))';
+      return 'linear-gradient(180deg, #ff007f, #d6006c)';
+    }
+
+    if (ind === 'bromothymol') {
+      if (ph < 6.0) return 'linear-gradient(180deg, #facc15, #ca8a04)';
+      if (ph <= 7.6) return 'linear-gradient(180deg, #22c55e, #15803d)';
+      return 'linear-gradient(180deg, #3b82f6, #1d4ed8)';
+    }
+
+    // Universal indicator
+    if (ph <= 3) return 'linear-gradient(180deg, #ef4444, #b91c1c)';
+    if (ph <= 6) return 'linear-gradient(180deg, #f59e0b, #d97706)';
+    if (ph <= 8) return 'linear-gradient(180deg, #10b981, #047857)';
+    if (ph <= 11) return 'linear-gradient(180deg, #06b6d4, #0e7490)';
+    return 'linear-gradient(180deg, #8b5cf6, #6d28d9)';
+  }
+
+  updateInstrumentsUI() {
+    const phVal = document.getElementById('lab-ph-val');
+    const phTag = document.getElementById('lab-ph-tag');
+    const tempVal = document.getElementById('lab-thermometer-val');
+    const steamEl = document.getElementById('beaker-steam');
+    const frostEl = document.getElementById('beaker-frost');
+
+    if (phVal) {
+      const ph = this.currentPH.toFixed(2);
+      let label = 'Neutral';
+      let tagClass = 'ph-neutral';
+      if (this.currentPH < 6.5) { label = 'Acidic'; tagClass = 'ph-acidic'; }
+      else if (this.currentPH > 7.5) { label = 'Basic'; tagClass = 'ph-basic'; }
+
+      phVal.innerHTML = `pH ${ph} <span id="lab-ph-tag" class="ph-badge ${tagClass}">${label}</span>`;
+    }
+
+    if (tempVal) {
+      const t = this.currentTempK.toFixed(1);
+      const dt = this.deltaTK.toFixed(1);
+      const sign = this.deltaTK >= 0 ? '+' : '';
+      tempVal.innerHTML = `${t} K <span id="lab-temp-delta" style="font-size: 0.7rem; color: ${this.deltaTK > 0 ? '#ff5e57' : this.deltaTK < 0 ? '#60a5fa' : 'var(--text-muted)'};">(ΔT ${sign}${dt} K)</span>`;
+    }
+
+    if (steamEl) {
+      steamEl.style.opacity = this.deltaTK >= 10 ? '1' : '0';
+    }
+    if (frostEl) {
+      frostEl.style.opacity = this.deltaTK <= -4 ? '1' : '0';
     }
   }
 
@@ -258,8 +436,12 @@ class AlchemistLab {
           window.soundSynth?.playReaction(true, comp.rarity || 'Common');
           this.logReaction(`[SUCCESS] Synthesized ${comp.name} (${comp.formula})!`);
 
+          // Apply thermal and precipitate physics
+          this.applyReactionPhenomena(comp, data);
+
           // Unlock compound in Codex
           this.unlockCompound(comp);
+          window.app?.checkTrophyUnlock('first_synthesis');
 
           // Show celebration modal
           this.showSynthesisModal(comp, data.message || 'Exothermic chemical bond achieved!');
@@ -282,13 +464,44 @@ class AlchemistLab {
         if (match) {
           window.soundSynth?.playReaction(true, match.rarity || 'Common');
           this.logReaction(`[SUCCESS] Synthesized ${match.name} (${match.formula})!`);
+          this.applyReactionPhenomena(match, {});
           this.unlockCompound(match);
+          window.app?.checkTrophyUnlock('first_synthesis');
           this.showSynthesisModal(match, match.message || 'Chemical synthesis successful!');
         } else {
           window.soundSynth?.playReaction(false);
           this.logReaction(`[INERT] No stable compound formed with these ratios. Try adjusting!`);
         }
       }, 700);
+    }
+  }
+
+  applyReactionPhenomena(comp, apiData) {
+    // Thermal Profile
+    const dT = apiData.temperatureChangeKelvin || 18.5;
+    this.deltaTK = dT;
+    this.currentTempK = 298.15 + this.deltaTK;
+    this.updateInstrumentsUI();
+
+    // Precipitate check
+    const prec = document.getElementById('beaker-precipitate');
+    if (!prec) return;
+
+    const f = (comp.formula || '').toUpperCase();
+    let precColor = null;
+    if (f.includes('AGCL') || f.includes('BASO4') || f.includes('CACO3')) precColor = '#ffffff';
+    else if (f.includes('PBI2')) precColor = '#ffcc00';
+    else if (f.includes('CU(OH)2') || f.includes('CU')) precColor = '#00d2d3';
+    else if (f.includes('FE(OH)3') || f.includes('FE2O3')) precColor = '#c0392b';
+
+    if (precColor) {
+      prec.style.height = '28%';
+      prec.style.background = precColor;
+      prec.classList.add('anim-precipitate');
+      window.soundSynth?.playPrecipitate();
+    } else {
+      prec.style.height = '0%';
+      prec.classList.remove('anim-precipitate');
     }
   }
 

@@ -18,10 +18,53 @@ class AtomSimulator {
     // Shell labels by principal quantum number n = 1..7
     this.shellNames = ['K', 'L', 'M', 'N', 'O', 'P', 'Q'];
 
+    this.activeSubtab = 'bohr';
+    this.flameIgnited = false;
+    this.flameIntensity = 0;
+    this.flameParticles = [];
+
     if (this.canvas) {
       this.initEvents();
+      this.initSubtabs();
+      this.initFlame();
       this.resize();
       window.addEventListener('resize', () => this.resize());
+    }
+  }
+
+  initSubtabs() {
+    document.querySelectorAll('.atom-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const subtab = btn.dataset.subtab;
+        this.switchSubtab(subtab);
+        window.soundSynth?.playClick();
+      });
+    });
+  }
+
+  switchSubtab(subtab) {
+    this.activeSubtab = subtab;
+    document.querySelectorAll('.atom-subtab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.subtab === subtab);
+    });
+
+    const bohrView = document.getElementById('atom-subview-bohr');
+    const aufbauView = document.getElementById('atom-subview-aufbau');
+    const flameView = document.getElementById('atom-subview-flame');
+    const bohrControls = document.getElementById('atom-bohr-controls');
+
+    if (bohrView) bohrView.style.display = subtab === 'bohr' ? 'block' : 'none';
+    if (aufbauView) aufbauView.style.display = subtab === 'aufbau' ? 'block' : 'none';
+    if (flameView) flameView.style.display = subtab === 'flame' ? 'flex' : 'none';
+    if (bohrControls) bohrControls.style.display = subtab === 'bohr' ? 'flex' : 'none';
+
+    if (subtab === 'bohr') {
+      this.resize();
+    } else if (subtab === 'aufbau') {
+      this.renderAufbau();
+    } else if (subtab === 'flame') {
+      this.renderSpectra();
+      this.drawFlameFrame();
     }
   }
 
@@ -290,6 +333,10 @@ class AtomSimulator {
                    this.generateConfig(shells);
     if (configEl) configEl.textContent = config;
 
+    this.renderAufbau();
+    this.renderSpectra();
+    this.updateFlameMeta();
+
     if (shellsTbody) {
       shellsTbody.innerHTML = '';
       shells.forEach((count, idx) => {
@@ -314,6 +361,352 @@ class AtomSimulator {
 
   generateConfig(shells) {
     return shells.map((count, i) => `${this.shellNames[i] || (i + 1)}:${count}`).join(' ');
+  }
+
+  // ===================================================================
+  // AUFBAU QUANTUM SUBSHELL DIAGRAM (s, p, d, f)
+  // ===================================================================
+  renderAufbau() {
+    const container = document.getElementById('aufbau-subshells-grid');
+    const badge = document.getElementById('aufbau-valence-badge');
+    if (!container || !this.currentElement) return;
+
+    const z = parseInt(this.currentElement.number || this.currentElement.atomic_number || 1, 10);
+    container.innerHTML = '';
+
+    // Madelung rule standard order
+    const subshells = [
+      { name: '1s', n: 1, cap: 2, boxes: 1 },
+      { name: '2s', n: 2, cap: 2, boxes: 1 },
+      { name: '2p', n: 2, cap: 6, boxes: 3 },
+      { name: '3s', n: 3, cap: 2, boxes: 1 },
+      { name: '3p', n: 3, cap: 6, boxes: 3 },
+      { name: '4s', n: 4, cap: 2, boxes: 1 },
+      { name: '3d', n: 3, cap: 10, boxes: 5 },
+      { name: '4p', n: 4, cap: 6, boxes: 3 },
+      { name: '5s', n: 5, cap: 2, boxes: 1 },
+      { name: '4d', n: 4, cap: 10, boxes: 5 },
+      { name: '5p', n: 5, cap: 6, boxes: 3 },
+      { name: '6s', n: 6, cap: 2, boxes: 1 },
+      { name: '4f', n: 4, cap: 14, boxes: 7 },
+      { name: '5d', n: 5, cap: 10, boxes: 5 },
+      { name: '6p', n: 6, cap: 6, boxes: 3 },
+      { name: '7s', n: 7, cap: 2, boxes: 1 },
+      { name: '5f', n: 5, cap: 14, boxes: 7 },
+      { name: '6d', n: 6, cap: 10, boxes: 5 },
+      { name: '7p', n: 7, cap: 6, boxes: 3 }
+    ];
+
+    let remaining = z;
+    let highestN = 1;
+    let valenceCount = 0;
+
+    subshells.forEach(sub => {
+      if (remaining <= 0) return;
+      const electronsInSub = Math.min(remaining, sub.cap);
+      remaining -= electronsInSub;
+
+      if (sub.n > highestN) {
+        highestN = sub.n;
+        valenceCount = (sub.name.endsWith('s') || sub.name.endsWith('p')) ? electronsInSub : 0;
+      } else if (sub.n === highestN) {
+        valenceCount += electronsInSub;
+      }
+
+      // Build orbital boxes adhering to Hund's rule
+      const boxElectrons = new Array(sub.boxes).fill(0);
+      for (let e = 0; e < electronsInSub; e++) {
+        if (e < sub.boxes) {
+          boxElectrons[e] = 1; // 1st spin up
+        } else {
+          boxElectrons[e - sub.boxes] = 2; // paired spin down
+        }
+      }
+
+      const card = document.createElement('div');
+      card.className = 'aufbau-subshell-card';
+      card.innerHTML = `
+        <span class="aufbau-subshell-label">${sub.name} <span style="font-size: 0.65rem; color: var(--text-muted);">(${electronsInSub})</span></span>
+        <div class="aufbau-boxes-row">
+          ${boxElectrons.map(count => `
+            <div class="orbital-box">
+              ${count >= 1 ? '<span class="spin-arrow-up">↑</span>' : ''}
+              ${count === 2 ? '<span class="spin-arrow-down">↓</span>' : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    if (badge) {
+      badge.textContent = `Valence Shell (n=${highestN}): ${valenceCount} e⁻`;
+    }
+  }
+
+  // ===================================================================
+  // FLAME TEST & EMISSION SPECTROSCOPY
+  // ===================================================================
+  initFlame() {
+    const btnIgnite = document.getElementById('btn-ignite-flame');
+    if (btnIgnite) {
+      btnIgnite.addEventListener('click', () => this.igniteFlame());
+    }
+
+    this.flameCanvas = document.getElementById('canvas-flame');
+    this.flameCtx = this.flameCanvas ? this.flameCanvas.getContext('2d') : null;
+
+    this.spectraCanvas = document.getElementById('canvas-spectra');
+    this.spectraCtx = this.spectraCanvas ? this.spectraCanvas.getContext('2d') : null;
+
+    this.animateFlame();
+  }
+
+  igniteFlame() {
+    this.flameIgnited = true;
+    this.flameIntensity = 1.0;
+    window.soundSynth?.playFlameBurner();
+
+    // Spawn burst particles
+    for (let i = 0; i < 35; i++) {
+      this.flameParticles.push({
+        x: 150 + (Math.random() - 0.5) * 20,
+        y: 180 + Math.random() * 20,
+        vx: (Math.random() - 0.5) * 4,
+        vy: -3 - Math.random() * 4,
+        size: 3 + Math.random() * 5,
+        life: 1.0,
+        decay: 0.02 + Math.random() * 0.03
+      });
+    }
+
+    this.updateFlameMeta();
+  }
+
+  getFlameProfile() {
+    if (!this.currentElement) return { color: '#3b82f6', name: 'Blue Methane', temp: '1400 °C', desc: 'Standard Bunsen burner base flame.' };
+    const sym = this.currentElement.symbol;
+
+    const profiles = {
+      'Li': { color: '#ff0055', name: 'Carmine / Magenta Red', temp: '1650 °C', desc: '670.8 nm transition from 2p to 2s in Lithium.' },
+      'Na': { color: '#ffb800', name: 'Intense Golden Yellow', temp: '1750 °C', desc: 'Classic 589.0 & 589.6 nm Sodium D-line emission doublet.' },
+      'K':  { color: '#b537f2', name: 'Lilac / Pale Violet', temp: '1600 °C', desc: '404.4 nm and 766.5 nm violet/infrared emission in Potassium.' },
+      'Rb': { color: '#e056fd', name: 'Red-Violet / Ruby', temp: '1620 °C', desc: 'Characteristic ruby red line doublet.' },
+      'Cs': { color: '#3498db', name: 'Sky Blue', temp: '1550 °C', desc: 'Blue spectral emissions at 455 nm and 459 nm.' },
+      'Ca': { color: '#ff6b4a', name: 'Brick Red / Orange', temp: '1680 °C', desc: 'Calcium oxide and hydroxide optical emission bands.' },
+      'Sr': { color: '#ff2a6d', name: 'Brilliant Crimson', temp: '1720 °C', desc: 'Strontium monochloride 660-680 nm red emissions.' },
+      'Ba': { color: '#2ed573', name: 'Apple Green', temp: '1780 °C', desc: 'Barium monochloride 515-530 nm green emission lines.' },
+      'Cu': { color: '#00f3ff', name: 'Emerald / Cyan-Green', temp: '1800 °C', desc: 'Copper(I) chloride atomic green-blue glow at 510 nm.' },
+      'B':  { color: '#1dd1a1', name: 'Bright Grass Green', temp: '1580 °C', desc: 'Boron trioxide green emission flash.' },
+      'Pb': { color: '#70a1ff', name: 'Faint Grayish-Blue', temp: '1450 °C', desc: 'Lead atomic emission.' }
+    };
+
+    return profiles[sym] || {
+      color: '#3b82f6',
+      name: 'Pale Gas Flame',
+      temp: '1400 °C',
+      desc: `${this.currentElement.name} does not produce a strongly prominent visible flame test color in standard atmospheric conditions.`
+    };
+  }
+
+  updateFlameMeta() {
+    const nameEl = document.getElementById('flame-color-name');
+    const notesEl = document.getElementById('flame-spectral-notes');
+    const profile = this.getFlameProfile();
+
+    if (nameEl) {
+      nameEl.textContent = this.flameIgnited ? profile.name : 'Natural Methane Flame';
+      nameEl.style.color = this.flameIgnited ? profile.color : '#fff';
+    }
+
+    if (notesEl) {
+      notesEl.innerHTML = `
+        <strong>${this.currentElement ? this.currentElement.name : 'Element'} Optical Test:</strong><br>
+        Flame Color: <span style="color: ${profile.color}; font-weight: 700;">${profile.name}</span> (~${profile.temp}).<br>
+        ${profile.desc}
+      `;
+    }
+  }
+
+  animateFlame() {
+    requestAnimationFrame(() => this.animateFlame());
+    this.drawFlameFrame();
+  }
+
+  drawFlameFrame() {
+    if (!this.flameCtx || !this.flameCanvas) return;
+    const ctx = this.flameCtx;
+    const w = this.flameCanvas.width;
+    const h = this.flameCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const bx = w / 2;
+    const by = 210;
+
+    // Draw Bunsen Burner Hardware
+    // Base
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(bx - 45, by + 30, 90, 16);
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(bx - 35, by + 22, 70, 8);
+    // Barrel
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(bx - 10, by - 40, 20, 65);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(bx - 12, by - 44, 24, 6);
+
+    // Active flame colors
+    const profile = this.getFlameProfile();
+    const flameCol = this.flameIgnited ? profile.color : '#3b82f6';
+    const flicker = Math.sin(Date.now() * 0.02) * 5 + Math.cos(Date.now() * 0.035) * 3;
+
+    // Outer flame plume
+    const outerGrad = ctx.createRadialGradient(bx, by - 80 + flicker, 8, bx, by - 55, 65);
+    outerGrad.addColorStop(0, flameCol);
+    outerGrad.addColorStop(0.6, flameCol.replace(')', ', 0.6)').replace('rgb', 'rgba'));
+    outerGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = outerGrad;
+    ctx.beginPath();
+    ctx.ellipse(bx, by - 65 + flicker, 24, 55, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Inner bright cone
+    const innerGrad = ctx.createRadialGradient(bx, by - 55, 2, bx, by - 50, 26);
+    innerGrad.addColorStop(0, '#ffffff');
+    innerGrad.addColorStop(0.5, '#00f3ff');
+    innerGrad.addColorStop(1, 'rgba(0, 243, 255, 0)');
+    ctx.fillStyle = innerGrad;
+    ctx.beginPath();
+    ctx.ellipse(bx, by - 50 + flicker * 0.5, 10, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Render & update flame burst particles
+    for (let i = this.flameParticles.length - 1; i >= 0; i--) {
+      const p = this.flameParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= p.decay;
+
+      if (p.life <= 0) {
+        this.flameParticles.splice(i, 1);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = flameCol;
+      ctx.globalAlpha = p.life;
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+    }
+  }
+
+  renderSpectra() {
+    if (!this.spectraCtx || !this.spectraCanvas) return;
+    const ctx = this.spectraCtx;
+    const w = this.spectraCanvas.width;
+    const h = this.spectraCanvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Continuous rainbow background (faded dark gradient)
+    const rainbow = ctx.createLinearGradient(0, 0, w, 0);
+    rainbow.addColorStop(0, '#1a0033');   // 380 nm Violet
+    rainbow.addColorStop(0.2, '#001a4d'); // 450 nm Blue
+    rainbow.addColorStop(0.4, '#003322'); // 500 nm Cyan
+    rainbow.addColorStop(0.6, '#1a3300'); // 550 nm Green
+    rainbow.addColorStop(0.8, '#4d3300'); // 600 nm Amber
+    rainbow.addColorStop(1.0, '#330000'); // 750 nm Red
+    ctx.fillStyle = rainbow;
+    ctx.fillRect(0, 0, w, h);
+
+    if (!this.currentElement) return;
+
+    // Get authentic or deterministic spectral lines (380 to 750 nm)
+    const lines = this.getEmissionWavelengths();
+
+    // Draw vertical spectral lines with glow
+    lines.forEach(nm => {
+      if (nm < 380 || nm > 750) return;
+      const x = ((nm - 380) / (750 - 380)) * w;
+      const col = this.nmToColor(nm);
+
+      // Line glow
+      ctx.strokeStyle = col;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+
+      // Sharp core line
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    });
+  }
+
+  getEmissionWavelengths() {
+    const sym = this.currentElement?.symbol;
+    const table = {
+      'H':  [410.2, 434.0, 486.1, 656.3], // Balmer series
+      'He': [447.1, 471.3, 492.2, 501.6, 587.6, 667.8],
+      'Li': [460.3, 497.2, 610.4, 670.8],
+      'C':  [426.7, 477.2, 538.0, 658.8],
+      'N':  [410.0, 463.1, 500.5, 568.0, 648.2],
+      'O':  [436.8, 557.7, 630.0, 777.4],
+      'Na': [589.0, 589.6, 616.1],
+      'Mg': [383.8, 457.1, 518.4],
+      'K':  [404.4, 766.5, 769.9],
+      'Ca': [422.7, 445.5, 616.2, 643.9],
+      'Fe': [404.6, 438.4, 495.8, 527.0, 532.8],
+      'Cu': [406.3, 510.5, 515.3, 521.8, 578.2],
+      'Hg': [404.7, 435.8, 546.1, 577.0, 579.1],
+      'Ne': [585.2, 588.2, 603.0, 614.3, 626.6, 640.2, 650.7]
+    };
+
+    if (table[sym]) return table[sym];
+
+    // Deterministic procedural lines for other elements based on Z
+    const z = parseInt(this.currentElement?.number || 1, 10);
+    const lines = [];
+    for (let i = 1; i <= 6; i++) {
+      const nm = 390 + ((z * 37 + i * 61) % 350);
+      lines.push(nm);
+    }
+    return lines.sort((a, b) => a - b);
+  }
+
+  nmToColor(wavelength) {
+    // Convert 380 - 750 nm to approximate RGB hex
+    let r = 0, g = 0, b = 0;
+    const wl = wavelength;
+    if (wl >= 380 && wl < 440) {
+      r = -(wl - 440) / (440 - 380);
+      b = 1.0;
+    } else if (wl >= 440 && wl < 490) {
+      g = (wl - 440) / (490 - 440);
+      b = 1.0;
+    } else if (wl >= 490 && wl < 510) {
+      g = 1.0;
+      b = -(wl - 510) / (510 - 490);
+    } else if (wl >= 510 && wl < 580) {
+      r = (wl - 510) / (580 - 510);
+      g = 1.0;
+    } else if (wl >= 580 && wl < 645) {
+      r = 1.0;
+      g = -(wl - 645) / (645 - 580);
+    } else if (wl >= 645 && wl <= 750) {
+      r = 1.0;
+    }
+    return `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`;
   }
 }
 

@@ -1768,3 +1768,307 @@ main.app-main {
     flex-wrap: wrap;
   }
 }
+
+/* ===================================================================
+   ENHANCED MODULES STYLING: AUFBAU, FLAME, VSEPR, INSTRUMENTS, TROPHIES
+   =================================================================== */
+
+/* Header Volume Slider */
+.volume-slider-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+}
+
+/* Spatial Keyboard Navigation Focus Outline */
+.element-card.spatial-focus {
+  outline: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 16px var(--accent-cyan), inset 0 0 8px rgba(0, 243, 255, 0.4);
+  z-index: 10;
+  transform: scale(1.08);
+}
+
+/* Atom Simulator Subtabs */
+.atom-subtabs-nav {
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 3px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+.atom-subtab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.atom-subtab-btn:hover {
+  color: #fff;
+}
+
+.atom-subtab-btn.active {
+  background: var(--accent-cyan);
+  color: #070a12;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+}
+
+/* Aufbau Subshell Energy Diagram */
+.aufbau-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.aufbau-subshell-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.aufbau-subshell-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 4px;
+}
+
+.aufbau-boxes-row {
+  display: flex;
+  gap: 4px;
+}
+
+.orbital-box {
+  width: 28px;
+  height: 34px;
+  border: 1.5px solid rgba(0, 243, 255, 0.4);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.spin-arrow-up {
+  color: var(--accent-cyan);
+}
+
+.spin-arrow-down {
+  color: var(--accent-rose);
+  margin-left: -2px;
+}
+
+/* Virtual Lab Instruments & Beaker Layers */
+.beaker-precipitate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  border-radius: 0 0 20px 20px;
+  transition: height 0.6s ease, background 0.4s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.beaker-steam {
+  position: absolute;
+  top: -20px;
+  left: 10%;
+  right: 10%;
+  height: 30px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.beaker-frost {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 24px 24px;
+  box-shadow: inset 0 0 25px rgba(96, 165, 250, 0.6);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.ph-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.ph-acidic { background: rgba(255, 42, 109, 0.25); color: #ff2a6d; border: 1px solid #ff2a6d; }
+.ph-neutral { background: rgba(0, 255, 136, 0.25); color: #00ff88; border: 1px solid #00ff88; }
+.ph-basic { background: rgba(59, 130, 246, 0.25); color: #3b82f6; border: 1px solid #3b82f6; }
+
+/* NFPA 704 Standard Fire Diamond */
+.nfpa-diamond-container {
+  width: 58px;
+  height: 58px;
+  position: relative;
+  transform: rotate(45deg);
+  margin: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nfpa-box {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  transform: rotate(-45deg);
+  color: #000;
+}
+
+.nfpa-health { top: 0; left: 0; background: #3b82f6; color: #fff; }
+.nfpa-fire { top: 0; right: 0; background: #ef4444; color: #fff; }
+.nfpa-reactivity { bottom: 0; right: 0; background: #eab308; color: #000; }
+.nfpa-special { bottom: 0; left: 0; background: #ffffff; color: #000; font-size: 0.7rem; }
+
+.ghs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+/* 2D Trend Scatter Plot Hover Tooltip */
+.trend-hover-badge {
+  background: rgba(12, 18, 32, 0.95);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  z-index: 20;
+}
+
+/* Achievement Trophies */
+.trophy-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  text-align: center;
+  transition: var(--transition);
+  opacity: 0.55;
+  filter: grayscale(80%);
+}
+
+.trophy-card.unlocked {
+  opacity: 1;
+  filter: none;
+  border-color: #ffb800;
+  box-shadow: 0 0 15px rgba(255, 184, 0, 0.25);
+}
+
+.trophy-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.trophy-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.trophy-desc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Balancer UI */
+.coeff-spinner {
+  width: 44px;
+  height: 38px;
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+}
+.coeff-spinner:focus {
+  border-color: var(--accent-cyan);
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+}
+
+.balance-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.balance-chip.balanced {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+.balance-chip.unbalanced {
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+}
+
+/* Mobile responsive enhancements */
+@media (max-width: 768px) {
+  .grid-container-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .app-header {
+    padding: 0.5rem 1rem;
+  }
+  .view-nav {
+    overflow-x: auto;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

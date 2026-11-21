@@ -7,6 +7,7 @@ class SoundSynthesizer {
   constructor() {
     this.ctx = null;
     this.enabled = localStorage.getItem('periodic_sound_enabled') !== 'false';
+    this.volume = parseFloat(localStorage.getItem('periodic_sound_volume') || '0.25');
     this.masterGain = null;
     this.initialized = false;
   }
@@ -18,7 +19,7 @@ class SoundSynthesizer {
       if (!AudioCtx) return;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.enabled ? 0.25 : 0;
+      this.masterGain.gain.value = this.enabled ? this.volume : 0;
       this.masterGain.connect(this.ctx.destination);
       this.initialized = true;
     } catch (e) {
@@ -33,12 +34,20 @@ class SoundSynthesizer {
     }
   }
 
+  setVolume(vol) {
+    this.volume = Math.max(0, Math.min(1, parseFloat(vol)));
+    localStorage.setItem('periodic_sound_volume', String(this.volume));
+    if (this.masterGain && this.ctx && this.enabled) {
+      this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+    }
+  }
+
   toggle() {
     this.ensureContext();
     this.enabled = !this.enabled;
     localStorage.setItem('periodic_sound_enabled', this.enabled ? 'true' : 'false');
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setValueAtTime(this.enabled ? 0.25 : 0, this.ctx.currentTime);
+      this.masterGain.gain.setValueAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime);
     }
     return this.enabled;
   }
@@ -269,6 +278,107 @@ class SoundSynthesizer {
         osc.start(now);
         osc.stop(now + 0.2);
       }
+    } catch (e) {}
+  }
+
+  playFlameBurner() {
+    if (!this.enabled) return;
+    this.ensureContext();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      // White noise buffer for roaring flame hiss
+      const bufferSize = this.ctx.sampleRate * 0.4;
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+      const whiteNoise = this.ctx.createBufferSource();
+      whiteNoise.buffer = buffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(400, now);
+      filter.frequency.exponentialRampToValueAtTime(900, now + 0.2);
+      filter.Q.value = 3.0;
+
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.masterGain);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.4);
+    } catch (e) {}
+  }
+
+  playPrecipitate() {
+    if (!this.enabled) return;
+    this.ensureContext();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      [659.25, 880, 1174.66].forEach((f, i) => {
+        const t = now + i * 0.05;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.35);
+      });
+    } catch (e) {}
+  }
+
+  playTrophyUnlock() {
+    if (!this.enabled) return;
+    this.ensureContext();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      const fanfare = [523.25, 659.25, 783.99, 1046.50];
+      fanfare.forEach((f, i) => {
+        const t = now + i * 0.1;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.25, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.65);
+      });
+    } catch (e) {}
+  }
+
+  playTimerTick() {
+    if (!this.enabled) return;
+    this.ensureContext();
+    if (!this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1200, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.035);
     } catch (e) {}
   }
 }

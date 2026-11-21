@@ -45,6 +45,14 @@ class AppCoordinator {
         this.updateSoundButtonUI();
       });
     }
+
+    const sliderVol = document.getElementById('sound-volume-slider');
+    if (sliderVol) {
+      sliderVol.value = window.soundSynth?.volume || 0.25;
+      sliderVol.addEventListener('input', (e) => {
+        window.soundSynth?.setVolume(e.target.value);
+      });
+    }
   }
 
   cycleTheme() {
@@ -76,6 +84,47 @@ class AppCoordinator {
     this.atom = new window.AtomSimulator('canvas-atom');
     this.lab = new window.AlchemistLab();
     this.quiz = new window.ElementDetectiveQuiz();
+
+    // Enhanced tool buttons in header
+    const btnScatter = document.getElementById('btn-open-scatter');
+    if (btnScatter) {
+      btnScatter.addEventListener('click', () => this.openScatterPlot());
+    }
+
+    const btnCompare = document.getElementById('btn-open-compare');
+    if (btnCompare) {
+      btnCompare.addEventListener('click', () => this.openCompareModal());
+    }
+
+    const btnTrophies = document.getElementById('btn-open-trophies');
+    if (btnTrophies) {
+      btnTrophies.addEventListener('click', () => this.openTrophiesModal());
+    }
+
+    // Modal Close Buttons
+    const btnCloseScatter = document.getElementById('trend-plot-modal-close');
+    if (btnCloseScatter) {
+      btnCloseScatter.addEventListener('click', () => {
+        window.soundSynth?.playClick();
+        this.closeAllModals();
+      });
+    }
+
+    const btnCloseCompare = document.getElementById('compare-modal-close');
+    if (btnCloseCompare) {
+      btnCloseCompare.addEventListener('click', () => {
+        window.soundSynth?.playClick();
+        this.closeAllModals();
+      });
+    }
+
+    const btnCloseTrophies = document.getElementById('trophies-modal-close');
+    if (btnCloseTrophies) {
+      btnCloseTrophies.addEventListener('click', () => {
+        window.soundSynth?.playClick();
+        this.closeAllModals();
+      });
+    }
 
     // 3D HUD controls
     const btnAutoRot = document.getElementById('btn-3d-autorotate');
@@ -166,8 +215,10 @@ class AppCoordinator {
     // Trigger canvas resize when switching to 3D or Atom views
     if (tab === '3d') {
       setTimeout(() => this.view3d?.resize(), 50);
+      if (this.view3d?.mode === 'vsepr') this.checkTrophyUnlock('vsepr_viewer');
     } else if (tab === 'atom') {
       setTimeout(() => this.atom?.resize(), 50);
+      this.checkTrophyUnlock('aufbau_explorer');
     } else if (tab === 'quiz') {
       if (!this.quiz?.currentCase) {
         this.quiz?.startNewCase();
@@ -227,6 +278,20 @@ class AppCoordinator {
         if (this.currentDrawerElement) {
           const z = this.currentDrawerElement.number || this.currentDrawerElement.atomic_number;
           window.soundSynth?.playElement(z);
+          this.checkTrophyUnlock('polyphonic_listener');
+        }
+      });
+    }
+
+    const btnPronounce = document.getElementById('btn-drawer-pronounce');
+    if (btnPronounce) {
+      btnPronounce.addEventListener('click', () => {
+        if (this.currentDrawerElement && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+          const ut = new SpeechSynthesisUtterance(this.currentDrawerElement.name);
+          ut.rate = 0.85;
+          ut.lang = 'en-US';
+          window.speechSynthesis.speak(ut);
         }
       });
     }
@@ -237,6 +302,18 @@ class AppCoordinator {
     this.currentDrawerElement = element;
 
     const z = element.number || element.atomic_number;
+
+    // Check Blitz Click
+    if (this.quiz?.blitzActive) {
+      this.quiz.handleBlitzElementClick(z);
+    }
+
+    // Trophies
+    this.checkTrophyUnlock('first_element');
+    if (element.category && element.category.toLowerCase().includes('noble gas')) {
+      this.checkTrophyUnlock('noble_virtuoso');
+    }
+
     const catColor = this.getCategoryColor(element.category);
     const mass = parseFloat(element.atomicMass || element.atomic_mass || element.mass || 0).toFixed(3);
     const electro = element.electronegativity ?? element.electronegativity_pauling ?? '-';
@@ -265,6 +342,34 @@ class AppCoordinator {
     const dSummary = document.getElementById('drawer-summary');
     const dUses = document.getElementById('drawer-uses');
     const dTrivia = document.getElementById('drawer-trivia');
+    const dRadius = document.getElementById('drawer-radius');
+    const dIoniz = document.getElementById('drawer-ionization');
+
+    if (dSym) dSym.textContent = element.symbol;
+    if (dNum) dNum.textContent = z;
+    if (dName) dName.textContent = element.name;
+    if (dCat) {
+      dCat.textContent = element.category || 'Element';
+      dCat.style.color = catColor;
+    }
+    if (dPhase) dPhase.textContent = element.phase || 'Unknown';
+    if (dMass) dMass.textContent = `${mass} u`;
+    if (dElectro) dElectro.textContent = electro;
+    if (dDensity) dDensity.textContent = density;
+    if (dMelt) dMelt.textContent = meltStr;
+    if (dBoil) dBoil.textContent = boilStr;
+    if (dConfig) dConfig.textContent = element.electronConfiguration || element.electron_configuration || '-';
+    if (dBlock) dBlock.textContent = `${(element.block || '').toUpperCase()}-block (Group ${element.group || '-'}, Period ${element.period || '-'})`;
+    if (dDiscovery) dDiscovery.textContent = year ? `${disc} (${year})` : disc;
+    if (dSummary) dSummary.textContent = element.summary || `${element.name} is a chemical element with symbol ${element.symbol} and atomic number ${z}.`;
+
+    const radVal = this.table?.getScatterVal(element, 'atomicRadius');
+    const ionVal = this.table?.getScatterVal(element, 'firstIonizationEnergy');
+    if (dRadius) dRadius.textContent = radVal ? `${radVal} pm` : '-';
+    if (dIoniz) dIoniz.textContent = ionVal ? `${ionVal} kJ/mol` : '-';
+
+    // NFPA 704 & GHS Safety Profile
+    this.populateSafetyData(element);
 
     if (dSym) dSym.textContent = element.symbol;
     if (dNum) dNum.textContent = z;
@@ -371,6 +476,12 @@ class AppCoordinator {
       } else if (e.key === 'm' || e.key === 'M') {
         window.soundSynth?.toggle();
         this.updateSoundButtonUI();
+      } else if (e.key === 'p' || e.key === 'P') {
+        this.openScatterPlot();
+      } else if (e.key === 'c' || e.key === 'C') {
+        this.openCompareModal();
+      } else if (e.key === 'a' || e.key === 'A') {
+        this.openTrophiesModal();
       } else if (e.key === '?') {
         this.toggleModal('shortcuts-modal');
       }
@@ -402,6 +513,106 @@ class AppCoordinator {
 
   closeAllModals() {
     document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  }
+
+  openScatterPlot() {
+    window.soundSynth?.playClick();
+    this.closeAllModals();
+    const modal = document.getElementById('trend-plot-modal');
+    if (modal) modal.classList.add('open');
+    this.table?.initScatterPlot();
+    this.checkTrophyUnlock('trend_master');
+  }
+
+  openCompareModal() {
+    window.soundSynth?.playClick();
+    this.closeAllModals();
+    const modal = document.getElementById('compare-modal');
+    if (modal) modal.classList.add('open');
+    this.table?.initComparison();
+    this.checkTrophyUnlock('radar_analyst');
+  }
+
+  openTrophiesModal() {
+    window.soundSynth?.playClick();
+    this.closeAllModals();
+    const modal = document.getElementById('trophies-modal');
+    if (modal) modal.classList.add('open');
+    this.quiz?.renderTrophiesGrid();
+  }
+
+  checkTrophyUnlock(trophyId) {
+    if (this.quiz && this.quiz.unlockTrophy) {
+      this.quiz.unlockTrophy(trophyId);
+    }
+  }
+
+  populateSafetyData(element) {
+    const healthEl = document.getElementById('nfpa-health');
+    const fireEl = document.getElementById('nfpa-fire');
+    const reactEl = document.getElementById('nfpa-reactivity');
+    const specialEl = document.getElementById('nfpa-special');
+    const ghsContainer = document.getElementById('drawer-ghs-container');
+
+    const z = parseInt(element.number || element.atomic_number, 10);
+    const cat = (element.category || '').toLowerCase();
+    const sym = element.symbol;
+
+    // NFPA 704 Calculations
+    let health = 1;
+    let fire = 0;
+    let reactivity = 0;
+    let special = '-';
+
+    // High toxicity
+    if ([33, 34, 35, 48, 80, 81, 82, 84].includes(z)) health = 4;
+    else if ([4, 9, 17, 24, 30].includes(z)) health = 3;
+    else if (cat.includes('noble gas')) health = 0;
+
+    // Flammability
+    if (sym === 'H' || sym === 'P') fire = 4;
+    else if (cat.includes('alkali metal')) fire = 3;
+    else if (cat.includes('alkaline earth')) fire = 2;
+    else if (cat.includes('noble gas')) fire = 0;
+
+    // Instability / Reactivity
+    if (cat.includes('alkali metal') || sym === 'F') reactivity = 3;
+    else if (cat.includes('alkaline earth')) reactivity = 2;
+    else if (z >= 84) reactivity = 2;
+
+    // Special
+    if (cat.includes('alkali metal')) special = '₩';
+    else if (sym === 'F' || sym === 'O' || sym === 'Cl') special = 'OX';
+    else if (z >= 84) special = '☢';
+
+    if (healthEl) healthEl.textContent = health;
+    if (fireEl) fireEl.textContent = fire;
+    if (reactEl) reactEl.textContent = reactivity;
+    if (specialEl) specialEl.textContent = special;
+
+    // GHS Badges
+    if (ghsContainer) {
+      ghsContainer.innerHTML = '';
+      const badges = [];
+
+      if (fire >= 3) badges.push({ icon: '🔥', label: 'Flammable' });
+      if (health >= 3) badges.push({ icon: '☠️', label: 'Toxic' });
+      if (sym === 'F' || sym === 'Cl' || cat.includes('alkali')) badges.push({ icon: '🧪', label: 'Corrosive' });
+      if (special === 'OX') badges.push({ icon: '⭕', label: 'Oxidizer' });
+      if (element.phase === 'Gas') badges.push({ icon: '💨', label: 'Compressed Gas' });
+      if (z >= 84) badges.push({ icon: '☢️', label: 'Radioactive' });
+
+      if (badges.length === 0) {
+        badges.push({ icon: 'ℹ️', label: 'Low Hazard' });
+      }
+
+      badges.forEach(b => {
+        const badge = document.createElement('span');
+        badge.className = 'ghs-badge';
+        badge.innerHTML = `<span>${b.icon}</span><span>${b.label}</span>`;
+        ghsContainer.appendChild(badge);
+      });
+    }
   }
 
   getCategoryColor(category) {
