@@ -1,5 +1,9 @@
 const elementsData = require('../data/elements.json');
 const compoundsData = require('../data/compounds.json');
+const { parseFormula } = require('../chemistry/formulaParser');
+const { balanceEquation } = require('../chemistry/equationBalancer');
+const { calculateThermodynamics } = require('../chemistry/thermodynamics');
+const { evaluatePrecipitation } = require('../chemistry/solubilityEngine');
 
 // Map of valid symbols for normalization
 const elementBySymbol = new Map();
@@ -10,14 +14,15 @@ elementsData.forEach(el => {
   elementByNormalizedSymbol.set(el.symbol.toLowerCase(), el);
 });
 
+const compoundByFormulaLower = new Map();
+compoundsData.forEach(comp => {
+  compoundByFormulaLower.set(comp.formula.toLowerCase(), comp);
+});
+
 const NOBLE_GASES = new Set(['He', 'Ne', 'Ar', 'Kr', 'Xe', 'Rn', 'Og']);
 
 /**
  * Normalizes user input into a standard counts map: { [symbol]: count }
- * Supports:
- * - Object: { H: 2, O: 1 } or { h: 2, o: 1 }
- * - Array of strings: ['H', 'H', 'O']
- * - Array of objects: [{ symbol: 'H', count: 2 }, { symbol: 'O', count: 1 }]
  */
 function normalizeInput(input) {
   const counts = {};
@@ -65,7 +70,6 @@ function normalizeInput(input) {
 
 /**
  * Checks whether an input contains inert noble gases that prevent a reaction
- * (excluding valid noble gas recipes like XeF4 and XeO3).
  */
 function checkNobleGasInertness(counts) {
   const symbols = Object.keys(counts);
@@ -79,7 +83,6 @@ function checkNobleGasInertness(counts) {
     const reqSymbols = Object.keys(req);
     const hasNoble = reqSymbols.some(s => NOBLE_GASES.has(s));
     if (hasNoble) {
-      // Check if input satisfies this recipe
       const matches = reqSymbols.every(s => (counts[s] || 0) >= req[s]);
       if (matches) {
         return null; // Proceed with synthesis!
@@ -87,7 +90,6 @@ function checkNobleGasInertness(counts) {
     }
   }
 
-  // Otherwise, noble gas acts inert
   const primaryNoble = elementBySymbol.get(presentNobles[0]);
   const nobleName = primaryNoble ? primaryNoble.name : presentNobles[0];
   const nobleSym = primaryNoble ? primaryNoble.symbol : presentNobles[0];
@@ -147,9 +149,113 @@ function checkSingleAtom(counts) {
 }
 
 /**
- * Main reaction logic function
+ * Handles multi-species / compound-level reaction synthesis
+ */
+function reactMultiSpecies(reactantsInput, conditions = {}) {
+  const tempK = conditions.tempK || 298.15;
+
+  const reactants = [];
+  if (Array.isArray(reactantsInput)) {
+    for (const item of reactantsInput) {
+      if (typeof item === 'string') {
+        reactants.push({ formula: item.trim(), moles: 1.0 });
+      } else if (item && typeof item === 'object') {
+        reactants.push({
+          formula: (item.formula || item.name || '').trim(),
+          moles: parseFloat(item.moles || item.quantity || 1.0)
+        });
+      }
+    }
+  }
+
+  if (reactants.length < 2) {
+    return {
+      success: false,
+      reason: 'insufficient_reactants',
+      message: 'Multi-species synthesis requires at least 2 distinct chemical reactants.'
+    };
+  }
+
+  const f1 = reactants[0].formula;
+  const f2 = reactants[1].formula;
+
+  // 1. Check for Acid-Base Neutralization
+  const isAcid = f => f.startsWith('H') || f === 'CH3COOH' || f === 'C2H4O2';
+  const isBase = f => f.includes('OH') || f === 'NH3';
+
+  if ((isAcid(f1) && isBase(f2)) || (isAcid(f2) && isBase(f1))) {
+    const acid = isAcid(f1) ? f1 : f2;
+    const base = isAcid(f1) ? f2 : f1;
+    let salt = 'NaCl';
+    if (acid === 'HCl' && base === 'NaOH') salt = 'NaCl';
+    else if (acid === 'HCl' && base === 'KOH') salt = 'KCl';
+    else if (acid === 'HNO3' && base === 'NaOH') salt = 'NaNO3';
+    else if (acid === 'H2SO4' && base === 'NaOH') salt = 'Na2SO4';
+    else if (acid === 'CH3COOH' && base === 'NaOH') salt = 'CH3COONa';
+
+    const balanced = balanceEquation(`${acid} + ${base} -> ${salt} + H2O`);
+    const thermo = calculateThermodynamics(balanced.reactants, balanced.products, tempK, 1.0);
+
+    return {
+      success: true,
+      reactionType: 'acid_base_neutralization',
+      balancedEquation: balanced.balanced,
+      products: balanced.products,
+      thermodynamics: thermo,
+      message: `Acid-base neutralization between ${acid} and ${base} yields ${salt} and H2O! ${thermo.thermalDescription}`
+    };
+  }
+
+  // 2. Check for Aqueous Precipitation
+  const precipCheck = evaluatePrecipitation(f1, f2);
+  if (precipCheck.success && precipCheck.formsPrecipitate) {
+    const parts = precipCheck.molecularEquation.split('->')[1].split('+');
+    const p1 = precipCheck.precipitate.formula;
+    const p2 = parts[1].replace('(aq)', '').replace('(s)↓', '').trim();
+    const balanced = balanceEquation(`${f1} + ${f2} -> ${p1} + ${p2}`);
+    const thermo = calculateThermodynamics(balanced.reactants, balanced.products, tempK, Math.min(reactants[0].moles, reactants[1].moles));
+
+    return {
+      success: true,
+      reactionType: 'precipitation',
+      balancedEquation: balanced.balanced,
+      precipitate: precipCheck.precipitate,
+      spectatorIons: precipCheck.spectatorIons,
+      netIonicEquation: precipCheck.netIonicEquation,
+      thermodynamics: thermo,
+      message: precipCheck.message + ` (${thermo.thermalDescription})`
+    };
+  }
+
+  // 3. Fallback: try equation balancer if reaction string can be deduced
+  try {
+    const balanced = balanceEquation(`${f1} + ${f2} -> H2O`);
+    const thermo = calculateThermodynamics(balanced.reactants, balanced.products, tempK, 1.0);
+    return {
+      success: true,
+      reactionType: balanced.reactionType,
+      balancedEquation: balanced.balanced,
+      thermodynamics: thermo,
+      message: `Chemical transformation completed: ${balanced.balanced}.`
+    };
+  } catch (err) {
+    return {
+      success: false,
+      reason: 'unreactive_mixture',
+      message: `${f1} and ${f2} mix in the reaction vessel without a spontaneous reaction at ${tempK} K.`
+    };
+  }
+}
+
+/**
+ * Main reaction logic function (handles both elemental synthesis and multi-species compounds)
  */
 function react(input) {
+  // If input contains multi-compound reactants array: { reactants: [...] }
+  if (input && typeof input === 'object' && Array.isArray(input.reactants)) {
+    return reactMultiSpecies(input.reactants, input.conditions);
+  }
+
   const counts = normalizeInput(input);
   const symbols = Object.keys(counts);
 
@@ -174,16 +280,13 @@ function react(input) {
   }
 
   // 3. Search for matching compound recipes
-  // First priority: Exact match (ratio and elements match exactly)
   let bestCompound = null;
-  let maxMultiplier = 0;
   let exactMatch = null;
 
   for (const compound of compoundsData) {
     const req = compound.elements || compound.requiredElements;
     const reqSymbols = Object.keys(req);
 
-    // Check if input has all required elements in sufficient quantities
     let canForm = true;
     let multiplier = Infinity;
 
@@ -201,7 +304,6 @@ function react(input) {
     }
 
     if (canForm && multiplier > 0) {
-      // Check if it is an exact match (no extra elements, and quantities match exactly)
       const hasExtraElements = symbols.some(s => !req[s]);
       const hasExcessAmounts = reqSymbols.some(s => counts[s] !== req[s] * multiplier);
 
@@ -210,7 +312,6 @@ function react(input) {
         break;
       }
 
-      // Track the candidate with highest complexity/atom count or multiplier
       const totalAtomsInCompound = Object.values(req).reduce((a, b) => a + b, 0);
       if (!bestCompound || totalAtomsInCompound > bestCompound.totalAtoms) {
         bestCompound = { compound, multiplier, totalAtoms: totalAtomsInCompound };
@@ -246,6 +347,18 @@ function react(input) {
       message += ` (Unreacted leftovers remaining: ${leftoverStr})`;
     }
 
+    // Calculate reaction thermodynamics for this synthesis
+    const reactantList = Object.entries(req).map(([sym, count]) => ({
+      formula: sym,
+      coefficient: count * multiplier
+    }));
+    const productList = [{
+      formula: compound.formula,
+      coefficient: multiplier
+    }];
+
+    const thermo = calculateThermodynamics(reactantList, productList, 298.15, multiplier);
+
     return {
       success: true,
       compound: {
@@ -255,10 +368,15 @@ function react(input) {
         category: compound.category,
         trivia: compound.trivia,
         elements: compound.elements,
-        requiredElements: compound.requiredElements
+        requiredElements: compound.requiredElements,
+        deltaHf: compound.deltaHf,
+        phaseSTP: compound.phaseSTP,
+        color: compound.color
       },
       yieldCount: multiplier,
       leftover: hasLeftover ? leftover : null,
+      thermodynamics: thermo,
+      reactionType: 'synthesis',
       message: message
     };
   }
@@ -296,5 +414,6 @@ module.exports = {
   react,
   normalizeInput,
   checkNobleGasInertness,
-  checkSingleAtom
+  checkSingleAtom,
+  reactMultiSpecies
 };

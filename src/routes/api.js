@@ -4,6 +4,10 @@ const router = express.Router();
 const elements = require('../data/elements.json');
 const compounds = require('../data/compounds.json');
 const { react } = require('./reactionEngine');
+const chemistryRoutes = require('./chemistry');
+
+// Mount chemistry computation routes (/api/chemistry/*)
+router.use('/chemistry', chemistryRoutes);
 
 // Fast lookup maps
 const elementByNumber = new Map();
@@ -132,6 +136,69 @@ router.get('/elements', (req, res) => {
   }
 
   res.json(result);
+});
+
+// -------------------------------------------------------------
+// GET /api/elements/trends?property=...
+// -------------------------------------------------------------
+router.get('/elements/trends', (req, res) => {
+  const { property } = req.query;
+  const supported = [
+    'atomicRadius',
+    'covalentRadius',
+    'firstIonizationEnergy',
+    'electronAffinity',
+    'electronegativity',
+    'atomicMass',
+    'density',
+    'meltingPoint',
+    'boilingPoint',
+    'standardReductionPotential'
+  ];
+
+  if (!property || !supported.includes(property)) {
+    return res.status(400).json({
+      error: 'Invalid or missing property query parameter',
+      message: `Property must be one of: ${supported.join(', ')}`,
+      supportedProperties: supported,
+      status: 400
+    });
+  }
+
+  const numericElements = elements.filter(el => typeof el[property] === 'number' && !isNaN(el[property]));
+
+  if (numericElements.length === 0) {
+    return res.status(404).json({
+      error: 'Property not available',
+      message: `No numeric values found across elements for property: '${property}'`,
+      status: 404
+    });
+  }
+
+  const values = numericElements.map(el => el[property]);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+
+  const results = elements.map(el => {
+    const val = el[property];
+    const isNum = typeof val === 'number' && !isNaN(val);
+    return {
+      number: el.number,
+      symbol: el.symbol,
+      name: el.name,
+      value: isNum ? val : null,
+      normalized: isNum ? Math.round(((val - min) / range) * 1000) / 1000 : null
+    };
+  });
+
+  res.json({
+    property,
+    min,
+    max,
+    count: values.length,
+    elements: results
+  });
 });
 
 // -------------------------------------------------------------
