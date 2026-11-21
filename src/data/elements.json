@@ -30,7 +30,42 @@
     "cpkHex": "#ffffff",
     "summary": "Hydrogen is a chemical element with chemical symbol H and atomic number 1. With an atomic weight of 1.00794 u, hydrogen is the lightest element on the periodic table. Its monatomic form (H) is the most abundant chemical substance in the Universe, constituting roughly 75% of all baryonic mass.",
     "discoveredBy": "Henry Cavendish",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 53,
+    "covalentRadius": 32,
+    "firstIonizationEnergy": 1312,
+    "electronAffinity": 72.769,
+    "oxidationStates": [
+      -1,
+      1
+    ],
+    "standardReductionPotential": 0.0,
+    "isotopes": [
+      {
+        "massNumber": 1,
+        "name": "Protium",
+        "abundancePercent": 99.9885,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 2,
+        "name": "Deuterium",
+        "abundancePercent": 0.0115,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 3,
+        "name": "Tritium",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "12.32 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 2,
@@ -63,7 +98,33 @@
     "cpkHex": "#d9ffff",
     "summary": "Helium is a chemical element with symbol He and atomic number 2. It is a colorless, odorless, tasteless, non-toxic, inert, monatomic gas that heads the noble gas group in the periodic table. Its boiling and melting points are the lowest among all the elements.",
     "discoveredBy": "Pierre Janssen",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 31,
+    "covalentRadius": 46,
+    "firstIonizationEnergy": 2372.3,
+    "electronAffinity": -48,
+    "oxidationStates": [
+      0
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 3,
+        "name": "Helium-3",
+        "abundancePercent": 0.000137,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 4,
+        "name": "Helium-4",
+        "abundancePercent": 99.999863,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 3,
@@ -84,7 +145,7 @@
     ],
     "electronConfiguration": "1s2 2s1",
     "funFacts": [
-      "Lithium is the least dense solid element\u2014it can easily float on water or kerosene.",
+      "Lithium is the least dense solid element—it can easily float on water or kerosene.",
       "It is so soft that it can be sliced with an ordinary butter knife.",
       "It was one of the three elements created in the first three minutes of the Big Bang."
     ],
@@ -95,9 +156,35 @@
     ],
     "spectralHex": "#FF1744",
     "cpkHex": "#cc80ff",
-    "summary": "Lithium (from Greek:\u03bb\u03af\u03b8\u03bf\u03c2 lithos, \"stone\") is a chemical element with the symbol Li and atomic number 3. It is a soft, silver-white metal belonging to the alkali metal group of chemical elements. Under standard conditions it is the lightest metal and the least dense solid element.",
+    "summary": "Lithium (from Greek:λίθος lithos, \"stone\") is a chemical element with the symbol Li and atomic number 3. It is a soft, silver-white metal belonging to the alkali metal group of chemical elements. Under standard conditions it is the lightest metal and the least dense solid element.",
     "discoveredBy": "Johan August Arfwedson",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 167,
+    "covalentRadius": 133,
+    "firstIonizationEnergy": 520.2,
+    "electronAffinity": 59.6326,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": -3.04,
+    "isotopes": [
+      {
+        "massNumber": 6,
+        "name": "Lithium-6",
+        "abundancePercent": 7.59,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 7,
+        "name": "Lithium-7",
+        "abundancePercent": 92.41,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 4,
@@ -131,7 +218,33 @@
     "cpkHex": "#c2ff00",
     "summary": "Beryllium is a chemical element with symbol Be and atomic number 4. It is created through stellar nucleosynthesis and is a relatively rare element in the universe. It is a divalent element which occurs naturally only in combination with other elements in minerals.",
     "discoveredBy": "Louis Nicolas Vauquelin",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 112,
+    "covalentRadius": 102,
+    "firstIonizationEnergy": 899.5,
+    "electronAffinity": -48,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -1.85,
+    "isotopes": [
+      {
+        "massNumber": 9,
+        "name": "Beryllium-9",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 10,
+        "name": "Beryllium-10",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "1.39 million years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 5,
@@ -165,7 +278,34 @@
     "cpkHex": "#ffb5b5",
     "summary": "Boron is a metalloid chemical element with symbol B and atomic number 5. Produced entirely by cosmic ray spallation and supernovae and not by stellar nucleosynthesis, it is a low-abundance element in both the Solar system and the Earth's crust. Boron is concentrated on Earth by the water-solubility of its more common naturally occurring compounds, the borate minerals.",
     "discoveredBy": "Joseph Louis Gay-Lussac",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 87,
+    "covalentRadius": 85,
+    "firstIonizationEnergy": 800.6,
+    "electronAffinity": 26.989,
+    "oxidationStates": [
+      -3,
+      3
+    ],
+    "standardReductionPotential": -0.87,
+    "isotopes": [
+      {
+        "massNumber": 10,
+        "name": "Boron-10",
+        "abundancePercent": 19.9,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 11,
+        "name": "Boron-11",
+        "abundancePercent": 80.1,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 6,
@@ -197,9 +337,50 @@
     ],
     "spectralHex": "#757575",
     "cpkHex": "#909090",
-    "summary": "Carbon (from Latin:carbo \"coal\") is a chemical element with symbol C and atomic number 6. On the periodic table, it is the first (row 2) of six elements in column (group) 14, which have in common the composition of their outer electron shell. It is nonmetallic and tetravalent\u2014making four electrons available to form covalent chemical bonds.",
+    "summary": "Carbon (from Latin:carbo \"coal\") is a chemical element with symbol C and atomic number 6. On the periodic table, it is the first (row 2) of six elements in column (group) 14, which have in common the composition of their outer electron shell. It is nonmetallic and tetravalent—making four electrons available to form covalent chemical bonds.",
     "discoveredBy": "Ancient Egypt",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 67,
+    "covalentRadius": 75,
+    "firstIonizationEnergy": 1086.5,
+    "electronAffinity": 121.7763,
+    "oxidationStates": [
+      -4,
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 12,
+        "name": "Carbon-12",
+        "abundancePercent": 98.93,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 13,
+        "name": "Carbon-13",
+        "abundancePercent": 1.07,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 14,
+        "name": "Carbon-14",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "5,730 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 7,
@@ -221,8 +402,8 @@
     "electronConfiguration": "1s2 2s2 2p3",
     "funFacts": [
       "Nitrogen gas makes up roughly 78% of Earth's atmosphere.",
-      "Liquid nitrogen boils at -196\u00b0C (-320\u00b0F) and instantly flash-freezes biological tissue.",
-      "The triple covalent bond in N\u2082 is one of the strongest bonds in chemistry, making nitrogen gas very inert."
+      "Liquid nitrogen boils at -196°C (-320°F) and instantly flash-freezes biological tissue.",
+      "The triple covalent bond in N₂ is one of the strongest bonds in chemistry, making nitrogen gas very inert."
     ],
     "everydayUses": [
       "Cryogenic preservation and culinary flash-freezing",
@@ -233,7 +414,40 @@
     "cpkHex": "#3050f8",
     "summary": "Nitrogen is a chemical element with symbol N and atomic number 7. It is the lightest pnictogen and at room temperature, it is a transparent, odorless diatomic gas. Nitrogen is a common element in the universe, estimated at about seventh in total abundance in the Milky Way and the Solar System.",
     "discoveredBy": "Daniel Rutherford",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 56,
+    "covalentRadius": 71,
+    "firstIonizationEnergy": 1402.3,
+    "electronAffinity": -6.8,
+    "oxidationStates": [
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 14,
+        "name": "Nitrogen-14",
+        "abundancePercent": 99.636,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 15,
+        "name": "Nitrogen-15",
+        "abundancePercent": 0.364,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 8,
@@ -256,7 +470,7 @@
     "funFacts": [
       "Liquid and solid oxygen are pale sky-blue and noticeably paramagnetic (attracted to magnets).",
       "Oxygen accounts for about 21% of Earth's air and nearly 50% of Earth's crust by mass.",
-      "Deep in the upper atmosphere, oxygen forms the ozone layer (O\u2083) that blocks lethal ultraviolet radiation."
+      "Deep in the upper atmosphere, oxygen forms the ozone layer (O₃) that blocks lethal ultraviolet radiation."
     ],
     "everydayUses": [
       "Medical oxygen respirators in hospitals",
@@ -267,7 +481,44 @@
     "cpkHex": "#ff0d0d",
     "summary": "Oxygen is a chemical element with symbol O and atomic number 8. It is a member of the chalcogen group on the periodic table and is a highly reactive nonmetal and oxidizing agent that readily forms compounds (notably oxides) with most elements. By mass, oxygen is the third-most abundant element in the universe, after hydrogen and helium.",
     "discoveredBy": "Carl Wilhelm Scheele",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 48,
+    "covalentRadius": 63,
+    "firstIonizationEnergy": 1313.9,
+    "electronAffinity": 140.976,
+    "oxidationStates": [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    "standardReductionPotential": 1.23,
+    "isotopes": [
+      {
+        "massNumber": 16,
+        "name": "Oxygen-16",
+        "abundancePercent": 99.757,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 17,
+        "name": "Oxygen-17",
+        "abundancePercent": 0.038,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 18,
+        "name": "Oxygen-18",
+        "abundancePercent": 0.205,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 9,
@@ -300,8 +551,26 @@
     "spectralHex": "#FFF59D",
     "cpkHex": "#90e050",
     "summary": "Fluorine is a chemical element with symbol F and atomic number 9. It is the lightest halogen and exists as a highly toxic pale yellow diatomic gas at standard conditions. As the most electronegative element, it is extremely reactive:almost all other elements, including some noble gases, form compounds with fluorine.",
-    "discoveredBy": "Andr\u00e9-Marie Amp\u00e8re",
-    "phase": "Gas"
+    "discoveredBy": "André-Marie Ampère",
+    "phase": "Gas",
+    "atomicRadius": 42,
+    "covalentRadius": 64,
+    "firstIonizationEnergy": 1681,
+    "electronAffinity": 328.1649,
+    "oxidationStates": [
+      -1
+    ],
+    "standardReductionPotential": 2.87,
+    "isotopes": [
+      {
+        "massNumber": 19,
+        "name": "Fluorine-19",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 10,
@@ -335,7 +604,41 @@
     "cpkHex": "#b3e3f5",
     "summary": "Neon is a chemical element with symbol Ne and atomic number 10. It is in group 18 (noble gases) of the periodic table. Neon is a colorless, odorless, inert monatomic gas under standard conditions, with about two-thirds the density of air.",
     "discoveredBy": "Morris Travers",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 38,
+    "covalentRadius": 67,
+    "firstIonizationEnergy": 2080.7,
+    "electronAffinity": -116,
+    "oxidationStates": [
+      0
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 20,
+        "name": "Neon-20",
+        "abundancePercent": 90.48,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 21,
+        "name": "Neon-21",
+        "abundancePercent": 0.27,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 22,
+        "name": "Neon-22",
+        "abundancePercent": 9.25,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 11,
@@ -368,9 +671,27 @@
     ],
     "spectralHex": "#FFD600",
     "cpkHex": "#ab5cf2",
-    "summary": "Sodium /\u02c8so\u028adi\u0259m/ is a chemical element with symbol Na (from Ancient Greek \u039d\u03ac\u03c4\u03c1\u03b9\u03bf) and atomic number 11. It is a soft, silver-white, highly reactive metal. In the Periodic table it is in column 1 (alkali metals), and shares with the other six elements in that column that it has a single electron in its outer shell, which it readily donates, creating a positively charged atom - a cation.",
+    "summary": "Sodium /ˈsoʊdiəm/ is a chemical element with symbol Na (from Ancient Greek Νάτριο) and atomic number 11. It is a soft, silver-white, highly reactive metal. In the Periodic table it is in column 1 (alkali metals), and shares with the other six elements in that column that it has a single electron in its outer shell, which it readily donates, creating a positively charged atom - a cation.",
     "discoveredBy": "Humphry Davy",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 190,
+    "covalentRadius": 155,
+    "firstIonizationEnergy": 495.8,
+    "electronAffinity": 52.867,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": -2.71,
+    "isotopes": [
+      {
+        "massNumber": 23,
+        "name": "Sodium-23",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 12,
@@ -405,7 +726,41 @@
     "cpkHex": "#8aff00",
     "summary": "Magnesium is a chemical element with symbol Mg and atomic number 12. It is a shiny gray solid which bears a close physical resemblance to the other five elements in the second column (Group 2, or alkaline earth metals) of the periodic table:they each have the same electron configuration in their outer electron shell producing a similar crystal structure. Magnesium is the ninth most abundant element in the universe.",
     "discoveredBy": "Joseph Black",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 145,
+    "covalentRadius": 139,
+    "firstIonizationEnergy": 737.7,
+    "electronAffinity": -40,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -2.37,
+    "isotopes": [
+      {
+        "massNumber": 24,
+        "name": "Magnesium-24",
+        "abundancePercent": 78.99,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 25,
+        "name": "Magnesium-25",
+        "abundancePercent": 10.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 26,
+        "name": "Magnesium-26",
+        "abundancePercent": 11.01,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 13,
@@ -440,7 +795,25 @@
     "cpkHex": "#bfa6a6",
     "summary": "Aluminium (or aluminum; see different endings) is a chemical element in the boron group with symbol Al and atomic number 13. It is a silvery-white, soft, nonmagnetic, ductile metal. Aluminium is the third most abundant element (after oxygen and silicon), and the most abundant metal, in the Earth's crust.",
     "discoveredBy": null,
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 118,
+    "covalentRadius": 126,
+    "firstIonizationEnergy": 577.5,
+    "electronAffinity": 41.762,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": -1.66,
+    "isotopes": [
+      {
+        "massNumber": 27,
+        "name": "Aluminium-27",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 14,
@@ -463,7 +836,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p2",
     "funFacts": [
       "Silicon is the backbone of modern electronics and computing (Silicon Valley).",
-      "It is the second most abundant element in Earth's crust after oxygen, mainly as quartz (SiO\u2082).",
+      "It is the second most abundant element in Earth's crust after oxygen, mainly as quartz (SiO₂).",
       "Silicon carbide is used as a synthetic diamond substitute (moissanite) and heavy industrial abrasive."
     ],
     "everydayUses": [
@@ -474,8 +847,28 @@
     "spectralHex": "#90A4AE",
     "cpkHex": "#f0c8a0",
     "summary": "Silicon is a chemical element with symbol Si and atomic number 14. It is a tetravalent metalloid, more reactive than germanium, the metalloid directly below it in the table. Controversy about silicon's character dates to its discovery.",
-    "discoveredBy": "J\u00f6ns Jacob Berzelius",
-    "phase": "Solid"
+    "discoveredBy": "Jöns Jacob Berzelius",
+    "phase": "Solid",
+    "atomicRadius": 111,
+    "covalentRadius": 116,
+    "firstIonizationEnergy": 786.5,
+    "electronAffinity": 134.0684,
+    "oxidationStates": [
+      -4,
+      2,
+      4
+    ],
+    "standardReductionPotential": -0.86,
+    "isotopes": [
+      {
+        "massNumber": 28,
+        "name": "Silicon-28",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 15,
@@ -508,9 +901,29 @@
     ],
     "spectralHex": "#FF7043",
     "cpkHex": "#ff8000",
-    "summary": "Phosphorus is a chemical element with symbol P and atomic number 15. As an element, phosphorus exists in two major forms\u2014white phosphorus and red phosphorus\u2014but due to its high reactivity, phosphorus is never found as a free element on Earth. Instead phosphorus-containing minerals are almost always present in their maximally oxidised state, as inorganic phosphate rocks.",
+    "summary": "Phosphorus is a chemical element with symbol P and atomic number 15. As an element, phosphorus exists in two major forms—white phosphorus and red phosphorus—but due to its high reactivity, phosphorus is never found as a free element on Earth. Instead phosphorus-containing minerals are almost always present in their maximally oxidised state, as inorganic phosphate rocks.",
     "discoveredBy": "Hennig Brand",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 98,
+    "covalentRadius": 111,
+    "firstIonizationEnergy": 1011.8,
+    "electronAffinity": 72.037,
+    "oxidationStates": [
+      -3,
+      3,
+      5
+    ],
+    "standardReductionPotential": -0.41,
+    "isotopes": [
+      {
+        "massNumber": 31,
+        "name": "Phosphorus-31",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 16,
@@ -545,7 +958,28 @@
     "cpkHex": "#ffff30",
     "summary": "Sulfur or sulphur (see spelling differences) is a chemical element with symbol S and atomic number 16. It is an abundant, multivalent non-metal. Under normal conditions, sulfur atoms form cyclic octatomic molecules with chemical formula S8.",
     "discoveredBy": "Ancient china",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 88,
+    "covalentRadius": 103,
+    "firstIonizationEnergy": 999.6,
+    "electronAffinity": 200.4101,
+    "oxidationStates": [
+      -2,
+      2,
+      4,
+      6
+    ],
+    "standardReductionPotential": 0.14,
+    "isotopes": [
+      {
+        "massNumber": 32,
+        "name": "Sulfur-32",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 17,
@@ -580,7 +1014,37 @@
     "cpkHex": "#1ff01f",
     "summary": "Chlorine is a chemical element with symbol Cl and atomic number 17. It also has a relative atomic mass of 35.5. Chlorine is in the halogen group (17) and is the second lightest halogen following fluorine.",
     "discoveredBy": "Carl Wilhelm Scheele",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 79,
+    "covalentRadius": 99,
+    "firstIonizationEnergy": 1251.2,
+    "electronAffinity": 348.575,
+    "oxidationStates": [
+      -1,
+      1,
+      3,
+      5,
+      7
+    ],
+    "standardReductionPotential": 1.36,
+    "isotopes": [
+      {
+        "massNumber": 35,
+        "name": "Chlorine-35",
+        "abundancePercent": 75.76,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 37,
+        "name": "Chlorine-37",
+        "abundancePercent": 24.24,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 18,
@@ -615,7 +1079,25 @@
     "cpkHex": "#80d1e3",
     "summary": "Argon is a chemical element with symbol Ar and atomic number 18. It is in group 18 of the periodic table and is a noble gas. Argon is the third most common gas in the Earth's atmosphere, at 0.934% (9,340 ppmv), making it over twice as abundant as the next most common atmospheric gas, water vapor (which averages about 4000 ppmv, but varies greatly), and 23 times as abundant as the next most common non-condensing atmospheric gas, carbon dioxide (400 ppmv), and more than 500 times as abundant as the next most common noble gas, neon (18 ppmv).",
     "discoveredBy": "Lord Rayleigh",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 71,
+    "covalentRadius": 96,
+    "firstIonizationEnergy": 1520.6,
+    "electronAffinity": -96,
+    "oxidationStates": [
+      0
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 40,
+        "name": "Argon-40",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 19,
@@ -651,7 +1133,41 @@
     "cpkHex": "#8f40d4",
     "summary": "Potassium is a chemical element with symbol K (derived from Neo-Latin, kalium) and atomic number 19. It was first isolated from potash, the ashes of plants, from which its name is derived. In the Periodic table, potassium is one of seven elements in column (group) 1 (alkali metals):they all have a single valence electron in their outer electron shell, which they readily give up to create an atom with a positive charge - a cation, and combine with anions to form salts.",
     "discoveredBy": "Humphry Davy",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 243,
+    "covalentRadius": 196,
+    "firstIonizationEnergy": 418.8,
+    "electronAffinity": 48.383,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": -2.93,
+    "isotopes": [
+      {
+        "massNumber": 39,
+        "name": "Potassium-39",
+        "abundancePercent": 93.258,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 40,
+        "name": "Potassium-40",
+        "abundancePercent": 0.012,
+        "isRadioactive": true,
+        "halfLife": "1.25 billion years",
+        "decayMode": "beta- / electron capture"
+      },
+      {
+        "massNumber": 41,
+        "name": "Potassium-41",
+        "abundancePercent": 6.73,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 20,
@@ -675,7 +1191,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2",
     "funFacts": [
       "Calcium is the fifth most abundant element in Earth's crust and the most abundant metal in the human body.",
-      "Limestone, marble, chalk, pearls, and seashells are all made mostly of calcium carbonate (CaCO\u2083).",
+      "Limestone, marble, chalk, pearls, and seashells are all made mostly of calcium carbonate (CaCO₃).",
       "Pure elemental calcium metal reacts steadily with water, bubbling off hydrogen gas."
     ],
     "everydayUses": [
@@ -687,7 +1203,25 @@
     "cpkHex": "#3dff00",
     "summary": "Calcium is a chemical element with symbol Ca and atomic number 20. Calcium is a soft gray alkaline earth metal, fifth-most-abundant element by mass in the Earth's crust. The ion Ca2+ is also the fifth-most-abundant dissolved ion in seawater by both molarity and mass, after sodium, chloride, magnesium, and sulfate.",
     "discoveredBy": "Humphry Davy",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 194,
+    "covalentRadius": 171,
+    "firstIonizationEnergy": 589.8,
+    "electronAffinity": 2.37,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -2.87,
+    "isotopes": [
+      {
+        "massNumber": 40,
+        "name": "Calcium-40",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 21,
@@ -723,7 +1257,25 @@
     "cpkHex": "#e6e6e6",
     "summary": "Scandium is a chemical element with symbol Sc and atomic number 21. A silvery-white metallic d-block element, it has historically been sometimes classified as a rare earth element, together with yttrium and the lanthanoids. It was discovered in 1879 by spectral analysis of the minerals euxenite and gadolinite from Scandinavia.",
     "discoveredBy": "Lars Fredrik Nilson",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 184,
+    "covalentRadius": 148,
+    "firstIonizationEnergy": 633.1,
+    "electronAffinity": 18,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": -2.08,
+    "isotopes": [
+      {
+        "massNumber": 45,
+        "name": "Scandium-45",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 22,
@@ -748,7 +1300,7 @@
     "funFacts": [
       "Titanium is as strong as steel but roughly 45% lighter, with exceptional resistance to corrosion.",
       "It is biocompatible and osseointegrates, meaning human bone tissue grows directly into titanium implants.",
-      "Titanium dioxide (TiO\u2082) is the brightest white pigment known and is used in nearly all white paints, sunscreens, and frosting."
+      "Titanium dioxide (TiO₂) is the brightest white pigment known and is used in nearly all white paints, sunscreens, and frosting."
     ],
     "everydayUses": [
       "White pigment in paints, plastics, and sunscreen",
@@ -759,7 +1311,27 @@
     "cpkHex": "#bfc2c7",
     "summary": "Titanium is a chemical element with symbol Ti and atomic number 22. It is a lustrous transition metal with a silver color, low density and high strength. It is highly resistant to corrosion in sea water, aqua regia and chlorine.",
     "discoveredBy": "William Gregor",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 176,
+    "covalentRadius": 136,
+    "firstIonizationEnergy": 658.8,
+    "electronAffinity": 7.289,
+    "oxidationStates": [
+      2,
+      3,
+      4
+    ],
+    "standardReductionPotential": -1.63,
+    "isotopes": [
+      {
+        "massNumber": 48,
+        "name": "Titanium-48",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 23,
@@ -782,7 +1354,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d3",
     "funFacts": [
-      "Named after Vanad\u00eds, the Old Norse goddess of beauty and fertility, because of its gorgeously colorful chemical solutions.",
+      "Named after Vanadís, the Old Norse goddess of beauty and fertility, because of its gorgeously colorful chemical solutions.",
       "Henry Ford used vanadium steel in the Model T to make it lighter, stronger, and more durable than competitors.",
       "Certain marine creatures like sea squirts concentrate vanadium in their blood to levels 10 million times higher than surrounding seawater."
     ],
@@ -794,8 +1366,29 @@
     "spectralHex": "#78909C",
     "cpkHex": "#a6a6ab",
     "summary": "Vanadium is a chemical element with symbol V and atomic number 23. It is a hard, silvery grey, ductile and malleable transition metal. The element is found only in chemically combined form in nature, but once isolated artificially, the formation of an oxide layer stabilizes the free metal somewhat against further oxidation.",
-    "discoveredBy": "Andr\u00e9s Manuel del R\u00edo",
-    "phase": "Solid"
+    "discoveredBy": "Andrés Manuel del Río",
+    "phase": "Solid",
+    "atomicRadius": 171,
+    "covalentRadius": 134,
+    "firstIonizationEnergy": 650.9,
+    "electronAffinity": 50.911,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "standardReductionPotential": -1.18,
+    "isotopes": [
+      {
+        "massNumber": 51,
+        "name": "Vanadium-51",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 24,
@@ -831,7 +1424,27 @@
     "cpkHex": "#8a99c7",
     "summary": "Chromium is a chemical element with symbol Cr and atomic number 24. It is the first element in Group 6. It is a steely-gray, lustrous, hard and brittle metal which takes a high polish, resists tarnishing, and has a high melting point.",
     "discoveredBy": "Louis Nicolas Vauquelin",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 166,
+    "covalentRadius": 122,
+    "firstIonizationEnergy": 652.9,
+    "electronAffinity": 65.21,
+    "oxidationStates": [
+      2,
+      3,
+      6
+    ],
+    "standardReductionPotential": -0.74,
+    "isotopes": [
+      {
+        "massNumber": 52,
+        "name": "Chromium-52",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 25,
@@ -856,7 +1469,7 @@
     "funFacts": [
       "Manganese is essential for human bone metabolism and the oxygen-evolving complex in photosynthesis.",
       "Massive fields of potato-sized manganese nodules carpet vast areas of the deep abyssal ocean floor.",
-      "Potassium permanganate (KMnO\u2084) is a dark violet disinfectant that turns brown upon oxidation."
+      "Potassium permanganate (KMnO₄) is a dark violet disinfectant that turns brown upon oxidation."
     ],
     "everydayUses": [
       "De-sulfurizing and hardening steel alloys",
@@ -867,7 +1480,29 @@
     "cpkHex": "#9c7ac7",
     "summary": "Manganese is a chemical element with symbol Mn and atomic number 25. It is not found as a free element in nature; it is often found in combination with iron, and in many minerals. Manganese is a metal with important industrial metal alloy uses, particularly in stainless steels.",
     "discoveredBy": "Torbern Olof Bergman",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 161,
+    "covalentRadius": 119,
+    "firstIonizationEnergy": 717.3,
+    "electronAffinity": -50,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "standardReductionPotential": -1.18,
+    "isotopes": [
+      {
+        "massNumber": 55,
+        "name": "Manganese-55",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 26,
@@ -903,7 +1538,51 @@
     "cpkHex": "#e06633",
     "summary": "Iron is a chemical element with symbol Fe (from Latin:ferrum) and atomic number 26. It is a metal in the first transition series. It is by mass the most common element on Earth, forming much of Earth's outer and inner core.",
     "discoveredBy": "5000 BC",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 156,
+    "covalentRadius": 116,
+    "firstIonizationEnergy": 762.5,
+    "electronAffinity": 14.785,
+    "oxidationStates": [
+      2,
+      3,
+      6
+    ],
+    "standardReductionPotential": -0.44,
+    "isotopes": [
+      {
+        "massNumber": 54,
+        "name": "Iron-54",
+        "abundancePercent": 5.85,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 56,
+        "name": "Iron-56",
+        "abundancePercent": 91.75,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 57,
+        "name": "Iron-57",
+        "abundancePercent": 2.12,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 58,
+        "name": "Iron-58",
+        "abundancePercent": 0.28,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 27,
@@ -939,7 +1618,26 @@
     "cpkHex": "#f090a0",
     "summary": "Cobalt is a chemical element with symbol Co and atomic number 27. Like nickel, cobalt in the Earth's crust is found only in chemically combined form, save for small deposits found in alloys of natural meteoric iron. The free element, produced by reductive smelting, is a hard, lustrous, silver-gray metal.",
     "discoveredBy": "Georg Brandt",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 152,
+    "covalentRadius": 111,
+    "firstIonizationEnergy": 760.4,
+    "electronAffinity": 63.898,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": -0.28,
+    "isotopes": [
+      {
+        "massNumber": 59,
+        "name": "Cobalt-59",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 28,
@@ -975,7 +1673,26 @@
     "cpkHex": "#50d050",
     "summary": "Nickel is a chemical element with symbol Ni and atomic number 28. It is a silvery-white lustrous metal with a slight golden tinge. Nickel belongs to the transition metals and is hard and ductile.",
     "discoveredBy": "Axel Fredrik Cronstedt",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 149,
+    "covalentRadius": 110,
+    "firstIonizationEnergy": 737.1,
+    "electronAffinity": 111.65,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": -0.25,
+    "isotopes": [
+      {
+        "massNumber": 59,
+        "name": "Nickel-59",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 29,
@@ -1011,7 +1728,34 @@
     "cpkHex": "#c88033",
     "summary": "Copper is a chemical element with symbol Cu (from Latin:cuprum) and atomic number 29. It is a soft, malleable and ductile metal with very high thermal and electrical conductivity. A freshly exposed surface of pure copper has a reddish-orange color.",
     "discoveredBy": "Middle East",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 145,
+    "covalentRadius": 112,
+    "firstIonizationEnergy": 745.5,
+    "electronAffinity": 119.235,
+    "oxidationStates": [
+      1,
+      2
+    ],
+    "standardReductionPotential": 0.34,
+    "isotopes": [
+      {
+        "massNumber": 63,
+        "name": "Copper-63",
+        "abundancePercent": 69.17,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 65,
+        "name": "Copper-65",
+        "abundancePercent": 30.83,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 30,
@@ -1047,7 +1791,25 @@
     "cpkHex": "#7d80b0",
     "summary": "Zinc, in commerce also spelter, is a chemical element with symbol Zn and atomic number 30. It is the first element of group 12 of the periodic table. In some respects zinc is chemically similar to magnesium:its ion is of similar size and its only common oxidation state is +2.",
     "discoveredBy": "India",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 142,
+    "covalentRadius": 118,
+    "firstIonizationEnergy": 906.4,
+    "electronAffinity": -58,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -0.76,
+    "isotopes": [
+      {
+        "massNumber": 65,
+        "name": "Zinc-65",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 31,
@@ -1070,7 +1832,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p1",
     "funFacts": [
-      "Gallium melts at 29.76\u00b0C (85.57\u00b0F), meaning a solid lump will melt directly in your warm hand.",
+      "Gallium melts at 29.76°C (85.57°F), meaning a solid lump will melt directly in your warm hand.",
       "Unlike most substances, gallium expands by 3.1% when it solidifies, similar to water freezing into ice.",
       "It wets glass and porcelain, creating brilliant mirror-like surfaces."
     ],
@@ -1081,9 +1843,28 @@
     ],
     "spectralHex": "#40C4FF",
     "cpkHex": "#c28f8f",
-    "summary": "Gallium is a chemical element with symbol Ga and atomic number 31. Elemental gallium does not occur in free form in nature, but as the gallium(III) compounds that are in trace amounts in zinc ores and in bauxite. Gallium is a soft, silvery metal, and elemental gallium is a brittle solid at low temperatures, and melts at 29.76 \u00b0C (85.57 \u00b0F) (slightly above room temperature).",
+    "summary": "Gallium is a chemical element with symbol Ga and atomic number 31. Elemental gallium does not occur in free form in nature, but as the gallium(III) compounds that are in trace amounts in zinc ores and in bauxite. Gallium is a soft, silvery metal, and elemental gallium is a brittle solid at low temperatures, and melts at 29.76 °C (85.57 °F) (slightly above room temperature).",
     "discoveredBy": "Lecoq de Boisbaudran",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 136,
+    "covalentRadius": 124,
+    "firstIonizationEnergy": 578.8,
+    "electronAffinity": 41,
+    "oxidationStates": [
+      1,
+      3
+    ],
+    "standardReductionPotential": -0.53,
+    "isotopes": [
+      {
+        "massNumber": 70,
+        "name": "Gallium-70",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 32,
@@ -1119,7 +1900,26 @@
     "cpkHex": "#668f8f",
     "summary": "Germanium is a chemical element with symbol Ge and atomic number 32. It is a lustrous, hard, grayish-white metalloid in the carbon group, chemically similar to its group neighbors tin and silicon. Purified germanium is a semiconductor, with an appearance most similar to elemental silicon.",
     "discoveredBy": "Clemens Winkler",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 125,
+    "covalentRadius": 121,
+    "firstIonizationEnergy": 762,
+    "electronAffinity": 118.9352,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": 0.12,
+    "isotopes": [
+      {
+        "massNumber": 73,
+        "name": "Germanium-73",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 33,
@@ -1155,7 +1955,27 @@
     "cpkHex": "#bd80e3",
     "summary": "Arsenic is a chemical element with symbol As and atomic number 33. Arsenic occurs in many minerals, usually in conjunction with sulfur and metals, and also as a pure elemental crystal. Arsenic is a metalloid.",
     "discoveredBy": "Bronze Age",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 114,
+    "covalentRadius": 121,
+    "firstIonizationEnergy": 947,
+    "electronAffinity": 77.65,
+    "oxidationStates": [
+      -3,
+      3,
+      5
+    ],
+    "standardReductionPotential": 0.25,
+    "isotopes": [
+      {
+        "massNumber": 75,
+        "name": "Arsenic-75",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 34,
@@ -1190,8 +2010,28 @@
     "spectralHex": "#00B0FF",
     "cpkHex": "#ffa100",
     "summary": "Selenium is a chemical element with symbol Se and atomic number 34. It is a nonmetal with properties that are intermediate between those of its periodic table column-adjacent chalcogen elements sulfur and tellurium. It rarely occurs in its elemental state in nature, or as pure ore compounds.",
-    "discoveredBy": "J\u00f6ns Jakob Berzelius",
-    "phase": "Solid"
+    "discoveredBy": "Jöns Jakob Berzelius",
+    "phase": "Solid",
+    "atomicRadius": 103,
+    "covalentRadius": 116,
+    "firstIonizationEnergy": 941,
+    "electronAffinity": 194.9587,
+    "oxidationStates": [
+      -2,
+      4,
+      6
+    ],
+    "standardReductionPotential": 0.74,
+    "isotopes": [
+      {
+        "massNumber": 79,
+        "name": "Selenium-79",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 35,
@@ -1225,9 +2065,30 @@
     ],
     "spectralHex": "#B71C1C",
     "cpkHex": "#a62929",
-    "summary": "Bromine (from Ancient Greek:\u03b2\u03c1\u1ff6\u03bc\u03bf\u03c2, br\u00f3mos, meaning \"stench\") is a chemical element with symbol Br, and atomic number 35. It is a halogen. The element was isolated independently by two chemists, Carl Jacob L\u00f6wig and Antoine Jerome Balard, in 1825\u20131826.",
-    "discoveredBy": "Antoine J\u00e9r\u00f4me Balard",
-    "phase": "Liquid"
+    "summary": "Bromine (from Ancient Greek:βρῶμος, brómos, meaning \"stench\") is a chemical element with symbol Br, and atomic number 35. It is a halogen. The element was isolated independently by two chemists, Carl Jacob Löwig and Antoine Jerome Balard, in 1825–1826.",
+    "discoveredBy": "Antoine Jérôme Balard",
+    "phase": "Liquid",
+    "atomicRadius": 94,
+    "covalentRadius": 114,
+    "firstIonizationEnergy": 1139.9,
+    "electronAffinity": 324.537,
+    "oxidationStates": [
+      -1,
+      1,
+      3,
+      5
+    ],
+    "standardReductionPotential": 1.07,
+    "isotopes": [
+      {
+        "massNumber": 80,
+        "name": "Bromine-80",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 36,
@@ -1261,9 +2122,28 @@
     ],
     "spectralHex": "#CE93D8",
     "cpkHex": "#5cb8d1",
-    "summary": "Krypton (from Greek:\u03ba\u03c1\u03c5\u03c0\u03c4\u03cc\u03c2 kryptos \"the hidden one\") is a chemical element with symbol Kr and atomic number 36. It is a member of group 18 (noble gases) elements. A colorless, odorless, tasteless noble gas, krypton occurs in trace amounts in the atmosphere, is isolated by fractionally distilling liquefied air, and is often used with other rare gases in fluorescent lamps.",
+    "summary": "Krypton (from Greek:κρυπτός kryptos \"the hidden one\") is a chemical element with symbol Kr and atomic number 36. It is a member of group 18 (noble gases) elements. A colorless, odorless, tasteless noble gas, krypton occurs in trace amounts in the atmosphere, is isolated by fractionally distilling liquefied air, and is often used with other rare gases in fluorescent lamps.",
     "discoveredBy": "William Ramsay",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 88,
+    "covalentRadius": 117,
+    "firstIonizationEnergy": 1350.8,
+    "electronAffinity": -96,
+    "oxidationStates": [
+      0,
+      2
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 84,
+        "name": "Krypton-84",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 37,
@@ -1287,7 +2167,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1",
     "funFacts": [
-      "Rubidium ignites spontaneously in air and reacts violently with ice even down to -100\u00b0C.",
+      "Rubidium ignites spontaneously in air and reacts violently with ice even down to -100°C.",
       "Rubidium-87 was used to create the very first Bose-Einstein condensate in 1995, winning the Nobel Prize.",
       "Its name derives from the Latin 'rubidus' (deepest red) for its distinctive dark red spectral emission lines."
     ],
@@ -1300,7 +2180,25 @@
     "cpkHex": "#702eb0",
     "summary": "Rubidium is a chemical element with symbol Rb and atomic number 37. Rubidium is a soft, silvery-white metallic element of the alkali metal group, with an atomic mass of 85.4678. Elemental rubidium is highly reactive, with properties similar to those of other alkali metals, such as very rapid oxidation in air.",
     "discoveredBy": "Robert Bunsen",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 265,
+    "covalentRadius": 210,
+    "firstIonizationEnergy": 403,
+    "electronAffinity": 46.884,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": -2.98,
+    "isotopes": [
+      {
+        "massNumber": 85,
+        "name": "Rubidium-85",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 38,
@@ -1337,7 +2235,25 @@
     "cpkHex": "#00ff00",
     "summary": "Strontium is a chemical element with symbol Sr and atomic number 38. An alkaline earth metal, strontium is a soft silver-white or yellowish metallic element that is highly reactive chemically. The metal turns yellow when it is exposed to air.",
     "discoveredBy": "William Cruickshank (chemist)",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 219,
+    "covalentRadius": 185,
+    "firstIonizationEnergy": 549.5,
+    "electronAffinity": 5.023,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -2.89,
+    "isotopes": [
+      {
+        "massNumber": 88,
+        "name": "Strontium-88",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 39,
@@ -1374,7 +2290,25 @@
     "cpkHex": "#94ffff",
     "summary": "Yttrium is a chemical element with symbol Y and atomic number 39. It is a silvery-metallic transition metal chemically similar to the lanthanides and it has often been classified as a \"rare earth element\". Yttrium is almost always found combined with the lanthanides in rare earth minerals and is never found in nature as a free element.",
     "discoveredBy": "Johan Gadolin",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 212,
+    "covalentRadius": 163,
+    "firstIonizationEnergy": 600,
+    "electronAffinity": 29.6,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": -2.37,
+    "isotopes": [
+      {
+        "massNumber": 89,
+        "name": "Yttrium-89",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 40,
@@ -1399,8 +2333,8 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d2",
     "funFacts": [
       "Zirconium has an exceptionally low neutron-absorption cross-section, making it the ideal cladding for nuclear reactor fuel rods.",
-      "Cubic zirconia (ZrO\u2082) is synthesized as a popular, inexpensive gemstone simulant of diamond.",
-      "Zircon crystals found in Western Australia are over 4.4 billion years old\u2014the oldest fragments of Earth's crust ever found."
+      "Cubic zirconia (ZrO₂) is synthesized as a popular, inexpensive gemstone simulant of diamond.",
+      "Zircon crystals found in Western Australia are over 4.4 billion years old—the oldest fragments of Earth's crust ever found."
     ],
     "everydayUses": [
       "Nuclear fuel rod cladding tubes",
@@ -1409,9 +2343,27 @@
     ],
     "spectralHex": "#FFFFFF",
     "cpkHex": "#94e0e0",
-    "summary": "Zirconium is a chemical element with symbol Zr and atomic number 40. The name of zirconium is taken from the name of the mineral zircon, the most important source of zirconium. The word zircon comes from the Persian word zargun \u0632\u0631\u06af\u0648\u0646, meaning \"gold-colored\".",
+    "summary": "Zirconium is a chemical element with symbol Zr and atomic number 40. The name of zirconium is taken from the name of the mineral zircon, the most important source of zirconium. The word zircon comes from the Persian word zargun زرگون, meaning \"gold-colored\".",
     "discoveredBy": "Martin Heinrich Klaproth",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 640.1,
+    "electronAffinity": 41.806,
+    "oxidationStates": [
+      4
+    ],
+    "standardReductionPotential": -1.45,
+    "isotopes": [
+      {
+        "massNumber": 91,
+        "name": "Zirconium-91",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 41,
@@ -1448,7 +2400,26 @@
     "cpkHex": "#73c2c9",
     "summary": "Niobium, formerly columbium, is a chemical element with symbol Nb (formerly Cb) and atomic number 41. It is a soft, grey, ductile transition metal, which is often found in the pyrochlore mineral, the main commercial source for niobium, and columbite. The name comes from Greek mythology:Niobe, daughter of Tantalus since it is so similar to tantalum.",
     "discoveredBy": "Charles Hatchett",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 198,
+    "covalentRadius": 147,
+    "firstIonizationEnergy": 652.1,
+    "electronAffinity": 88.516,
+    "oxidationStates": [
+      3,
+      5
+    ],
+    "standardReductionPotential": -1.1,
+    "isotopes": [
+      {
+        "massNumber": 93,
+        "name": "Niobium-93",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 42,
@@ -1472,20 +2443,42 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s1 4d5",
     "funFacts": [
-      "Molybdenum has one of the highest melting points of all metals (2,623\u00b0C / 4,753\u00b0F).",
+      "Molybdenum has one of the highest melting points of all metals (2,623°C / 4,753°F).",
       "During World War I, Germany used molybdenum steel to build the armor of the formidable 'Big Bertha' siege howitzers.",
       "Molybdenum is an essential trace micronutrient for almost all living organisms, anchoring the nitrogenase enzyme."
     ],
     "everydayUses": [
       "High-temperature superalloys for aerospace engines",
-      "Molybdenum disulfide (MoS\u2082) extreme-pressure solid lubricant",
+      "Molybdenum disulfide (MoS₂) extreme-pressure solid lubricant",
       "Petroleum refining hydrodesulfurization catalysts"
     ],
     "spectralHex": "#CFD8DC",
     "cpkHex": "#54b5b5",
-    "summary": "Molybdenum is a chemical element with symbol Mo and atomic number 42. The name is from Neo-Latin molybdaenum, from Ancient Greek \u039c\u03cc\u03bb\u03c5\u03b2\u03b4\u03bf\u03c2 molybdos, meaning lead, since its ores were confused with lead ores. Molybdenum minerals have been known throughout history, but the element was discovered (in the sense of differentiating it as a new entity from the mineral salts of other metals) in 1778 by Carl Wilhelm Scheele.",
+    "summary": "Molybdenum is a chemical element with symbol Mo and atomic number 42. The name is from Neo-Latin molybdaenum, from Ancient Greek Μόλυβδος molybdos, meaning lead, since its ores were confused with lead ores. Molybdenum minerals have been known throughout history, but the element was discovered (in the sense of differentiating it as a new entity from the mineral salts of other metals) in 1778 by Carl Wilhelm Scheele.",
     "discoveredBy": "Carl Wilhelm Scheele",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 190,
+    "covalentRadius": 138,
+    "firstIonizationEnergy": 684.3,
+    "electronAffinity": 72.1,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": -0.2,
+    "isotopes": [
+      {
+        "massNumber": 96,
+        "name": "Molybdenum-96",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 43,
@@ -1520,9 +2513,28 @@
     ],
     "spectralHex": "#B0BEC5",
     "cpkHex": "#3b9e9e",
-    "summary": "Technetium (/t\u025bk\u02c8ni\u02d0\u0283i\u0259m/) is a chemical element with symbol Tc and atomic number 43. It is the element with the lowest atomic number in the periodic table that has no stable isotopes:every form of it is radioactive. Nearly all technetium is produced synthetically, and only minute amounts are found in nature.",
-    "discoveredBy": "Emilio Segr\u00e8",
-    "phase": "Solid"
+    "summary": "Technetium (/tɛkˈniːʃiəm/) is a chemical element with symbol Tc and atomic number 43. It is the element with the lowest atomic number in the periodic table that has no stable isotopes:every form of it is radioactive. Nearly all technetium is produced synthetically, and only minute amounts are found in nature.",
+    "discoveredBy": "Emilio Segrè",
+    "phase": "Solid",
+    "atomicRadius": 183,
+    "covalentRadius": 128,
+    "firstIonizationEnergy": 702,
+    "electronAffinity": 53,
+    "oxidationStates": [
+      4,
+      7
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 98,
+        "name": "Technetium-98",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 44,
@@ -1559,7 +2571,29 @@
     "cpkHex": "#248f8f",
     "summary": "Ruthenium is a chemical element with symbol Ru and atomic number 44. It is a rare transition metal belonging to the platinum group of the periodic table. Like the other metals of the platinum group, ruthenium is inert to most other chemicals.",
     "discoveredBy": "Karl Ernst Claus",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 178,
+    "covalentRadius": 125,
+    "firstIonizationEnergy": 710.2,
+    "electronAffinity": 100.96,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "standardReductionPotential": 0.45,
+    "isotopes": [
+      {
+        "massNumber": 101,
+        "name": "Ruthenium-101",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 45,
@@ -1596,7 +2630,27 @@
     "cpkHex": "#0a7d8c",
     "summary": "Rhodium is a chemical element with symbol Rh and atomic number 45. It is a rare, silvery-white, hard, and chemically inert transition metal. It is a member of the platinum group.",
     "discoveredBy": "William Hyde Wollaston",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 173,
+    "covalentRadius": 125,
+    "firstIonizationEnergy": 719.7,
+    "electronAffinity": 110.27,
+    "oxidationStates": [
+      2,
+      3,
+      4
+    ],
+    "standardReductionPotential": 0.76,
+    "isotopes": [
+      {
+        "massNumber": 103,
+        "name": "Rhodium-103",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 46,
@@ -1624,7 +2678,7 @@
       "Essential for the palladium-catalyzed cross-coupling reactions that won the 2010 Nobel Prize in Chemistry."
     ],
     "everydayUses": [
-      "Vehicle catalytic converters to convert carbon monoxide into CO\u2082",
+      "Vehicle catalytic converters to convert carbon monoxide into CO₂",
       "Fine jewelry and wedding bands (white gold alloy)",
       "Multi-layer ceramic capacitors in mobile phones"
     ],
@@ -1632,7 +2686,26 @@
     "cpkHex": "#006985",
     "summary": "Palladium is a chemical element with symbol Pd and atomic number 46. It is a rare and lustrous silvery-white metal discovered in 1803 by William Hyde Wollaston. He named it after the asteroid Pallas, which was itself named after the epithet of the Greek goddess Athena, acquired by her when she slew Pallas.",
     "discoveredBy": "William Hyde Wollaston",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 169,
+    "covalentRadius": 120,
+    "firstIonizationEnergy": 804.4,
+    "electronAffinity": 54.24,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": 0.95,
+    "isotopes": [
+      {
+        "massNumber": 106,
+        "name": "Palladium-106",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 47,
@@ -1667,9 +2740,35 @@
     ],
     "spectralHex": "#E0E0E0",
     "cpkHex": "#c0c0c0",
-    "summary": "Silver is a chemical element with symbol Ag (Greek:\u03ac\u03c1\u03b3\u03c5\u03c1\u03bf\u03c2 \u00e1rguros, Latin:argentum, both from the Indo-European root *h\u2082er\u01f5- for \"grey\" or \"shining\") and atomic number 47. A soft, white, lustrous transition metal, it possesses the highest electrical conductivity, thermal conductivity and reflectivity of any metal. The metal occurs naturally in its pure, free form (native silver), as an alloy with gold and other metals, and in minerals such as argentite and chlorargyrite.",
+    "summary": "Silver is a chemical element with symbol Ag (Greek:άργυρος árguros, Latin:argentum, both from the Indo-European root *h₂erǵ- for \"grey\" or \"shining\") and atomic number 47. A soft, white, lustrous transition metal, it possesses the highest electrical conductivity, thermal conductivity and reflectivity of any metal. The metal occurs naturally in its pure, free form (native silver), as an alloy with gold and other metals, and in minerals such as argentite and chlorargyrite.",
     "discoveredBy": "unknown, before 5000 BC",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 165,
+    "covalentRadius": 128,
+    "firstIonizationEnergy": 731,
+    "electronAffinity": 125.862,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": 0.8,
+    "isotopes": [
+      {
+        "massNumber": 107,
+        "name": "Silver-107",
+        "abundancePercent": 51.84,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 109,
+        "name": "Silver-109",
+        "abundancePercent": 48.16,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 48,
@@ -1706,7 +2805,25 @@
     "cpkHex": "#ffd98f",
     "summary": "Cadmium is a chemical element with symbol Cd and atomic number 48. This soft, bluish-white metal is chemically similar to the two other stable metals in group 12, zinc and mercury. Like zinc, it prefers oxidation state +2 in most of its compounds and like mercury it shows a low melting point compared to transition metals.",
     "discoveredBy": "Karl Samuel Leberecht Hermann",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 161,
+    "covalentRadius": 136,
+    "firstIonizationEnergy": 867.8,
+    "electronAffinity": -68,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -0.4,
+    "isotopes": [
+      {
+        "massNumber": 112,
+        "name": "Cadmium-112",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 49,
@@ -1743,7 +2860,26 @@
     "cpkHex": "#a67573",
     "summary": "Indium is a chemical element with symbol In and atomic number 49. It is a post-transition metallic element that is rare in Earth's crust. The metal is very soft, malleable and easily fusible, with a melting point higher than sodium, but lower than lithium or tin.",
     "discoveredBy": "Ferdinand Reich",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 156,
+    "covalentRadius": 142,
+    "firstIonizationEnergy": 558.3,
+    "electronAffinity": 37.043,
+    "oxidationStates": [
+      1,
+      3
+    ],
+    "standardReductionPotential": -0.34,
+    "isotopes": [
+      {
+        "massNumber": 115,
+        "name": "Indium-115",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 50,
@@ -1767,7 +2903,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p2",
     "funFacts": [
-      "Pure tin undergoes an allotropic transformation below 13.2\u00b0C called 'tin pest', crumbling from shiny ductile metal into a dull gray powder.",
+      "Pure tin undergoes an allotropic transformation below 13.2°C called 'tin pest', crumbling from shiny ductile metal into a dull gray powder.",
       "Bronze, the alloy that gave rise to the Bronze Age 5,000 years ago, is composed of copper mixed with tin.",
       "Tin cans are actually steel cans coated with an ultrathin protective layer of tin to prevent rusting."
     ],
@@ -1780,7 +2916,26 @@
     "cpkHex": "#668080",
     "summary": "Tin is a chemical element with the symbol Sn (for Latin:stannum) and atomic number 50. It is a main group metal in group 14 of the periodic table. Tin shows a chemical similarity to both neighboring group-14 elements, germanium and lead, and has two possible oxidation states, +2 and the slightly more stable +4.",
     "discoveredBy": "unknown, before 3500 BC",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 145,
+    "covalentRadius": 140,
+    "firstIonizationEnergy": 708.6,
+    "electronAffinity": 107.2984,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": -0.14,
+    "isotopes": [
+      {
+        "massNumber": 119,
+        "name": "Tin-119",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 51,
@@ -1817,7 +2972,27 @@
     "cpkHex": "#9e63b5",
     "summary": "Antimony is a chemical element with symbol Sb (from Latin:stibium) and atomic number 51. A lustrous gray metalloid, it is found in nature mainly as the sulfide mineral stibnite (Sb2S3). Antimony compounds have been known since ancient times and were used for cosmetics; metallic antimony was also known, but it was erroneously identified as lead upon its discovery.",
     "discoveredBy": "unknown, before 3000 BC",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 133,
+    "covalentRadius": 140,
+    "firstIonizationEnergy": 834,
+    "electronAffinity": 101.059,
+    "oxidationStates": [
+      -3,
+      3,
+      5
+    ],
+    "standardReductionPotential": 0.15,
+    "isotopes": [
+      {
+        "massNumber": 122,
+        "name": "Antimony-122",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 52,
@@ -1853,8 +3028,28 @@
     "spectralHex": "#00E5FF",
     "cpkHex": "#d47a00",
     "summary": "Tellurium is a chemical element with symbol Te and atomic number 52. It is a brittle, mildly toxic, rare, silver-white metalloid. Tellurium is chemically related to selenium and sulfur.",
-    "discoveredBy": "Franz-Joseph M\u00fcller von Reichenstein",
-    "phase": "Solid"
+    "discoveredBy": "Franz-Joseph Müller von Reichenstein",
+    "phase": "Solid",
+    "atomicRadius": 123,
+    "covalentRadius": 136,
+    "firstIonizationEnergy": 869.3,
+    "electronAffinity": 190.161,
+    "oxidationStates": [
+      -2,
+      4,
+      6
+    ],
+    "standardReductionPotential": 0.57,
+    "isotopes": [
+      {
+        "massNumber": 128,
+        "name": "Tellurium-128",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 53,
@@ -1889,9 +3084,31 @@
     ],
     "spectralHex": "#AA00FF",
     "cpkHex": "#940094",
-    "summary": "Iodine is a chemical element with symbol I and atomic number 53. The name is from Greek \u1f30\u03bf\u03b5\u03b9\u03b4\u03ae\u03c2 ioeid\u0113s, meaning violet or purple, due to the color of iodine vapor. Iodine and its compounds are primarily used in nutrition, and industrially in the production of acetic acid and certain polymers.",
+    "summary": "Iodine is a chemical element with symbol I and atomic number 53. The name is from Greek ἰοειδής ioeidēs, meaning violet or purple, due to the color of iodine vapor. Iodine and its compounds are primarily used in nutrition, and industrially in the production of acetic acid and certain polymers.",
     "discoveredBy": "Bernard Courtois",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 115,
+    "covalentRadius": 133,
+    "firstIonizationEnergy": 1008.4,
+    "electronAffinity": 295.1531,
+    "oxidationStates": [
+      -1,
+      1,
+      3,
+      5,
+      7
+    ],
+    "standardReductionPotential": 0.54,
+    "isotopes": [
+      {
+        "massNumber": 127,
+        "name": "Iodine-127",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 54,
@@ -1916,7 +3133,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6",
     "funFacts": [
       "Xenon glows with a striking sky-blue discharge that closely simulates daylight when electric current passes through it.",
-      "It was the first noble gas ever forced to form a chemical compound (synthesized by Neil Bartlett in 1962 as XePtF\u2086).",
+      "It was the first noble gas ever forced to form a chemical compound (synthesized by Neil Bartlett in 1962 as XePtF₆).",
       "Deep space probes like NASA's Dawn spacecraft use xenon gas as propellant for high-efficiency ion thruster engines."
     ],
     "everydayUses": [
@@ -1928,7 +3145,29 @@
     "cpkHex": "#429eb0",
     "summary": "Xenon is a chemical element with symbol Xe and atomic number 54. It is a colorless, dense, odorless noble gas, that occurs in the Earth's atmosphere in trace amounts. Although generally unreactive, xenon can undergo a few chemical reactions such as the formation of xenon hexafluoroplatinate, the first noble gas compound to be synthesized.",
     "discoveredBy": "William Ramsay",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 108,
+    "covalentRadius": 131,
+    "firstIonizationEnergy": 1170.4,
+    "electronAffinity": -77,
+    "oxidationStates": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 131,
+        "name": "Xenon-131",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 55,
@@ -1953,7 +3192,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s1",
     "funFacts": [
-      "Cesium is a golden-silvery metal that melts at 28.5\u00b0C (83.3\u00b0F), just below human body temperature.",
+      "Cesium is a golden-silvery metal that melts at 28.5°C (83.3°F), just below human body temperature.",
       "The international definition of the SI second has been anchored since 1967 to 9,192,631,770 vibrations of the cesium-133 atom.",
       "Cesium is the most electropositive and softest of all stable metallic elements."
     ],
@@ -1964,9 +3203,27 @@
     ],
     "spectralHex": "#2979FF",
     "cpkHex": "#57178f",
-    "summary": "Caesium or cesium is a chemical element with symbol Cs and atomic number 55. It is a soft, silvery-gold alkali metal with a melting point of 28 \u00b0C (82 \u00b0F), which makes it one of only five elemental metals that are liquid at or near room temperature. Caesium is an alkali metal and has physical and chemical properties similar to those of rubidium and potassium.",
+    "summary": "Caesium or cesium is a chemical element with symbol Cs and atomic number 55. It is a soft, silvery-gold alkali metal with a melting point of 28 °C (82 °F), which makes it one of only five elemental metals that are liquid at or near room temperature. Caesium is an alkali metal and has physical and chemical properties similar to those of rubidium and potassium.",
     "discoveredBy": "Robert Bunsen",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 298,
+    "covalentRadius": 232,
+    "firstIonizationEnergy": 375.7,
+    "electronAffinity": 45.505,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": -2.92,
+    "isotopes": [
+      {
+        "massNumber": 133,
+        "name": "Cesium-133",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 56,
@@ -2004,7 +3261,25 @@
     "cpkHex": "#00c900",
     "summary": "Barium is a chemical element with symbol Ba and atomic number 56. It is the fifth element in Group 2, a soft silvery metallic alkaline earth metal. Because of its high chemical reactivity barium is never found in nature as a free element.",
     "discoveredBy": "Carl Wilhelm Scheele",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 253,
+    "covalentRadius": 196,
+    "firstIonizationEnergy": 502.9,
+    "electronAffinity": 13.954,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -2.91,
+    "isotopes": [
+      {
+        "massNumber": 137,
+        "name": "Barium-137",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 57,
@@ -2042,7 +3317,25 @@
     "cpkHex": "#70d4ff",
     "summary": "Lanthanum is a soft, ductile, silvery-white metallic chemical element with symbol La and atomic number 57. It tarnishes rapidly when exposed to air and is soft enough to be cut with a knife. It gave its name to the lanthanide series, a group of 15 similar elements between lanthanum and lutetium in the periodic table:it is also sometimes considered the first element of the 6th-period transition metals.",
     "discoveredBy": "Carl Gustaf Mosander",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 226,
+    "covalentRadius": 180,
+    "firstIonizationEnergy": 538.1,
+    "electronAffinity": 53,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": -2.38,
+    "isotopes": [
+      {
+        "massNumber": 139,
+        "name": "Lanthanum-139",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 58,
@@ -2069,7 +3362,7 @@
     "funFacts": [
       "Cerium is the most abundant of all the rare earth elements, more common in Earth's crust than copper or lead.",
       "Named after the dwarf planet Ceres, which was discovered just two years prior in 1801.",
-      "Cerium oxide (CeO\u2082) is an outstanding optical polishing agent, used to polish glass telescope mirrors to atomic smoothness."
+      "Cerium oxide (CeO₂) is an outstanding optical polishing agent, used to polish glass telescope mirrors to atomic smoothness."
     ],
     "everydayUses": [
       "Cerium oxide precision glass polishing powder",
@@ -2080,7 +3373,26 @@
     "cpkHex": "#ffffc7",
     "summary": "Cerium is a chemical element with symbol Ce and atomic number 58. It is a soft, silvery, ductile metal which easily oxidizes in air. Cerium was named after the dwarf planet Ceres (itself named after the Roman goddess of agriculture).",
     "discoveredBy": "Martin Heinrich Klaproth",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 210,
+    "covalentRadius": 163,
+    "firstIonizationEnergy": 534.4,
+    "electronAffinity": 55,
+    "oxidationStates": [
+      3,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 140,
+        "name": "Cerium-140",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 59,
@@ -2118,7 +3430,25 @@
     "cpkHex": "#d9ffc7",
     "summary": "Praseodymium is a chemical element with symbol Pr and atomic number 59. Praseodymium is a soft, silvery, malleable and ductile metal in the lanthanide group. It is valued for its magnetic, electrical, chemical, and optical properties.",
     "discoveredBy": "Carl Auer von Welsbach",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 247,
+    "covalentRadius": 176,
+    "firstIonizationEnergy": 527,
+    "electronAffinity": 93,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 141,
+        "name": "Praseodymium-141",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 60,
@@ -2156,7 +3486,25 @@
     "cpkHex": "#c7ffc7",
     "summary": "Neodymium is a chemical element with symbol Nd and atomic number 60. It is a soft silvery metal that tarnishes in air. Neodymium was discovered in 1885 by the Austrian chemist Carl Auer von Welsbach.",
     "discoveredBy": "Carl Auer von Welsbach",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 174,
+    "firstIonizationEnergy": 533.1,
+    "electronAffinity": 184.87,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 144,
+        "name": "Neodymium-144",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 61,
@@ -2194,7 +3542,25 @@
     "cpkHex": "#a3ffc7",
     "summary": "Promethium, originally prometheum, is a chemical element with the symbol Pm and atomic number 61. All of its isotopes are radioactive; it is one of only two such elements that are followed in the periodic table by elements with stable forms, a distinction shared with technetium. Chemically, promethium is a lanthanide, which forms salts when combined with other elements.",
     "discoveredBy": "Chien Shiung Wu",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 205,
+    "covalentRadius": 173,
+    "firstIonizationEnergy": 540,
+    "electronAffinity": 12.45,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 145,
+        "name": "Promethium-145",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 62,
@@ -2220,7 +3586,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f6",
     "funFacts": [
       "Samarium was the first chemical element named after a real living person: the Russian mining official Colonel Samarsky-Bykhovets.",
-      "Samarium-cobalt (SmCo) magnets retain their high magnetic strength at elevated temperatures up to 550\u00b0C where neodymium magnets fail.",
+      "Samarium-cobalt (SmCo) magnets retain their high magnetic strength at elevated temperatures up to 550°C where neodymium magnets fail.",
       "Samarium-153 is used in oncology to relieve bone pain caused by metastatic cancer."
     ],
     "everydayUses": [
@@ -2232,7 +3598,26 @@
     "cpkHex": "#8fffc7",
     "summary": "Samarium is a chemical element with symbol Sm and atomic number 62. It is a moderately hard silvery metal that readily oxidizes in air. Being a typical member of the lanthanide series, samarium usually assumes the oxidation state +3.",
     "discoveredBy": "Lecoq de Boisbaudran",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 238,
+    "covalentRadius": 172,
+    "firstIonizationEnergy": 544.5,
+    "electronAffinity": 15.63,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 150,
+        "name": "Samarium-150",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 63,
@@ -2269,8 +3654,27 @@
     "spectralHex": "#E53935",
     "cpkHex": "#61ffc7",
     "summary": "Europium is a chemical element with symbol Eu and atomic number 63. It was isolated in 1901 and is named after the continent of Europe. It is a moderately hard, silvery metal which readily oxidizes in air and water.",
-    "discoveredBy": "Eug\u00e8ne-Anatole Demar\u00e7ay",
-    "phase": "Solid"
+    "discoveredBy": "Eugène-Anatole Demarçay",
+    "phase": "Solid",
+    "atomicRadius": 231,
+    "covalentRadius": 168,
+    "firstIonizationEnergy": 547.1,
+    "electronAffinity": 11.2,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 152,
+        "name": "Europium-152",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 64,
@@ -2296,7 +3700,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f7 5d1",
     "funFacts": [
       "Gadolinium has the highest thermal neutron capture cross-section of any known natural element.",
-      "It is ferromagnetic at cool room temperatures below 20\u00b0C (68\u00b0F) and paramagnetic above that.",
+      "It is ferromagnetic at cool room temperatures below 20°C (68°F) and paramagnetic above that.",
       "Gadolinium complexes are injected intravenously as contrast agents in magnetic resonance imaging (MRI) scans."
     ],
     "everydayUses": [
@@ -2308,7 +3712,25 @@
     "cpkHex": "#45ffc7",
     "summary": "Gadolinium is a chemical element with symbol Gd and atomic number 64. It is a silvery-white, malleable and ductile rare-earth metal. It is found in nature only in combined (salt) form.",
     "discoveredBy": "Jean Charles Galissard de Marignac",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 233,
+    "covalentRadius": 169,
+    "firstIonizationEnergy": 593.4,
+    "electronAffinity": 13.22,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 157,
+        "name": "Gadolinium-157",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 65,
@@ -2346,7 +3768,26 @@
     "cpkHex": "#30ffc7",
     "summary": "Terbium is a chemical element with symbol Tb and atomic number 65. It is a silvery-white rare earth metal that is malleable, ductile and soft enough to be cut with a knife. Terbium is never found in nature as a free element, but it is contained in many minerals, including cerite, gadolinite, monazite, xenotime and euxenite.",
     "discoveredBy": "Carl Gustaf Mosander",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 225,
+    "covalentRadius": 168,
+    "firstIonizationEnergy": 565.8,
+    "electronAffinity": 112.4,
+    "oxidationStates": [
+      3,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 159,
+        "name": "Terbium-159",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 66,
@@ -2384,7 +3825,25 @@
     "cpkHex": "#1fffc7",
     "summary": "Dysprosium is a chemical element with the symbol Dy and atomic number 66. It is a rare earth element with a metallic silver luster. Dysprosium is never found in nature as a free element, though it is found in various minerals, such as xenotime.",
     "discoveredBy": "Lecoq de Boisbaudran",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 228,
+    "covalentRadius": 167,
+    "firstIonizationEnergy": 573,
+    "electronAffinity": 33.96,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 163,
+        "name": "Dysprosium-163",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 67,
@@ -2422,7 +3881,25 @@
     "cpkHex": "#00ff9c",
     "summary": "Holmium is a chemical element with symbol Ho and atomic number 67. Part of the lanthanide series, holmium is a rare earth element. Holmium was discovered by Swedish chemist Per Theodor Cleve.",
     "discoveredBy": "Marc Delafontaine",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 226,
+    "covalentRadius": 166,
+    "firstIonizationEnergy": 581,
+    "electronAffinity": 32.61,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 165,
+        "name": "Holmium-165",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 68,
@@ -2460,7 +3937,25 @@
     "cpkHex": "#00e675",
     "summary": "Erbium is a chemical element in the lanthanide series, with symbol Er and atomic number 68. A silvery-white solid metal when artificially isolated, natural erbium is always found in chemical combination with other elements on Earth. As such, it is a rare earth element which is associated with several other rare elements in the mineral gadolinite from Ytterby in Sweden, where yttrium, ytterbium, and terbium were discovered.",
     "discoveredBy": "Carl Gustaf Mosander",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 226,
+    "covalentRadius": 165,
+    "firstIonizationEnergy": 589.3,
+    "electronAffinity": 30.1,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 167,
+        "name": "Erbium-167",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 69,
@@ -2498,7 +3993,26 @@
     "cpkHex": "#00d452",
     "summary": "Thulium is a chemical element with symbol Tm and atomic number 69. It is the thirteenth and antepenultimate (third-last) element in the lanthanide series. Like the other lanthanides, the most common oxidation state is +3, seen in its oxide, halides and other compounds.",
     "discoveredBy": "Per Teodor Cleve",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 222,
+    "covalentRadius": 164,
+    "firstIonizationEnergy": 596.7,
+    "electronAffinity": 99,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 169,
+        "name": "Thulium-169",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 70,
@@ -2536,7 +4050,26 @@
     "cpkHex": "#00bf38",
     "summary": "Ytterbium is a chemical element with symbol Yb and atomic number 70. It is the fourteenth and penultimate element in the lanthanide series, which is the basis of the relative stability of its +2 oxidation state. However, like the other lanthanides, its most common oxidation state is +3, seen in its oxide, halides and other compounds.",
     "discoveredBy": "Jean Charles Galissard de Marignac",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 222,
+    "covalentRadius": 170,
+    "firstIonizationEnergy": 603.4,
+    "electronAffinity": -1.93,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 173,
+        "name": "Ytterbium-173",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 71,
@@ -2574,7 +4107,25 @@
     "cpkHex": "#00ab24",
     "summary": "Lutetium is a chemical element with symbol Lu and atomic number 71. It is a silvery white metal, which resists corrosion in dry, but not in moist air. It is considered the first element of the 6th-period transition metals and the last element in the lanthanide series, and is traditionally counted among the rare earths.",
     "discoveredBy": "Georges Urbain",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 217,
+    "covalentRadius": 162,
+    "firstIonizationEnergy": 523.5,
+    "electronAffinity": 33.4,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 175,
+        "name": "Lutetium-175",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 72,
@@ -2612,7 +4163,25 @@
     "cpkHex": "#4dc2ff",
     "summary": "Hafnium is a chemical element with symbol Hf and atomic number 72. A lustrous, silvery gray, tetravalent transition metal, hafnium chemically resembles zirconium and is found in zirconium minerals. Its existence was predicted by Dmitri Mendeleev in 1869, though it was not identified until 1923, making it the penultimate stable element to be discovered (rhenium was identified two years later).",
     "discoveredBy": "Dirk Coster",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 208,
+    "covalentRadius": 152,
+    "firstIonizationEnergy": 658.5,
+    "electronAffinity": 17.18,
+    "oxidationStates": [
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 178,
+        "name": "Hafnium-178",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 73,
@@ -2638,7 +4207,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d3",
     "funFacts": [
       "Named after King Tantalus of Greek mythology because of its 'tantalizing' inability to absorb acid when submerged in it.",
-      "Tantalum is almost completely immune to chemical attack below 150\u00b0C, even by royal aqua regia.",
+      "Tantalum is almost completely immune to chemical attack below 150°C, even by royal aqua regia.",
       "Tantalum capacitors pack enormous electrical capacitance into tiny volumes, essential for compact mobile electronics."
     ],
     "everydayUses": [
@@ -2650,7 +4219,25 @@
     "cpkHex": "#4da6ff",
     "summary": "Tantalum is a chemical element with symbol Ta and atomic number 73. Previously known as tantalium, its name comes from Tantalus, an antihero from Greek mythology. Tantalum is a rare, hard, blue-gray, lustrous transition metal that is highly corrosion-resistant.",
     "discoveredBy": "Anders Gustaf Ekeberg",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 200,
+    "covalentRadius": 146,
+    "firstIonizationEnergy": 761,
+    "electronAffinity": 31,
+    "oxidationStates": [
+      5
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 181,
+        "name": "Tantalum-181",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 74,
@@ -2675,7 +4262,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d4",
     "funFacts": [
-      "Tungsten has the highest melting point of all metallic elements (3,422\u00b0C / 6,192\u00b0F) and the highest tensile strength.",
+      "Tungsten has the highest melting point of all metallic elements (3,422°C / 6,192°F) and the highest tensile strength.",
       "Its chemical symbol 'W' comes from its German name 'Wolfram', meaning wolf-froth.",
       "Tungsten carbide (WC) is roughly twice as stiff as steel and is diamond-hard, making it the industry benchmark for metal cutting tools."
     ],
@@ -2688,7 +4275,29 @@
     "cpkHex": "#2194d6",
     "summary": "Tungsten, also known as wolfram, is a chemical element with symbol W and atomic number 74. The word tungsten comes from the Swedish language tung sten, which directly translates to heavy stone. Its name in Swedish is volfram, however, in order to distinguish it from scheelite, which in Swedish is alternatively named tungsten.",
     "discoveredBy": "Carl Wilhelm Scheele",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 193,
+    "covalentRadius": 137,
+    "firstIonizationEnergy": 770,
+    "electronAffinity": 78.76,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": -0.12,
+    "isotopes": [
+      {
+        "massNumber": 184,
+        "name": "Tungsten-184",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 75,
@@ -2726,7 +4335,27 @@
     "cpkHex": "#267dab",
     "summary": "Rhenium is a chemical element with symbol Re and atomic number 75. It is a silvery-white, heavy, third-row transition metal in group 7 of the periodic table. With an estimated average concentration of 1 part per billion (ppb), rhenium is one of the rarest elements in the Earth's crust.",
     "discoveredBy": "Masataka Ogawa",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 188,
+    "covalentRadius": 131,
+    "firstIonizationEnergy": 760,
+    "electronAffinity": 5.8273,
+    "oxidationStates": [
+      4,
+      6,
+      7
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 186,
+        "name": "Rhenium-186",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 76,
@@ -2762,9 +4391,31 @@
     ],
     "spectralHex": "#90A4AE",
     "cpkHex": "#266696",
-    "summary": "Osmium (from Greek osme (\u1f40\u03c3\u03bc\u03ae) meaning \"smell\") is a chemical element with symbol Os and atomic number 76. It is a hard, brittle, bluish-white transition metal in the platinum group that is found as a trace element in alloys, mostly in platinum ores. Osmium is the densest naturally occurring element, with a density of 22.59 g/cm3.",
+    "summary": "Osmium (from Greek osme (ὀσμή) meaning \"smell\") is a chemical element with symbol Os and atomic number 76. It is a hard, brittle, bluish-white transition metal in the platinum group that is found as a trace element in alloys, mostly in platinum ores. Osmium is the densest naturally occurring element, with a density of 22.59 g/cm3.",
     "discoveredBy": "Smithson Tennant",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 185,
+    "covalentRadius": 129,
+    "firstIonizationEnergy": 840,
+    "electronAffinity": 103.99,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 190,
+        "name": "Osmium-190",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 77,
@@ -2789,7 +4440,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d7",
     "funFacts": [
-      "Iridium is the most corrosion-resistant metal known, defying attack by acids, molten metals, and atmospheric air even at 2,000\u00b0C.",
+      "Iridium is the most corrosion-resistant metal known, defying attack by acids, molten metals, and atmospheric air even at 2,000°C.",
       "A thin worldwide layer of iridium-rich clay in the geological strata marks the KT boundary when a giant asteroid wiped out the dinosaurs 66 million years ago.",
       "Named after Iris, the Greek goddess of the rainbow, due to the striking multi-colored salts it forms."
     ],
@@ -2800,9 +4451,30 @@
     ],
     "spectralHex": "#ECEFF1",
     "cpkHex": "#175487",
-    "summary": "Iridium is a chemical element with symbol Ir and atomic number 77. A very hard, brittle, silvery-white transition metal of the platinum group, iridium is generally credited with being the second densest element (after osmium) based on measured density, although calculations involving the space lattices of the elements show that iridium is denser. It is also the most corrosion-resistant metal, even at temperatures as high as 2000 \u00b0C. Although only certain molten salts and halogens are corrosive to solid iridium, finely divided iridium dust is much more reactive and can be flammable.",
+    "summary": "Iridium is a chemical element with symbol Ir and atomic number 77. A very hard, brittle, silvery-white transition metal of the platinum group, iridium is generally credited with being the second densest element (after osmium) based on measured density, although calculations involving the space lattices of the elements show that iridium is denser. It is also the most corrosion-resistant metal, even at temperatures as high as 2000 °C. Although only certain molten salts and halogens are corrosive to solid iridium, finely divided iridium dust is much more reactive and can be flammable.",
     "discoveredBy": "Smithson Tennant",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 180,
+    "covalentRadius": 122,
+    "firstIonizationEnergy": 880,
+    "electronAffinity": 150.94,
+    "oxidationStates": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 192,
+        "name": "Iridium-192",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 78,
@@ -2840,7 +4512,26 @@
     "cpkHex": "#d0d0e0",
     "summary": "Platinum is a chemical element with symbol Pt and atomic number 78. It is a dense, malleable, ductile, highly unreactive, precious, gray-white transition metal. Its name is derived from the Spanish term platina, which is literally translated into \"little silver\".",
     "discoveredBy": "Antonio de Ulloa",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 177,
+    "covalentRadius": 123,
+    "firstIonizationEnergy": 870,
+    "electronAffinity": 205.041,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": 1.2,
+    "isotopes": [
+      {
+        "massNumber": 195,
+        "name": "Platinum-195",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 79,
@@ -2878,7 +4569,26 @@
     "cpkHex": "#ffd123",
     "summary": "Gold is a chemical element with symbol Au (from Latin:aurum) and atomic number 79. In its purest form, it is a bright, slightly reddish yellow, dense, soft, malleable and ductile metal. Chemically, gold is a transition metal and a group 11 element.",
     "discoveredBy": "Middle East",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 174,
+    "covalentRadius": 124,
+    "firstIonizationEnergy": 890.1,
+    "electronAffinity": 222.747,
+    "oxidationStates": [
+      1,
+      3
+    ],
+    "standardReductionPotential": 1.5,
+    "isotopes": [
+      {
+        "massNumber": 197,
+        "name": "Gold-197",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 80,
@@ -2904,7 +4614,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10",
     "funFacts": [
       "Mercury is the only metallic element that is liquid at standard room temperature and pressure.",
-      "Historically nicknamed 'quicksilver', it is so dense (13.5 g/cm\u00b3) that iron anvil blocks and bowling balls float effortlessly on its surface.",
+      "Historically nicknamed 'quicksilver', it is so dense (13.5 g/cm³) that iron anvil blocks and bowling balls float effortlessly on its surface.",
       "Elemental mercury vapors and organic mercury compounds (like methylmercury) are potent neurotoxins."
     ],
     "everydayUses": [
@@ -2914,9 +4624,28 @@
     ],
     "spectralHex": "#40C4FF",
     "cpkHex": "#b8b8d0",
-    "summary": "Mercury is a chemical element with symbol Hg and atomic number 80. It is commonly known as quicksilver and was formerly named hydrargyrum (/ha\u026a\u02c8dr\u0251\u02d0rd\u0292\u0259r\u0259m/). A heavy, silvery d-block element, mercury is the only metallic element that is liquid at standard conditions for temperature and pressure; the only other element that is liquid under these conditions is bromine, though metals such as caesium, gallium, and rubidium melt just above room temperature.",
+    "summary": "Mercury is a chemical element with symbol Hg and atomic number 80. It is commonly known as quicksilver and was formerly named hydrargyrum (/haɪˈdrɑːrdʒərəm/). A heavy, silvery d-block element, mercury is the only metallic element that is liquid at standard conditions for temperature and pressure; the only other element that is liquid under these conditions is bromine, though metals such as caesium, gallium, and rubidium melt just above room temperature.",
     "discoveredBy": "unknown, before 2000 BCE",
-    "phase": "Liquid"
+    "phase": "Liquid",
+    "atomicRadius": 171,
+    "covalentRadius": 133,
+    "firstIonizationEnergy": 1007.1,
+    "electronAffinity": -48,
+    "oxidationStates": [
+      1,
+      2
+    ],
+    "standardReductionPotential": 0.85,
+    "isotopes": [
+      {
+        "massNumber": 201,
+        "name": "Mercury-201",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 81,
@@ -2954,7 +4683,26 @@
     "cpkHex": "#a6544d",
     "summary": "Thallium is a chemical element with symbol Tl and atomic number 81. This soft gray post-transition metal is not found free in nature. When isolated, it resembles tin, but discolors when exposed to air.",
     "discoveredBy": "William Crookes",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 156,
+    "covalentRadius": 144,
+    "firstIonizationEnergy": 589.4,
+    "electronAffinity": 36.4,
+    "oxidationStates": [
+      1,
+      3
+    ],
+    "standardReductionPotential": -0.34,
+    "isotopes": [
+      {
+        "massNumber": 204,
+        "name": "Thallium-204",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 82,
@@ -2990,9 +4738,52 @@
     ],
     "spectralHex": "#78909C",
     "cpkHex": "#575961",
-    "summary": "Lead (/l\u025bd/) is a chemical element in the carbon group with symbol Pb (from Latin:plumbum) and atomic number 82. Lead is a soft, malleable and heavy post-transition metal. Metallic lead has a bluish-white color after being freshly cut, but it soon tarnishes to a dull grayish color when exposed to air.",
+    "summary": "Lead (/lɛd/) is a chemical element in the carbon group with symbol Pb (from Latin:plumbum) and atomic number 82. Lead is a soft, malleable and heavy post-transition metal. Metallic lead has a bluish-white color after being freshly cut, but it soon tarnishes to a dull grayish color when exposed to air.",
     "discoveredBy": "Middle East",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 154,
+    "covalentRadius": 144,
+    "firstIonizationEnergy": 715.6,
+    "electronAffinity": 34.4204,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": -0.13,
+    "isotopes": [
+      {
+        "massNumber": 204,
+        "name": "Lead-204",
+        "abundancePercent": 1.4,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 206,
+        "name": "Lead-206",
+        "abundancePercent": 24.1,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 207,
+        "name": "Lead-207",
+        "abundancePercent": 22.1,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      },
+      {
+        "massNumber": 208,
+        "name": "Lead-208",
+        "abundancePercent": 52.4,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 83,
@@ -3018,7 +4809,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p3",
     "funFacts": [
       "Bismuth crystals form mesmerizing, stepped hopper structures that shimmer with psychedelic rainbow colors due to an iridescent oxide film.",
-      "Although technically radioactive, bismuth-209 has a half-life of 20 quintillion years\u2014over a billion times the age of the entire universe!",
+      "Although technically radioactive, bismuth-209 has a half-life of 20 quintillion years—over a billion times the age of the entire universe!",
       "Unlike its heavy metal neighbors lead and thallium, bismuth is remarkably non-toxic to humans."
     ],
     "everydayUses": [
@@ -3029,8 +4820,27 @@
     "spectralHex": "#FF80AB",
     "cpkHex": "#9e4fb5",
     "summary": "Bismuth is a chemical element with symbol Bi and atomic number 83. Bismuth, a pentavalent post-transition metal, chemically resembles arsenic and antimony. Elemental bismuth may occur naturally, although its sulfide and oxide form important commercial ores.",
-    "discoveredBy": "Claude Fran\u00e7ois Geoffroy",
-    "phase": "Solid"
+    "discoveredBy": "Claude François Geoffroy",
+    "phase": "Solid",
+    "atomicRadius": 143,
+    "covalentRadius": 151,
+    "firstIonizationEnergy": 703,
+    "electronAffinity": 90.924,
+    "oxidationStates": [
+      3,
+      5
+    ],
+    "standardReductionPotential": 0.32,
+    "isotopes": [
+      {
+        "massNumber": 209,
+        "name": "Bismuth-209",
+        "abundancePercent": 100.0,
+        "isRadioactive": false,
+        "halfLife": "Stable",
+        "decayMode": null
+      }
+    ]
   },
   {
     "number": 84,
@@ -3068,7 +4878,28 @@
     "cpkHex": "#ab5c00",
     "summary": "Polonium is a chemical element with symbol Po and atomic number 84, discovered in 1898 by Marie Curie and Pierre Curie. A rare and highly radioactive element with no stable isotopes, polonium is chemically similar to bismuth and tellurium, and it occurs in uranium ores. Applications of polonium are few.",
     "discoveredBy": "Pierre Curie",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 135,
+    "covalentRadius": 145,
+    "firstIonizationEnergy": 812.1,
+    "electronAffinity": 136,
+    "oxidationStates": [
+      -2,
+      2,
+      4,
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 209,
+        "name": "Polonium-209",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 85,
@@ -3106,7 +4937,28 @@
     "cpkHex": "#754f45",
     "summary": "Astatine is a very rare radioactive chemical element with the chemical symbol At and atomic number 85. It occurs on Earth as the decay product of various heavier elements. All its isotopes are short-lived; the most stable is astatine-210, with a half-life of 8.1 hours.",
     "discoveredBy": "Dale R. Corson",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 127,
+    "covalentRadius": 147,
+    "firstIonizationEnergy": 899.003,
+    "electronAffinity": 233,
+    "oxidationStates": [
+      -1,
+      1,
+      3,
+      5
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 210,
+        "name": "Astatine-210",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 86,
@@ -3133,7 +4985,7 @@
     "funFacts": [
       "Radon is a dense, invisible radioactive noble gas produced by the natural decay of uranium in soils and granite rocks.",
       "It is the second leading cause of lung cancer in the world after cigarette smoking.",
-      "When frozen below -71\u00b0C, solid radon glows with a brilliant, ghostly reddish-orange phosphorescence."
+      "When frozen below -71°C, solid radon glows with a brilliant, ghostly reddish-orange phosphorescence."
     ],
     "everydayUses": [
       "Radon gas basement testing and mitigation detectors",
@@ -3144,7 +4996,26 @@
     "cpkHex": "#428296",
     "summary": "Radon is a chemical element with symbol Rn and atomic number 86. It is a radioactive, colorless, odorless, tasteless noble gas, occurring naturally as a decay product of radium. Its most stable isotope, 222Rn, has a half-life of 3.8 days.",
     "discoveredBy": "Friedrich Ernst Dorn",
-    "phase": "Gas"
+    "phase": "Gas",
+    "atomicRadius": 120,
+    "covalentRadius": 142,
+    "firstIonizationEnergy": 1037,
+    "electronAffinity": -68,
+    "oxidationStates": [
+      0,
+      2
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 222,
+        "name": "Radon-222",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 87,
@@ -3183,7 +5054,25 @@
     "cpkHex": "#420066",
     "summary": "Francium is a chemical element with symbol Fr and atomic number 87. It used to be known as eka-caesium and actinium K. It is the second-least electronegative element, behind only caesium. Francium is a highly radioactive metal that decays into astatine, radium, and radon.",
     "discoveredBy": "Marguerite Perey",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 348,
+    "covalentRadius": 261,
+    "firstIonizationEnergy": 380,
+    "electronAffinity": 46.89,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 223,
+        "name": "Francium-223",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 88,
@@ -3211,7 +5100,7 @@
     "funFacts": [
       "Discovered by Marie and Pierre Curie in 1898, radium glows with a faint pale-green luminosity in the dark.",
       "In the early 20th century, 'Radium Girls' painted glowing clock dials with radium paint, tragically ingesting fatal doses when pointing their brushes with their lips.",
-      "One gram of radium-226 produces roughly 1 curie of radioactivity\u2014the historical definition of the unit."
+      "One gram of radium-226 produces roughly 1 curie of radioactivity—the historical definition of the unit."
     ],
     "everydayUses": [
       "Radium-223 (Xofigo) targeted therapy for bone metastases in prostate cancer",
@@ -3222,7 +5111,25 @@
     "cpkHex": "#007d00",
     "summary": "Radium is a chemical element with symbol Ra and atomic number 88. It is the sixth element in group 2 of the periodic table, also known as the alkaline earth metals. Pure radium is almost colorless, but it readily combines with nitrogen (rather than oxygen) on exposure to air, forming a black surface layer of radium nitride (Ra3N2).",
     "discoveredBy": "Pierre Curie",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 215,
+    "covalentRadius": 201,
+    "firstIonizationEnergy": 509.3,
+    "electronAffinity": 9.6485,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": -2.92,
+    "isotopes": [
+      {
+        "massNumber": 226,
+        "name": "Radium-226",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 89,
@@ -3261,7 +5168,25 @@
     "cpkHex": "#70abfa",
     "summary": "Actinium is a radioactive chemical element with symbol Ac (not to be confused with the abbreviation for an acetyl group) and atomic number 89, which was discovered in 1899. It was the first non-primordial radioactive element to be isolated. Polonium, radium and radon were observed before actinium, but they were not isolated until 1902.",
     "discoveredBy": "Friedrich Oskar Giesel",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 195,
+    "covalentRadius": 186,
+    "firstIonizationEnergy": 499,
+    "electronAffinity": 33.77,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 227,
+        "name": "Actinium-227",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 90,
@@ -3289,7 +5214,7 @@
     "funFacts": [
       "Thorium was named after Thor, the Norse god of thunder and lightning.",
       "Thorium is roughly three to four times more abundant in Earth's crust than uranium and could power safe molten-salt nuclear reactors.",
-      "Thorium dioxide has the highest melting point of all known oxides (3,390\u00b0C / 6,134\u00b0F)."
+      "Thorium dioxide has the highest melting point of all known oxides (3,390°C / 6,134°F)."
     ],
     "everydayUses": [
       "Fuel in advanced thorium molten salt nuclear power reactors (LFTR)",
@@ -3298,9 +5223,27 @@
     ],
     "spectralHex": "#ECEFF1",
     "cpkHex": "#00baff",
-    "summary": "Thorium is a chemical element with symbol Th and atomic number 90. A radioactive actinide metal, thorium is one of only two significantly radioactive elements that still occur naturally in large quantities as a primordial element (the other being uranium). It was discovered in 1828 by the Norwegian Reverend and amateur mineralogist Morten Thrane Esmark and identified by the Swedish chemist J\u00f6ns Jakob Berzelius, who named it after Thor, the Norse god of thunder.",
-    "discoveredBy": "J\u00f6ns Jakob Berzelius",
-    "phase": "Solid"
+    "summary": "Thorium is a chemical element with symbol Th and atomic number 90. A radioactive actinide metal, thorium is one of only two significantly radioactive elements that still occur naturally in large quantities as a primordial element (the other being uranium). It was discovered in 1828 by the Norwegian Reverend and amateur mineralogist Morten Thrane Esmark and identified by the Swedish chemist Jöns Jakob Berzelius, who named it after Thor, the Norse god of thunder.",
+    "discoveredBy": "Jöns Jakob Berzelius",
+    "phase": "Solid",
+    "atomicRadius": 180,
+    "covalentRadius": 175,
+    "firstIonizationEnergy": 587,
+    "electronAffinity": 112.72,
+    "oxidationStates": [
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 232,
+        "name": "Thorium-232",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "beta-"
+      }
+    ]
   },
   {
     "number": 91,
@@ -3339,7 +5282,26 @@
     "cpkHex": "#00a1ff",
     "summary": "Protactinium is a chemical element with symbol Pa and atomic number 91. It is a dense, silvery-gray metal which readily reacts with oxygen, water vapor and inorganic acids. It forms various chemical compounds where protactinium is usually present in the oxidation state +5, but can also assume +4 and even +2 or +3 states.",
     "discoveredBy": "William Crookes",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 180,
+    "covalentRadius": 169,
+    "firstIonizationEnergy": 568,
+    "electronAffinity": 53.03,
+    "oxidationStates": [
+      4,
+      5
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 231,
+        "name": "Protactinium-231",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 92,
@@ -3367,7 +5329,7 @@
     "funFacts": [
       "Uranium is the heaviest naturally occurring element found in substantial quantities on Earth.",
       "The fission of a single uranium pellet the size of a fingertip produces the same energy as one ton of coal or three barrels of oil.",
-      "Depleted uranium is so dense (19.1 g/cm\u00b3) that it is used for tank armor plating and civilian aircraft balance weights."
+      "Depleted uranium is so dense (19.1 g/cm³) that it is used for tank armor plating and civilian aircraft balance weights."
     ],
     "everydayUses": [
       "Nuclear power generation in commercial civilian reactors",
@@ -3378,7 +5340,44 @@
     "cpkHex": "#008fff",
     "summary": "Uranium is a chemical element with symbol U and atomic number 92. It is a silvery-white metal in the actinide series of the periodic table. A uranium atom has 92 protons and 92 electrons, of which 6 are valence electrons.",
     "discoveredBy": "Martin Heinrich Klaproth",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 175,
+    "covalentRadius": 170,
+    "firstIonizationEnergy": 597.6,
+    "electronAffinity": 50.94,
+    "oxidationStates": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": -1.79,
+    "isotopes": [
+      {
+        "massNumber": 234,
+        "name": "Uranium-234",
+        "abundancePercent": 0.0054,
+        "isRadioactive": true,
+        "halfLife": "245,500 years",
+        "decayMode": "alpha"
+      },
+      {
+        "massNumber": 235,
+        "name": "Uranium-235",
+        "abundancePercent": 0.7204,
+        "isRadioactive": true,
+        "halfLife": "703.8 million years",
+        "decayMode": "alpha"
+      },
+      {
+        "massNumber": 238,
+        "name": "Uranium-238",
+        "abundancePercent": 99.2742,
+        "isRadioactive": true,
+        "halfLife": "4.468 billion years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 93,
@@ -3417,7 +5416,28 @@
     "cpkHex": "#0080ff",
     "summary": "Neptunium is a chemical element with symbol Np and atomic number 93. A radioactive actinide metal, neptunium is the first transuranic element. Its position in the periodic table just after uranium, named after the planet Uranus, led to it being named after Neptune, the next planet beyond Uranus.",
     "discoveredBy": "Edwin McMillan",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 175,
+    "covalentRadius": 171,
+    "firstIonizationEnergy": 604.5,
+    "electronAffinity": 45.85,
+    "oxidationStates": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 237,
+        "name": "Neptunium-237",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 94,
@@ -3456,7 +5476,28 @@
     "cpkHex": "#006bff",
     "summary": "Plutonium is a transuranic radioactive chemical element with symbol Pu and atomic number 94. It is an actinide metal of silvery-gray appearance that tarnishes when exposed to air, and forms a dull coating when oxidized. The element normally exhibits six allotropes and four oxidation states.",
     "discoveredBy": "Glenn T. Seaborg",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 175,
+    "covalentRadius": 172,
+    "firstIonizationEnergy": 584.7,
+    "electronAffinity": -48.33,
+    "oxidationStates": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 244,
+        "name": "Plutonium-244",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 95,
@@ -3495,7 +5536,28 @@
     "cpkHex": "#545cf2",
     "summary": "Americium is a radioactive transuranic chemical element with symbol Am and atomic number 95. This member of the actinide series is located in the periodic table under the lanthanide element europium, and thus by analogy was named after the Americas. Americium was first produced in 1944 by the group of Glenn T.Seaborg from Berkeley, California, at the metallurgical laboratory of University of Chicago.",
     "discoveredBy": "Glenn T. Seaborg",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 175,
+    "covalentRadius": 166,
+    "firstIonizationEnergy": 578,
+    "electronAffinity": 9.93,
+    "oxidationStates": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 243,
+        "name": "Americium-243",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 96,
@@ -3532,9 +5594,28 @@
     ],
     "spectralHex": "#7C4DFF",
     "cpkHex": "#785ce3",
-    "summary": "Curium is a transuranic radioactive chemical element with symbol Cm and atomic number 96. This element of the actinide series was named after Marie and Pierre Curie \u2013 both were known for their research on radioactivity. Curium was first intentionally produced and identified in July 1944 by the group of Glenn T. Seaborg at the University of California, Berkeley.",
+    "summary": "Curium is a transuranic radioactive chemical element with symbol Cm and atomic number 96. This element of the actinide series was named after Marie and Pierre Curie – both were known for their research on radioactivity. Curium was first intentionally produced and identified in July 1944 by the group of Glenn T. Seaborg at the University of California, Berkeley.",
     "discoveredBy": "Glenn T. Seaborg",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 176,
+    "covalentRadius": 166,
+    "firstIonizationEnergy": 581,
+    "electronAffinity": 27.17,
+    "oxidationStates": [
+      3,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 247,
+        "name": "Curium-247",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 97,
@@ -3573,7 +5654,26 @@
     "cpkHex": "#8a4fe3",
     "summary": "Berkelium is a transuranic radioactive chemical element with symbol Bk and atomic number 97. It is a member of the actinide and transuranium element series. It is named after the city of Berkeley, California, the location of the University of California Radiation Laboratory where it was discovered in December 1949.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 601,
+    "electronAffinity": -165.24,
+    "oxidationStates": [
+      3,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 247,
+        "name": "Berkelium-247",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 98,
@@ -3612,7 +5712,25 @@
     "cpkHex": "#a136d4",
     "summary": "Californium is a radioactive metallic chemical element with symbol Cf and atomic number 98. The element was first made in 1950 at the University of California Radiation Laboratory in Berkeley, by bombarding curium with alpha particles (helium-4 ions). It is an actinide element, the sixth transuranium element to be synthesized, and has the second-highest atomic mass of all the elements that have been produced in amounts large enough to see with the unaided eye (after einsteinium).",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 608,
+    "electronAffinity": -97.31,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 251,
+        "name": "Californium-251",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 99,
@@ -3651,7 +5769,25 @@
     "cpkHex": "#b31fd4",
     "summary": "Einsteinium is a synthetic element with symbol Es and atomic number 99. It is the seventh transuranic element, and an actinide. Einsteinium was discovered as a component of the debris of the first hydrogen bomb explosion in 1952, and named after Albert Einstein.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 619,
+    "electronAffinity": -28.6,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 252,
+        "name": "Einsteinium-252",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 100,
@@ -3690,7 +5826,25 @@
     "cpkHex": "#b31fba",
     "summary": "Fermium is a synthetic element with symbol Fm and atomic number 100. It is a member of the actinide series. It is the heaviest element that can be formed by neutron bombardment of lighter elements, and hence the last element that can be prepared in macroscopic quantities, although pure fermium metal has not yet been prepared.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 627,
+    "electronAffinity": 33.96,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 257,
+        "name": "Fermium-257",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 101,
@@ -3729,7 +5883,26 @@
     "cpkHex": "#b30da6",
     "summary": "Mendelevium is a synthetic element with chemical symbol Md (formerly Mv) and atomic number 101. A metallic radioactive transuranic element in the actinide series, it is the first element that currently cannot be produced in macroscopic quantities through neutron bombardment of lighter elements. It is the antepenultimate actinide and the ninth transuranic element.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 635,
+    "electronAffinity": 93.91,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 258,
+        "name": "Mendelevium-258",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 102,
@@ -3768,7 +5941,26 @@
     "cpkHex": "#bd0d87",
     "summary": "Nobelium is a synthetic chemical element with symbol No and atomic number 102. It is named in honor of Alfred Nobel, the inventor of dynamite and benefactor of science. A radioactive metal, it is the tenth transuranic element and is the penultimate member of the actinide series.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 642,
+    "electronAffinity": -223.22,
+    "oxidationStates": [
+      2,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 259,
+        "name": "Nobelium-259",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 103,
@@ -3807,7 +5999,25 @@
     "cpkHex": "#c70066",
     "summary": "Lawrencium is a synthetic chemical element with chemical symbol Lr (formerly Lw) and atomic number 103. It is named in honor of Ernest Lawrence, inventor of the cyclotron, a device that was used to discover many artificial radioactive elements. A radioactive metal, lawrencium is the eleventh transuranic element and is also the final member of the actinide series.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 206,
+    "covalentRadius": 154,
+    "firstIonizationEnergy": 470,
+    "electronAffinity": -30.04,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 266,
+        "name": "Lawrencium-266",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 104,
@@ -3846,7 +6056,25 @@
     "cpkHex": "#cc0059",
     "summary": "Rutherfordium is a chemical element with symbol Rf and atomic number 104, named in honor of physicist Ernest Rutherford. It is a synthetic element (an element that can be created in a laboratory but is not found in nature) and radioactive; the most stable known isotope, 267Rf, has a half-life of approximately 1.3 hours. In the periodic table of the elements, it is a d - block element and the second of the fourth - row transition elements.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 203,
+    "covalentRadius": 152,
+    "firstIonizationEnergy": 580,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 267,
+        "name": "Rutherfordium-267",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 105,
@@ -3885,7 +6113,25 @@
     "cpkHex": "#d1004f",
     "summary": "Dubnium is a chemical element with symbol Db and atomic number 105. It is named after the town of Dubna in Russia (north of Moscow), where it was first produced. It is a synthetic element (an element that can be created in a laboratory but is not found in nature) and radioactive; the most stable known isotope, dubnium-268, has a half-life of approximately 28 hours.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 200,
+    "covalentRadius": 150,
+    "firstIonizationEnergy": 820,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      5
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 268,
+        "name": "Dubnium-268",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 106,
@@ -3924,7 +6170,25 @@
     "cpkHex": "#d90045",
     "summary": "Seaborgium is a synthetic element with symbol Sg and atomic number 106. Its most stable isotope 271Sg has a half-life of 1.9 minutes. A more recently discovered isotope 269Sg has a potentially slightly longer half-life (ca.",
     "discoveredBy": "Lawrence Berkeley National Laboratory",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 197,
+    "covalentRadius": 147,
+    "firstIonizationEnergy": 790,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 269,
+        "name": "Seaborgium-269",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 107,
@@ -3952,7 +6216,7 @@
     "funFacts": [
       "Named in honor of Niels Bohr, the Danish physicist who developed the foundational quantum model of the atom.",
       "Synthesized in 1981 at the GSI Helmholtz Centre for Heavy Ion Research in Darmstadt, Germany.",
-      "Bohrium forms a volatile oxychloride compound (BhO\u2083Cl), confirming its position as a group 7 transition metal."
+      "Bohrium forms a volatile oxychloride compound (BhO₃Cl), confirming its position as a group 7 transition metal."
     ],
     "everydayUses": [
       "Single-molecule thermochromatography experiments",
@@ -3962,8 +6226,26 @@
     "spectralHex": "#B0BEC5",
     "cpkHex": "#e00038",
     "summary": "Bohrium is a chemical element with symbol Bh and atomic number 107. It is named after Danish physicist Niels Bohr. It is a synthetic element (an element that can be created in a laboratory but is not found in nature) and radioactive; the most stable known isotope, 270Bh, has a half-life of approximately 61 seconds.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Solid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Solid",
+    "atomicRadius": 194,
+    "covalentRadius": 145,
+    "firstIonizationEnergy": 760,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      7
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 270,
+        "name": "Bohrium-270",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 108,
@@ -3990,7 +6272,7 @@
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d6",
     "funFacts": [
       "Named after the German state of Hesse (Latin 'Hassia'), where the GSI discovery laboratory is located.",
-      "Hassium forms a volatile tetroxide (HsO\u2084) that condenses onto cold gold detectors, proving it behaves like its lighter homologue osmium.",
+      "Hassium forms a volatile tetroxide (HsO₄) that condenses onto cold gold detectors, proving it behaves like its lighter homologue osmium.",
       "Its longest-lived known isotope has a half-life of roughly 16 seconds."
     ],
     "everydayUses": [
@@ -4001,8 +6283,26 @@
     "spectralHex": "#B0BEC5",
     "cpkHex": "#e6002e",
     "summary": "Hassium is a chemical element with symbol Hs and atomic number 108, named after the German state of Hesse. It is a synthetic element (an element that can be created in a laboratory but is not found in nature) and radioactive; the most stable known isotope, 269Hs, has a half-life of approximately 9.7 seconds, although an unconfirmed metastable state, 277mHs, may have a longer half-life of about 130 seconds. More than 100 atoms of hassium have been synthesized to date.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Solid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Solid",
+    "atomicRadius": 191,
+    "covalentRadius": 143,
+    "firstIonizationEnergy": 730,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      8
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 269,
+        "name": "Hassium-269",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 109,
@@ -4040,8 +6340,26 @@
     "spectralHex": "#B0BEC5",
     "cpkHex": "#eb0026",
     "summary": "Meitnerium is a chemical element with symbol Mt and atomic number 109. It is an extremely radioactive synthetic element (an element not found in nature that can be created in a laboratory). The most stable known isotope, meitnerium-278, has a half-life of 7.6 seconds.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Solid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Solid",
+    "atomicRadius": 188,
+    "covalentRadius": 141,
+    "firstIonizationEnergy": 700,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      6
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 278,
+        "name": "Meitnerium-278",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 110,
@@ -4079,8 +6397,26 @@
     "spectralHex": "#B0BEC5",
     "cpkHex": "#CCCCCC",
     "summary": "Darmstadtium is a chemical element with symbol Ds and atomic number 110. It is an extremely radioactive synthetic element. The most stable known isotope, darmstadtium-281, has a half-life of approximately 10 seconds.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Solid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Solid",
+    "atomicRadius": 185,
+    "covalentRadius": 138,
+    "firstIonizationEnergy": 670,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 281,
+        "name": "Darmstadtium-281",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 111,
@@ -4106,7 +6442,7 @@
     ],
     "electronConfiguration": "1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 6s2 4f14 5d10 6p6 7s2 5f14 6d9",
     "funFacts": [
-      "Named in honor of Wilhelm Conrad R\u00f6ntgen, the German physicist who discovered X-rays in 1895.",
+      "Named in honor of Wilhelm Conrad Röntgen, the German physicist who discovered X-rays in 1895.",
       "As a group 11 element, it is predicted to be a dense, golden-colored metal and the heaviest 'coinage metal'.",
       "Relativistic effects pull its valence s-electrons so close to the nucleus that roentgenium behaves more like a noble metal than gold."
     ],
@@ -4118,8 +6454,26 @@
     "spectralHex": "#FFD700",
     "cpkHex": "#CCCCCC",
     "summary": "Roentgenium is a chemical element with symbol Rg and atomic number 111. It is an extremely radioactive synthetic element (an element that can be created in a laboratory but is not found in nature); the most stable known isotope, roentgenium-282, has a half-life of 2.1 minutes. Roentgenium was first created in 1994 by the GSI Helmholtz Centre for Heavy Ion Research near Darmstadt, Germany.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Solid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Solid",
+    "atomicRadius": 182,
+    "covalentRadius": 136,
+    "firstIonizationEnergy": 640,
+    "electronAffinity": 151,
+    "oxidationStates": [
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 282,
+        "name": "Roentgenium-282",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 112,
@@ -4157,8 +6511,26 @@
     "spectralHex": "#40C4FF",
     "cpkHex": "#CCCCCC",
     "summary": "Copernicium is a chemical element with symbol Cn and atomic number 112. It is an extremely radioactive synthetic element that can only be created in a laboratory. The most stable known isotope, copernicium-285, has a half-life of approximately 29 seconds, but it is possible that this copernicium isotope may have a nuclear isomer with a longer half-life, 8.9 min.",
-    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
-    "phase": "Liquid"
+    "discoveredBy": "Gesellschaft für Schwerionenforschung",
+    "phase": "Liquid",
+    "atomicRadius": 179,
+    "covalentRadius": 134,
+    "firstIonizationEnergy": 610,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      2
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 285,
+        "name": "Copernicium-285",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 113,
@@ -4197,7 +6569,25 @@
     "cpkHex": "#CCCCCC",
     "summary": "Nihonium is a chemical element with atomic number 113. It has a symbol Nh. It is a synthetic element (an element that can be created in a laboratory but is not found in nature) and is extremely radioactive; its most stable known isotope, nihonium-286, has a half-life of 20 seconds.",
     "discoveredBy": "RIKEN",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 176,
+    "covalentRadius": 132,
+    "firstIonizationEnergy": 580,
+    "electronAffinity": 66.6,
+    "oxidationStates": [
+      1
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 286,
+        "name": "Nihonium-286",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 114,
@@ -4236,7 +6626,26 @@
     "cpkHex": "#CCCCCC",
     "summary": "Flerovium is a superheavy artificial chemical element with symbol Fl and atomic number 114. It is an extremely radioactive synthetic element. The element is named after the Flerov Laboratory of Nuclear Reactions of the Joint Institute for Nuclear Research in Dubna, Russia, where the element was discovered in 1998.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 173,
+    "covalentRadius": 129,
+    "firstIonizationEnergy": 550,
+    "electronAffinity": 20.0,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 289,
+        "name": "Flerovium-289",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 115,
@@ -4275,7 +6684,26 @@
     "cpkHex": "#CCCCCC",
     "summary": "Moscovium is the name of a synthetic superheavy element in the periodic table that has the symbol Mc and has the atomic number 115. It is an extremely radioactive element; its most stable known isotope, moscovium-289, has a half-life of only 220 milliseconds. It is also known as eka-bismuth or simply element 115.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 170,
+    "covalentRadius": 127,
+    "firstIonizationEnergy": 520,
+    "electronAffinity": 35.3,
+    "oxidationStates": [
+      1,
+      3
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 289,
+        "name": "Moscovium-289",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 116,
@@ -4314,7 +6742,26 @@
     "cpkHex": "#CCCCCC",
     "summary": "Livermorium is a synthetic superheavy element with symbol Lv and atomic number 116. It is an extremely radioactive element that has only been created in the laboratory and has not been observed in nature. The element is named after the Lawrence Livermore National Laboratory in the United States, which collaborated with the Joint Institute for Nuclear Research in Dubna, Russia to discover livermorium in 2000.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 167,
+    "covalentRadius": 125,
+    "firstIonizationEnergy": 490,
+    "electronAffinity": 74.9,
+    "oxidationStates": [
+      2,
+      4
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 293,
+        "name": "Livermorium-293",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 117,
@@ -4353,7 +6800,26 @@
     "cpkHex": "#CCCCCC",
     "summary": "Tennessine is a superheavy artificial chemical element with an atomic number of 117 and a symbol of Ts. Also known as eka-astatine or element 117, it is the second-heaviest known element and penultimate element of the 7th period of the periodic table. As of 2016, fifteen tennessine atoms have been observed: six when it was first synthesized in 2010, seven in 2012, and two in 2014.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 164,
+    "covalentRadius": 123,
+    "firstIonizationEnergy": 460,
+    "electronAffinity": 165.9,
+    "oxidationStates": [
+      -1,
+      1
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 294,
+        "name": "Tennessine-294",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   },
   {
     "number": 118,
@@ -4392,6 +6858,24 @@
     "cpkHex": "#CCCCCC",
     "summary": "Oganesson is IUPAC's name for the transactinide element with the atomic number 118 and element symbol Og. It is also known as eka-radon or element 118, and on the periodic table of the elements it is a p-block element and the last one of the 7th period. Oganesson is currently the only synthetic member of group 18.",
     "discoveredBy": "Joint Institute for Nuclear Research",
-    "phase": "Solid"
+    "phase": "Solid",
+    "atomicRadius": 161,
+    "covalentRadius": 120,
+    "firstIonizationEnergy": 430,
+    "electronAffinity": 5.40318,
+    "oxidationStates": [
+      0
+    ],
+    "standardReductionPotential": null,
+    "isotopes": [
+      {
+        "massNumber": 294,
+        "name": "Oganesson-294",
+        "abundancePercent": 0.0,
+        "isRadioactive": true,
+        "halfLife": "<10,000 years",
+        "decayMode": "alpha"
+      }
+    ]
   }
 ]
