@@ -22,14 +22,124 @@ class AtomSimulator {
     this.flameIgnited = false;
     this.flameIntensity = 0;
     this.flameParticles = [];
+    this._cachedThemeName = null;
+    this._cachedPalette = null;
 
     if (this.canvas) {
       this.initEvents();
       this.initSubtabs();
       this.initFlame();
+      this.initThemeObserver();
       this.resize();
       window.addEventListener('resize', () => this.resize());
     }
+  }
+
+  initThemeObserver() {
+    if (typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(() => {
+      this._cachedThemeName = null;
+      this.render();
+      this.renderSpectra();
+      this.drawFlameFrame();
+      this.updateFlameMeta();
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  getThemeName() {
+    const raw = document.documentElement.getAttribute('data-theme') || 'cyber-dark';
+    return raw === 'light' ? 'academic-light' : raw;
+  }
+
+  hexToRgba(hex, alpha) {
+    if (!hex || typeof hex !== 'string') return `rgba(59, 130, 246, ${alpha})`;
+    if (hex.startsWith('rgb')) {
+      const nums = hex.match(/\d+(\.\d+)?/g);
+      if (nums && nums.length >= 3) {
+        return `rgba(${nums[0]}, ${nums[1]}, ${nums[2]}, ${alpha})`;
+      }
+    }
+    const clean = hex.replace('#', '');
+    if (clean.length === 3) {
+      const r = parseInt(clean[0] + clean[0], 16);
+      const g = parseInt(clean[1] + clean[1], 16);
+      const b = parseInt(clean[2] + clean[2], 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+    if (clean.length === 6) {
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+    return `rgba(59, 130, 246, ${alpha})`;
+  }
+
+  getThemePalette() {
+    const theme = this.getThemeName();
+    if (this._cachedThemeName === theme && this._cachedPalette) {
+      return this._cachedPalette;
+    }
+
+    const isLight = theme === 'academic-light';
+    const isSynth = theme === 'synthwave';
+    const styles = getComputedStyle(document.documentElement);
+    const readVar = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+
+    const accent = readVar('--accent-cyan', isLight ? '#0284c7' : isSynth ? '#05ffa1' : '#00f3ff');
+    const textPrimary = readVar('--text-primary', isLight ? '#0f172a' : isSynth ? '#fdf2f8' : '#f0f6fc');
+    const textSecondary = readVar('--text-secondary', isLight ? '#475569' : isSynth ? '#d8b4fe' : '#94a3b8');
+
+    this._cachedThemeName = theme;
+    this._cachedPalette = {
+      theme,
+      isLight,
+      isSynth,
+      accent,
+      textPrimary,
+      textSecondary,
+      orbitStroke: isLight
+        ? 'rgba(2, 132, 199, 0.38)'
+        : isSynth
+          ? 'rgba(5, 255, 161, 0.25)'
+          : 'rgba(0, 243, 255, 0.2)',
+      orbitHoverStroke: isLight
+        ? 'rgba(2, 132, 199, 0.95)'
+        : isSynth
+          ? 'rgba(5, 255, 161, 0.95)'
+          : 'rgba(0, 243, 255, 0.9)',
+      shellLabel: isLight
+        ? '#475569'
+        : isSynth
+          ? 'rgba(216, 180, 254, 0.85)'
+          : 'rgba(148, 163, 184, 0.65)',
+      shellLabelHover: accent,
+      electronGlow0: isLight ? '#38bdf8' : '#ffffff',
+      electronGlow1: accent,
+      electronGlow2: this.hexToRgba(accent, 0),
+      electronCore: isLight ? '#0369a1' : '#ffffff',
+      tooltipBg: isLight
+        ? 'rgba(255, 255, 255, 0.96)'
+        : isSynth
+          ? 'rgba(34, 8, 69, 0.92)'
+          : 'rgba(12, 18, 32, 0.85)',
+      tooltipBorder: accent,
+      tooltipText: isLight ? '#0f172a' : accent,
+      tooltipShadow: isLight ? 'rgba(15, 23, 42, 0.14)' : null,
+      nucleusHalo0: isLight ? 'rgba(220, 38, 38, 0.35)' : 'rgba(255, 94, 87, 0.8)',
+      nucleusHalo1: isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(181, 55, 242, 0.4)',
+      nucleusHalo2: isLight ? 'rgba(124, 58, 237, 0)' : 'rgba(181, 55, 242, 0)',
+      nucleusStroke: isLight ? 'rgba(15, 23, 42, 0.35)' : '#ffffff',
+      flameCore: isLight ? '#e0f2fe' : '#ffffff',
+      flameInner: accent,
+      flameInnerFade: this.hexToRgba(accent, 0)
+    };
+
+    return this._cachedPalette;
   }
 
   initSubtabs() {
@@ -169,11 +279,12 @@ class AtomSimulator {
     const rect = this.canvas.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
+    const palette = this.getThemePalette();
 
     this.ctx.clearRect(0, 0, width, height);
 
     if (!this.currentElement) {
-      this.ctx.fillStyle = '#64748b';
+      this.ctx.fillStyle = palette.textSecondary;
       this.ctx.font = '14px Inter, sans-serif';
       this.ctx.textAlign = 'center';
       this.ctx.fillText('Select an element to view Bohr atomic orbitals', width / 2, height / 2);
@@ -187,7 +298,7 @@ class AtomSimulator {
     const shellGap = Math.max(16, (maxRadius - 35) / Math.max(shells.length, 1));
 
     // 1. Draw central nucleus
-    this.drawNucleus(cx, cy);
+    this.drawNucleus(cx, cy, palette);
 
     // 2. Draw electron shells and orbiting electrons
     shells.forEach((electronCount, shellIdx) => {
@@ -197,18 +308,16 @@ class AtomSimulator {
       // Orbit Ring
       this.ctx.beginPath();
       this.ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      this.ctx.strokeStyle = isHovered
-        ? 'rgba(0, 243, 255, 0.9)'
-        : 'rgba(0, 243, 255, 0.2)';
-      this.ctx.lineWidth = isHovered ? 2 : 1;
+      this.ctx.strokeStyle = isHovered ? palette.orbitHoverStroke : palette.orbitStroke;
+      this.ctx.lineWidth = isHovered ? 2 : (palette.isLight ? 1.25 : 1);
       this.ctx.setLineDash(isHovered ? [] : [4, 4]);
       this.ctx.stroke();
       this.ctx.setLineDash([]);
 
       // Shell label on the orbit (e.g. n=1 K)
       const shellName = this.shellNames[shellIdx] || `n=${shellIdx + 1}`;
-      this.ctx.font = '10px "JetBrains Mono", monospace';
-      this.ctx.fillStyle = isHovered ? '#00f3ff' : 'rgba(148, 163, 184, 0.6)';
+      this.ctx.font = `${isHovered ? 'bold ' : ''}10px "JetBrains Mono", monospace`;
+      this.ctx.fillStyle = isHovered ? palette.shellLabelHover : palette.shellLabel;
       this.ctx.textAlign = 'left';
       this.ctx.textBaseline = 'middle';
       this.ctx.fillText(`${shellName} (${electronCount}e⁻)`, cx + radius + 6, cy);
@@ -227,18 +336,18 @@ class AtomSimulator {
 
         // Draw Electron Glow
         const grad = this.ctx.createRadialGradient(ex, ey, 0, ex, ey, 7);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.3, '#00f3ff');
-        grad.addColorStop(1, 'rgba(0, 243, 255, 0)');
+        grad.addColorStop(0, palette.electronGlow0);
+        grad.addColorStop(0.35, palette.electronGlow1);
+        grad.addColorStop(1, palette.electronGlow2);
         this.ctx.fillStyle = grad;
         this.ctx.beginPath();
         this.ctx.arc(ex, ey, 7, 0, Math.PI * 2);
         this.ctx.fill();
 
         // Core dot
-        this.ctx.fillStyle = '#ffffff';
+        this.ctx.fillStyle = palette.electronCore;
         this.ctx.beginPath();
-        this.ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
+        this.ctx.arc(ex, ey, palette.isLight ? 2.8 : 2.5, 0, Math.PI * 2);
         this.ctx.fill();
       }
     });
@@ -251,31 +360,44 @@ class AtomSimulator {
       const name = this.shellNames[idx] || `n=${idx + 1}`;
       const text = `Shell ${name} (n=${idx + 1}): ${count} / ${maxCap} e⁻`;
 
-      this.ctx.font = '12px "JetBrains Mono", monospace';
+      this.ctx.save();
+      this.ctx.font = 'bold 12px "JetBrains Mono", monospace';
       const tw = this.ctx.measureText(text).width;
-      this.ctx.fillStyle = 'rgba(12, 18, 32, 0.85)';
-      this.ctx.strokeStyle = '#00f3ff';
-      this.ctx.lineWidth = 1;
-      this.ctx.fillRect(cx - tw / 2 - 10, cy - 20, tw + 20, 28);
-      this.ctx.strokeRect(cx - tw / 2 - 10, cy - 20, tw + 20, 28);
+      if (palette.tooltipShadow) {
+        this.ctx.shadowColor = palette.tooltipShadow;
+        this.ctx.shadowBlur = 10;
+      }
+      this.ctx.fillStyle = palette.tooltipBg;
+      this.ctx.strokeStyle = palette.tooltipBorder;
+      this.ctx.lineWidth = 1.25;
+      this.ctx.beginPath();
+      if (this.ctx.roundRect) {
+        this.ctx.roundRect(cx - tw / 2 - 12, cy - 20, tw + 24, 28, [6]);
+      } else {
+        this.ctx.rect(cx - tw / 2 - 12, cy - 20, tw + 24, 28);
+      }
+      this.ctx.fill();
+      this.ctx.shadowBlur = 0;
+      this.ctx.stroke();
 
-      this.ctx.fillStyle = '#00f3ff';
+      this.ctx.fillStyle = palette.tooltipText;
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
       this.ctx.fillText(text, cx, cy - 6);
+      this.ctx.restore();
     }
   }
 
-  drawNucleus(cx, cy) {
+  drawNucleus(cx, cy, palette = this.getThemePalette()) {
     const z = parseInt(this.currentElement.number || this.currentElement.atomic_number || 1, 10);
     const mass = Math.round(parseFloat(this.currentElement.atomic_mass || this.currentElement.mass || z * 2));
     const neutrons = Math.max(0, mass - z);
 
     // Glowing halo around nucleus
     const glowGrad = this.ctx.createRadialGradient(cx, cy, 0, cx, cy, 32);
-    glowGrad.addColorStop(0, 'rgba(255, 94, 87, 0.8)');
-    glowGrad.addColorStop(0.5, 'rgba(181, 55, 242, 0.4)');
-    glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    glowGrad.addColorStop(0, palette.nucleusHalo0);
+    glowGrad.addColorStop(0.5, palette.nucleusHalo1);
+    glowGrad.addColorStop(1, palette.nucleusHalo2);
     this.ctx.fillStyle = glowGrad;
     this.ctx.beginPath();
     this.ctx.arc(cx, cy, 32, 0, Math.PI * 2);
@@ -289,7 +411,7 @@ class AtomSimulator {
     nucGrad.addColorStop(1, '#d63031');
     this.ctx.fillStyle = nucGrad;
     this.ctx.fill();
-    this.ctx.strokeStyle = '#ffffff';
+    this.ctx.strokeStyle = palette.nucleusStroke;
     this.ctx.lineWidth = 1;
     this.ctx.stroke();
 
@@ -322,7 +444,7 @@ class AtomSimulator {
     if (nameEl) nameEl.textContent = `${this.currentElement.name} (Z = ${z})`;
     if (catEl) {
       catEl.textContent = this.currentElement.category || 'Element';
-      catEl.style.color = window.app ? window.app.getCategoryColor(this.currentElement.category) : '#00f3ff';
+      catEl.style.color = window.app ? window.app.getCategoryColor(this.currentElement.category) : this.getThemePalette().accent;
     }
     if (protonsEl) protonsEl.textContent = z;
     if (neutronsEl) neutronsEl.textContent = neutrons;
@@ -349,7 +471,7 @@ class AtomSimulator {
           <td>${count} e⁻</td>
           <td style="color: var(--text-muted);">${maxCap} e⁻</td>
           <td>
-            <div style="background: rgba(255,255,255,0.08); height: 6px; border-radius: 3px; width: 60px; overflow: hidden;">
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-subtle); height: 6px; border-radius: 3px; width: 60px; overflow: hidden;">
               <div style="background: var(--accent-cyan); height: 100%; width: ${(count / maxCap) * 100}%;"></div>
             </div>
           </td>
@@ -484,25 +606,28 @@ class AtomSimulator {
   }
 
   getFlameProfile() {
-    if (!this.currentElement) return { color: '#3b82f6', name: 'Blue Methane', temp: '1400 °C', desc: 'Standard Bunsen burner base flame.' };
+    if (!this.currentElement) {
+      return { color: '#3b82f6', textColor: '#2563eb', name: 'Blue Methane', temp: '1400 °C', desc: 'Standard Bunsen burner base flame.' };
+    }
     const sym = this.currentElement.symbol;
 
     const profiles = {
-      'Li': { color: '#ff0055', name: 'Carmine / Magenta Red', temp: '1650 °C', desc: '670.8 nm transition from 2p to 2s in Lithium.' },
-      'Na': { color: '#ffb800', name: 'Intense Golden Yellow', temp: '1750 °C', desc: 'Classic 589.0 & 589.6 nm Sodium D-line emission doublet.' },
-      'K':  { color: '#b537f2', name: 'Lilac / Pale Violet', temp: '1600 °C', desc: '404.4 nm and 766.5 nm violet/infrared emission in Potassium.' },
-      'Rb': { color: '#e056fd', name: 'Red-Violet / Ruby', temp: '1620 °C', desc: 'Characteristic ruby red line doublet.' },
-      'Cs': { color: '#3498db', name: 'Sky Blue', temp: '1550 °C', desc: 'Blue spectral emissions at 455 nm and 459 nm.' },
-      'Ca': { color: '#ff6b4a', name: 'Brick Red / Orange', temp: '1680 °C', desc: 'Calcium oxide and hydroxide optical emission bands.' },
-      'Sr': { color: '#ff2a6d', name: 'Brilliant Crimson', temp: '1720 °C', desc: 'Strontium monochloride 660-680 nm red emissions.' },
-      'Ba': { color: '#2ed573', name: 'Apple Green', temp: '1780 °C', desc: 'Barium monochloride 515-530 nm green emission lines.' },
-      'Cu': { color: '#00f3ff', name: 'Emerald / Cyan-Green', temp: '1800 °C', desc: 'Copper(I) chloride atomic green-blue glow at 510 nm.' },
-      'B':  { color: '#1dd1a1', name: 'Bright Grass Green', temp: '1580 °C', desc: 'Boron trioxide green emission flash.' },
-      'Pb': { color: '#70a1ff', name: 'Faint Grayish-Blue', temp: '1450 °C', desc: 'Lead atomic emission.' }
+      'Li': { color: '#ff0055', textColor: '#e11d48', name: 'Carmine / Magenta Red', temp: '1650 °C', desc: '670.8 nm transition from 2p to 2s in Lithium.' },
+      'Na': { color: '#ffb800', textColor: '#b45309', name: 'Intense Golden Yellow', temp: '1750 °C', desc: 'Classic 589.0 & 589.6 nm Sodium D-line emission doublet.' },
+      'K':  { color: '#b537f2', textColor: '#7c3aed', name: 'Lilac / Pale Violet', temp: '1600 °C', desc: '404.4 nm and 766.5 nm violet/infrared emission in Potassium.' },
+      'Rb': { color: '#e056fd', textColor: '#a21caf', name: 'Red-Violet / Ruby', temp: '1620 °C', desc: 'Characteristic ruby red line doublet.' },
+      'Cs': { color: '#3498db', textColor: '#0284c7', name: 'Sky Blue', temp: '1550 °C', desc: 'Blue spectral emissions at 455 nm and 459 nm.' },
+      'Ca': { color: '#ff6b4a', textColor: '#c2410c', name: 'Brick Red / Orange', temp: '1680 °C', desc: 'Calcium oxide and hydroxide optical emission bands.' },
+      'Sr': { color: '#ff2a6d', textColor: '#be123c', name: 'Brilliant Crimson', temp: '1720 °C', desc: 'Strontium monochloride 660-680 nm red emissions.' },
+      'Ba': { color: '#2ed573', textColor: '#15803d', name: 'Apple Green', temp: '1780 °C', desc: 'Barium monochloride 515-530 nm green emission lines.' },
+      'Cu': { color: '#00f3ff', textColor: '#0e7490', name: 'Emerald / Cyan-Green', temp: '1800 °C', desc: 'Copper(I) chloride atomic green-blue glow at 510 nm.' },
+      'B':  { color: '#1dd1a1', textColor: '#047857', name: 'Bright Grass Green', temp: '1580 °C', desc: 'Boron trioxide green emission flash.' },
+      'Pb': { color: '#70a1ff', textColor: '#1d4ed8', name: 'Faint Grayish-Blue', temp: '1450 °C', desc: 'Lead atomic emission.' }
     };
 
     return profiles[sym] || {
       color: '#3b82f6',
+      textColor: '#2563eb',
       name: 'Pale Gas Flame',
       temp: '1400 °C',
       desc: `${this.currentElement.name} does not produce a strongly prominent visible flame test color in standard atmospheric conditions.`
@@ -513,16 +638,18 @@ class AtomSimulator {
     const nameEl = document.getElementById('flame-color-name');
     const notesEl = document.getElementById('flame-spectral-notes');
     const profile = this.getFlameProfile();
+    const palette = this.getThemePalette();
+    const labelColor = palette.isLight ? profile.textColor : profile.color;
 
     if (nameEl) {
       nameEl.textContent = this.flameIgnited ? profile.name : 'Natural Methane Flame';
-      nameEl.style.color = this.flameIgnited ? profile.color : '#fff';
+      nameEl.style.color = this.flameIgnited ? labelColor : 'var(--text-primary)';
     }
 
     if (notesEl) {
       notesEl.innerHTML = `
         <strong>${this.currentElement ? this.currentElement.name : 'Element'} Optical Test:</strong><br>
-        Flame Color: <span style="color: ${profile.color}; font-weight: 700;">${profile.name}</span> (~${profile.temp}).<br>
+        Flame Color: <span style="color: ${labelColor}; font-weight: 700;">${profile.name}</span> (~${profile.temp}).<br>
         ${profile.desc}
       `;
     }
@@ -538,6 +665,7 @@ class AtomSimulator {
     const ctx = this.flameCtx;
     const w = this.flameCanvas.width;
     const h = this.flameCanvas.height;
+    const palette = this.getThemePalette();
 
     ctx.clearRect(0, 0, w, h);
 
@@ -564,8 +692,8 @@ class AtomSimulator {
     // Outer flame plume
     const outerGrad = ctx.createRadialGradient(bx, by - 80 + flicker, 8, bx, by - 55, 65);
     outerGrad.addColorStop(0, flameCol);
-    outerGrad.addColorStop(0.6, flameCol.replace(')', ', 0.6)').replace('rgb', 'rgba'));
-    outerGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    outerGrad.addColorStop(0.6, this.hexToRgba(flameCol, palette.isLight ? 0.55 : 0.6));
+    outerGrad.addColorStop(1, this.hexToRgba(flameCol, 0));
     ctx.fillStyle = outerGrad;
     ctx.beginPath();
     ctx.ellipse(bx, by - 65 + flicker, 24, 55, 0, 0, Math.PI * 2);
@@ -573,9 +701,9 @@ class AtomSimulator {
 
     // Inner bright cone
     const innerGrad = ctx.createRadialGradient(bx, by - 55, 2, bx, by - 50, 26);
-    innerGrad.addColorStop(0, '#ffffff');
-    innerGrad.addColorStop(0.5, '#00f3ff');
-    innerGrad.addColorStop(1, 'rgba(0, 243, 255, 0)');
+    innerGrad.addColorStop(0, palette.flameCore);
+    innerGrad.addColorStop(0.5, palette.flameInner);
+    innerGrad.addColorStop(1, palette.flameInnerFade);
     ctx.fillStyle = innerGrad;
     ctx.beginPath();
     ctx.ellipse(bx, by - 50 + flicker * 0.5, 10, 28, 0, 0, Math.PI * 2);
@@ -607,17 +735,27 @@ class AtomSimulator {
     const ctx = this.spectraCtx;
     const w = this.spectraCanvas.width;
     const h = this.spectraCanvas.height;
+    const palette = this.getThemePalette();
 
     ctx.clearRect(0, 0, w, h);
 
-    // Continuous rainbow background (faded dark gradient)
+    // Continuous rainbow background (light academic strip vs dark emission chamber)
     const rainbow = ctx.createLinearGradient(0, 0, w, 0);
-    rainbow.addColorStop(0, '#1a0033');   // 380 nm Violet
-    rainbow.addColorStop(0.2, '#001a4d'); // 450 nm Blue
-    rainbow.addColorStop(0.4, '#003322'); // 500 nm Cyan
-    rainbow.addColorStop(0.6, '#1a3300'); // 550 nm Green
-    rainbow.addColorStop(0.8, '#4d3300'); // 600 nm Amber
-    rainbow.addColorStop(1.0, '#330000'); // 750 nm Red
+    if (palette.isLight) {
+      rainbow.addColorStop(0, '#f3e8ff');   // 380 nm Violet
+      rainbow.addColorStop(0.2, '#dbeafe'); // 450 nm Blue
+      rainbow.addColorStop(0.4, '#cffafe'); // 500 nm Cyan
+      rainbow.addColorStop(0.6, '#dcfce7'); // 550 nm Green
+      rainbow.addColorStop(0.8, '#fef3c7'); // 600 nm Amber
+      rainbow.addColorStop(1.0, '#fee2e2'); // 750 nm Red
+    } else {
+      rainbow.addColorStop(0, '#1a0033');   // 380 nm Violet
+      rainbow.addColorStop(0.2, '#001a4d'); // 450 nm Blue
+      rainbow.addColorStop(0.4, '#003322'); // 500 nm Cyan
+      rainbow.addColorStop(0.6, '#1a3300'); // 550 nm Green
+      rainbow.addColorStop(0.8, '#4d3300'); // 600 nm Amber
+      rainbow.addColorStop(1.0, '#330000'); // 750 nm Red
+    }
     ctx.fillStyle = rainbow;
     ctx.fillRect(0, 0, w, h);
 
@@ -625,31 +763,63 @@ class AtomSimulator {
 
     // Get authentic or deterministic spectral lines (380 to 750 nm)
     const lines = this.getEmissionWavelengths();
+    let lastLabelX = -100;
 
-    // Draw vertical spectral lines with glow
+    // Draw vertical spectral lines with glow / high-contrast core
     lines.forEach(nm => {
       if (nm < 380 || nm > 750) return;
       const x = ((nm - 380) / (750 - 380)) * w;
-      const col = this.nmToColor(nm);
+      const col = this.nmToColor(nm, palette.isLight);
 
-      // Line glow
-      ctx.strokeStyle = col;
-      ctx.shadowColor = col;
-      ctx.shadowBlur = 8;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+      ctx.save();
+      if (palette.isLight) {
+        // High-contrast colored band + dark center line on light spectrogram
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
 
-      // Sharp core line
-      ctx.shadowBlur = 0;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+
+        if (x - lastLabelX >= 34 && x >= 18 && x <= w - 18) {
+          const label = `${Math.round(nm)}`;
+          ctx.font = 'bold 9px "JetBrains Mono", monospace';
+          const tw = ctx.measureText(label).width;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.fillRect(x - tw / 2 - 2, h - 14, tw + 4, 12);
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x, h - 8);
+          lastLabelX = x;
+        }
+      } else {
+        // Dark-mode glowing emission line
+        ctx.strokeStyle = col;
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 8;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      ctx.restore();
     });
   }
 
@@ -684,8 +854,8 @@ class AtomSimulator {
     return lines.sort((a, b) => a - b);
   }
 
-  nmToColor(wavelength) {
-    // Convert 380 - 750 nm to approximate RGB hex
+  nmToColor(wavelength, darkenForLight = false) {
+    // Convert 380 - 750 nm to approximate RGB
     let r = 0, g = 0, b = 0;
     const wl = wavelength;
     if (wl >= 380 && wl < 440) {
@@ -706,7 +876,8 @@ class AtomSimulator {
     } else if (wl >= 645 && wl <= 750) {
       r = 1.0;
     }
-    return `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`;
+    const scale = darkenForLight ? 0.72 : 1.0;
+    return `rgb(${Math.round(r * 255 * scale)}, ${Math.round(g * 255 * scale)}, ${Math.round(b * 255 * scale)})`;
   }
 }
 

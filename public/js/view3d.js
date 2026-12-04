@@ -28,13 +28,108 @@ class PeriodicView3D {
     this.projectedPoints = []; // for raycast click/hover hit-testing
 
     this.animId = null;
+    this._cachedThemeName = null;
+    this._cachedPalette = null;
 
     if (this.canvas) {
       this.initEvents();
       this.initVsepr();
+      this.initThemeObserver();
       this.resize();
       window.addEventListener('resize', () => this.resize());
     }
+  }
+
+  initThemeObserver() {
+    if (typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(() => {
+      this._cachedThemeName = null;
+      this.updateHudHover();
+      this.render();
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  getThemeName() {
+    const raw = document.documentElement.getAttribute('data-theme') || 'cyber-dark';
+    return raw === 'light' ? 'academic-light' : raw;
+  }
+
+  getThemePalette() {
+    const theme = this.getThemeName();
+    if (this._cachedThemeName === theme && this._cachedPalette) {
+      return this._cachedPalette;
+    }
+
+    const isLight = theme === 'academic-light';
+    const isSynth = theme === 'synthwave';
+    const styles = getComputedStyle(document.documentElement);
+    const readVar = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+
+    const accent = readVar('--accent-cyan', isLight ? '#0284c7' : isSynth ? '#05ffa1' : '#00f3ff');
+    const textPrimary = readVar('--text-primary', isLight ? '#0f172a' : isSynth ? '#fdf2f8' : '#f0f6fc');
+    const textSecondary = readVar('--text-secondary', isLight ? '#475569' : isSynth ? '#d8b4fe' : '#94a3b8');
+
+    this._cachedThemeName = theme;
+    this._cachedPalette = {
+      theme,
+      isLight,
+      isSynth,
+      accent,
+      textPrimary,
+      textSecondary,
+      helixStroke: isLight
+        ? 'rgba(2, 132, 199, 0.28)'
+        : isSynth
+          ? 'rgba(5, 255, 161, 0.16)'
+          : 'rgba(0, 243, 255, 0.12)',
+      cardBg: (alpha) => isLight
+        ? `rgba(255, 255, 255, ${Math.max(0.75, Math.min(0.98, alpha * 0.96))})`
+        : isSynth
+          ? `rgba(34, 8, 69, ${alpha * 0.88})`
+          : `rgba(12, 18, 32, ${alpha * 0.85})`,
+      cardHoverBg: isLight
+        ? 'rgba(224, 242, 254, 0.96)'
+        : isSynth
+          ? 'rgba(5, 255, 161, 0.28)'
+          : 'rgba(0, 243, 255, 0.4)',
+      cardShadow: isLight ? 'rgba(15, 23, 42, 0.12)' : null,
+      cardNumber: isLight ? 'rgba(71, 85, 105, 0.95)' : isSynth ? 'rgba(216, 180, 254, 0.85)' : 'rgba(148, 163, 184, 0.85)',
+      cardNumberHover: isLight ? '#0f172a' : '#ffffff',
+      cardSymbol: isLight ? '#0f172a' : textPrimary,
+      cardSymbolHover: isLight ? '#0369a1' : '#ffffff',
+      cardName: isLight ? '#334155' : isSynth ? 'rgba(216, 180, 254, 0.92)' : 'rgba(148, 163, 184, 0.9)',
+      miniSymbol: isLight ? '#0f172a' : '#ffffff',
+      bondStroke: isLight ? 'rgba(71, 85, 105, 0.72)' : 'rgba(255, 255, 255, 0.4)',
+      bondHighlight: isLight ? 'rgba(255, 255, 255, 0.5)' : 'rgba(255, 255, 255, 0.25)',
+      hydrogenColor: isLight ? '#e2e8f0' : '#ffffff',
+      hydrogenRim: isLight ? 'rgba(15, 23, 42, 0.3)' : null,
+      hudBg: isLight ? 'rgba(255, 255, 255, 0.94)' : isSynth ? 'rgba(34, 8, 69, 0.88)' : 'rgba(12, 18, 32, 0.85)',
+      hudBorder: isLight ? 'rgba(2, 132, 199, 0.45)' : isSynth ? 'rgba(255, 42, 133, 0.55)' : 'rgba(0, 243, 255, 0.4)',
+      hudShadow: isLight ? 'rgba(15, 23, 42, 0.12)' : null,
+      hudText: isLight ? '#0f172a' : textPrimary,
+      hudSubtext: isLight ? '#475569' : isSynth ? 'rgba(216, 180, 254, 0.9)' : 'rgba(148, 163, 184, 0.9)',
+      resolvedVars: {}
+    };
+
+    return this._cachedPalette;
+  }
+
+  resolveCanvasColor(color, fallback) {
+    if (!color || typeof color !== 'string') return fallback;
+    const match = color.match(/^var\(\s*(--[^,\s)]+)/);
+    if (!match) return color;
+    const varName = match[1];
+    const palette = this.getThemePalette();
+    if (palette.resolvedVars[varName] !== undefined) {
+      return palette.resolvedVars[varName] || fallback;
+    }
+    const resolved = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    palette.resolvedVars[varName] = resolved;
+    return resolved || fallback;
   }
 
   initVsepr() {
@@ -144,20 +239,21 @@ class PeriodicView3D {
     }
 
     hud.classList.remove('hidden');
+    const palette = this.getThemePalette();
     const z = this.hoveredElement.number || this.hoveredElement.atomic_number;
-    const catColor = window.app ? window.app.getCategoryColor(this.hoveredElement.category) : '#00f3ff';
+    const catColor = window.app ? window.app.getCategoryColor(this.hoveredElement.category) : palette.accent;
 
     hud.innerHTML = `
       <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <div style="width: 44px; height: 44px; background: rgba(0,0,0,0.5); border: 2px solid ${catColor}; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: #fff;">
+        <div style="width: 44px; height: 44px; background: var(--bg-tertiary); border: 2px solid ${catColor}; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">
           ${this.hoveredElement.symbol}
         </div>
         <div>
-          <div style="font-weight: 700; font-size: 0.95rem; color: #fff;">${this.hoveredElement.name} (#${z})</div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">${this.hoveredElement.name} (#${z})</div>
           <div style="font-size: 0.75rem; color: ${catColor}; font-weight: 600;">${this.hoveredElement.category || 'Element'}</div>
         </div>
       </div>
-      <div style="margin-top: 0.5rem; font-size: 0.75rem; color: #94a3b8; display: flex; justify-content: space-between;">
+      <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary); display: flex; justify-content: space-between;">
         <span>Mass: ${parseFloat(this.hoveredElement.atomic_mass || this.hoveredElement.mass || 0).toFixed(2)} u</span>
         <span>Click to inspect</span>
       </div>
@@ -207,11 +303,12 @@ class PeriodicView3D {
     const rect = this.canvas.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
+    const palette = this.getThemePalette();
 
     this.ctx.clearRect(0, 0, width, height);
 
     if (!this.elements.length) {
-      this.ctx.fillStyle = '#64748b';
+      this.ctx.fillStyle = palette.textSecondary;
       this.ctx.font = '14px Inter, sans-serif';
       this.ctx.textAlign = 'center';
       this.ctx.fillText('Loading 3D Elemental System...', width / 2, height / 2);
@@ -303,15 +400,16 @@ class PeriodicView3D {
           this.ctx.lineTo(pt.sx, pt.sy);
         }
       }
-      this.ctx.strokeStyle = 'rgba(0, 243, 255, 0.12)';
-      this.ctx.lineWidth = 1.5;
+      this.ctx.strokeStyle = palette.helixStroke;
+      this.ctx.lineWidth = palette.isLight ? 1.75 : 1.5;
       this.ctx.stroke();
     }
 
     // Render 3D Element Cards
     for (const pt of pointsToRender) {
       const isHovered = this.hoveredElement === pt.element;
-      const catColor = window.app ? window.app.getCategoryColor(pt.element.category) : '#00f3ff';
+      const rawCatColor = window.app ? window.app.getCategoryColor(pt.element.category) : palette.accent;
+      const catColor = this.resolveCanvasColor(rawCatColor, palette.accent);
       const cardW = Math.max(16, 42 * pt.scale);
       const cardH = Math.max(20, 52 * pt.scale);
 
@@ -321,12 +419,18 @@ class PeriodicView3D {
       this.ctx.save();
       this.ctx.translate(pt.sx, pt.sy);
 
+      if (isHovered) {
+        this.ctx.shadowColor = palette.accent;
+        this.ctx.shadowBlur = palette.isLight ? 10 : 15;
+      } else if (palette.cardShadow) {
+        this.ctx.shadowColor = palette.cardShadow;
+        this.ctx.shadowBlur = 6;
+      }
+
       // Card Background
-      this.ctx.fillStyle = isHovered
-        ? 'rgba(0, 243, 255, 0.4)'
-        : `rgba(12, 18, 32, ${alpha * 0.85})`;
-      this.ctx.strokeStyle = isHovered ? '#00f3ff' : catColor;
-      this.ctx.lineWidth = isHovered ? 2.5 : 1;
+      this.ctx.fillStyle = isHovered ? palette.cardHoverBg : palette.cardBg(alpha);
+      this.ctx.strokeStyle = isHovered ? palette.accent : catColor;
+      this.ctx.lineWidth = isHovered ? 2.5 : (palette.isLight ? 1.4 : 1);
 
       const r = 4 * pt.scale;
       this.ctx.beginPath();
@@ -334,21 +438,19 @@ class PeriodicView3D {
       this.ctx.fill();
       this.ctx.stroke();
 
-      if (isHovered) {
-        this.ctx.shadowColor = '#00f3ff';
-        this.ctx.shadowBlur = 15;
-      }
+      // Reset shadow before drawing crisp card typography
+      this.ctx.shadowBlur = 0;
 
       // Card Content (scale dependent for performance and clarity)
       if (pt.scale > 0.45) {
         // Atomic Number
-        this.ctx.fillStyle = isHovered ? '#fff' : 'rgba(148, 163, 184, 0.8)';
+        this.ctx.fillStyle = isHovered ? palette.cardNumberHover : palette.cardNumber;
         this.ctx.font = `${Math.round(8 * pt.scale)}px "JetBrains Mono", monospace`;
         this.ctx.textAlign = 'left';
         this.ctx.fillText(pt.element.number || pt.zNum, -cardW / 2 + 4 * pt.scale, -cardH / 2 + 10 * pt.scale);
 
         // Symbol
-        this.ctx.fillStyle = isHovered ? '#ffffff' : '#f0f6fc';
+        this.ctx.fillStyle = isHovered ? palette.cardSymbolHover : palette.cardSymbol;
         this.ctx.font = `bold ${Math.round(16 * pt.scale)}px "JetBrains Mono", monospace`;
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
@@ -356,13 +458,13 @@ class PeriodicView3D {
 
         // Name
         if (pt.scale > 0.7) {
-          this.ctx.fillStyle = 'rgba(148, 163, 184, 0.9)';
+          this.ctx.fillStyle = palette.cardName;
           this.ctx.font = `${Math.round(7 * pt.scale)}px Inter, sans-serif`;
           this.ctx.fillText(pt.element.name, 0, cardH / 2 - 6 * pt.scale);
         }
       } else {
         // Mini dot / small symbol
-        this.ctx.fillStyle = '#ffffff';
+        this.ctx.fillStyle = palette.miniSymbol;
         this.ctx.font = `bold ${Math.max(8, Math.round(11 * pt.scale))}px "JetBrains Mono", monospace`;
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
@@ -519,6 +621,7 @@ class PeriodicView3D {
   renderVSEPR(cx, cy, fov) {
     const data = this.getVseprData();
     const ctx = this.ctx;
+    const palette = this.getThemePalette();
     const projectedAtoms = [];
 
     // Project atoms
@@ -554,12 +657,23 @@ class PeriodicView3D {
       const a = projectedAtoms.find(p => p.idx === i);
       const b = projectedAtoms.find(p => p.idx === j);
       if (a && b) {
+        const bondWidth = Math.max(3, 6 * ((a.scale + b.scale) / 2));
+        ctx.save();
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
         ctx.lineTo(b.sx, b.sy);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-        ctx.lineWidth = Math.max(3, 6 * ((a.scale + b.scale) / 2));
+        ctx.strokeStyle = palette.bondStroke;
+        ctx.lineWidth = bondWidth;
         ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = palette.bondHighlight;
+        ctx.lineWidth = Math.max(1, bondWidth * 0.35);
+        ctx.stroke();
+        ctx.restore();
       }
     });
 
@@ -569,6 +683,8 @@ class PeriodicView3D {
     // Draw 3D Shaded Spheres
     projectedAtoms.forEach(pt => {
       const r = Math.max(8, pt.radius);
+      const isHydrogen = pt.atom.sym === 'H';
+      const baseColor = isHydrogen ? palette.hydrogenColor : pt.atom.color;
       ctx.save();
       ctx.beginPath();
       ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
@@ -583,13 +699,19 @@ class PeriodicView3D {
         r
       );
       grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.35, pt.atom.color);
-      grad.addColorStop(1, '#000000');
+      grad.addColorStop(0.35, baseColor);
+      grad.addColorStop(1, palette.isLight && isHydrogen ? '#64748b' : '#000000');
       ctx.fillStyle = grad;
       ctx.fill();
 
+      if (isHydrogen && palette.hydrogenRim) {
+        ctx.strokeStyle = palette.hydrogenRim;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
       // Atom symbol label inside sphere
-      ctx.fillStyle = pt.atom.sym === 'H' ? '#070a12' : '#ffffff';
+      ctx.fillStyle = isHydrogen ? '#0f172a' : '#ffffff';
       ctx.font = `bold ${Math.max(8, Math.round(r * 0.75))}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -599,24 +721,29 @@ class PeriodicView3D {
 
     // VSEPR Geometry HUD Overlay
     ctx.save();
-    ctx.fillStyle = 'rgba(12, 18, 32, 0.85)';
-    ctx.strokeStyle = 'rgba(0, 243, 255, 0.4)';
+    if (palette.hudShadow) {
+      ctx.shadowColor = palette.hudShadow;
+      ctx.shadowBlur = 12;
+    }
+    ctx.fillStyle = palette.hudBg;
+    ctx.strokeStyle = palette.hudBorder;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(16, 60, 240, 95, [8]);
     ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.stroke();
 
-    ctx.fillStyle = '#00f3ff';
+    ctx.fillStyle = palette.accent;
     ctx.font = 'bold 14px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`${data.name} (${data.formula})`, 28, 84);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = palette.hudText;
     ctx.font = '11px Inter, sans-serif';
     ctx.fillText(`Shape: ${data.shape}`, 28, 106);
 
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.9)';
+    ctx.fillStyle = palette.hudSubtext;
     ctx.fillText(`Bond Angle: ${data.angle}`, 28, 126);
     ctx.fillText('Drag to orbit | Wheel to zoom', 28, 142);
     ctx.restore();
