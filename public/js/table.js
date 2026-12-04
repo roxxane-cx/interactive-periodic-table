@@ -19,6 +19,57 @@ class PeriodicTable {
     this.initControls();
   }
 
+  isLightTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'academic-light';
+  }
+
+  getCssVar(name, fallback = '') {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  withAlpha(color, alpha) {
+    const c = (color || '').trim();
+    if (c.startsWith('#')) {
+      let hex = c.slice(1);
+      if (hex.length === 3) hex = hex.split('').map(ch => ch + ch).join('');
+      if (hex.length === 6) {
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+    }
+    const rgbMatch = c.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    if (rgbMatch) {
+      return `rgba(${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}, ${alpha})`;
+    }
+    return c;
+  }
+
+  resolveCssColor(color, fallback = '#00f3ff') {
+    const c = (color || '').trim();
+    const match = c.match(/^var\((--[^,)]+)(?:,\s*([^)]+))?\)$/);
+    if (match) {
+      const resolved = this.getCssVar(match[1], match[2] ? match[2].trim() : fallback);
+      return resolved || fallback;
+    }
+    return c || fallback;
+  }
+
+  refreshTheme() {
+    this.updateTemperature(this.currentTempK);
+    if (this.activeHeatmap && this.activeHeatmap !== 'none') {
+      this.setHeatmap(this.activeHeatmap);
+    }
+    if (this.scatterCtx && this.scatterCanvas) {
+      this.renderScatterPlot();
+    }
+    if (this.radarCtx && this.radarCanvas) {
+      this.renderRadarAndTable();
+    }
+  }
+
   setElements(elements) {
     this.elements = elements || [];
     this.elementsMap.clear();
@@ -236,6 +287,14 @@ class PeriodicTable {
   }
 
   getPhaseColor(state) {
+    if (this.isLightTheme()) {
+      switch (state) {
+        case 'solid': return 'var(--accent-blue, #2563eb)';
+        case 'liquid': return 'var(--accent-cyan, #0284c7)';
+        case 'gas': return 'var(--accent-purple, #7c3aed)';
+        default: return 'var(--cat-unknown, #64748b)';
+      }
+    }
     switch (state) {
       case 'solid': return '#60a5fa'; // Ice blue
       case 'liquid': return '#00f3ff'; // Flowing cyan
@@ -390,9 +449,31 @@ class PeriodicTable {
   }
 
   interpolateHeatmapColor(norm) {
-    // 0 = Dark Blue, 0.33 = Cyan, 0.66 = Amber/Yellow, 1.0 = Hot Red/Pink
     const t = Math.max(0, Math.min(1, norm));
     let r, g, b;
+
+    if (this.isLightTheme()) {
+      // Light theme: Soft Blue -> Teal -> Amber -> Rose with lower alpha for dark text legibility
+      if (t < 0.33) {
+        const sub = t / 0.33;
+        r = Math.round(59 + sub * (6 - 59));
+        g = Math.round(130 + sub * (182 - 130));
+        b = Math.round(246 + sub * (212 - 246));
+      } else if (t < 0.66) {
+        const sub = (t - 0.33) / 0.33;
+        r = Math.round(6 + sub * (245 - 6));
+        g = Math.round(182 + sub * (158 - 182));
+        b = Math.round(212 + sub * (11 - 212));
+      } else {
+        const sub = (t - 0.66) / 0.34;
+        r = Math.round(245 + sub * (225 - 245));
+        g = Math.round(158 + sub * (29 - 158));
+        b = Math.round(11 + sub * (72 - 11));
+      }
+      return `rgba(${r}, ${g}, ${b}, 0.26)`;
+    }
+
+    // 0 = Dark Blue, 0.33 = Cyan, 0.66 = Amber/Yellow, 1.0 = Hot Red/Pink
     if (t < 0.33) {
       const sub = t / 0.33;
       r = Math.round(15 + sub * (0 - 15));
@@ -548,7 +629,7 @@ class PeriodicTable {
 
   createCard(el, row, col) {
     const z = el.number || el.atomic_number;
-    const catColor = window.app ? window.app.getCategoryColor(el.category) : '#00f3ff';
+    const catColor = window.app ? window.app.getCategoryColor(el.category) : 'var(--accent-cyan, #00f3ff)';
     const mass = parseFloat(el.atomic_mass || el.mass || 0).toFixed(2);
 
     const card = document.createElement('div');
@@ -564,7 +645,7 @@ class PeriodicTable {
     card.innerHTML = `
       <div class="card-top">
         <span class="card-num">${z}</span>
-        <span class="card-state-icon" style="background: #60a5fa;" title="State at 298K"></span>
+        <span class="card-state-icon" style="background: ${this.getPhaseColor('solid')};" title="State at 298K"></span>
       </div>
       <div class="card-sym">${el.symbol}</div>
       <div class="card-bottom">
@@ -722,14 +803,22 @@ class PeriodicTable {
       { start: 87, end: 118, num: 7 }
     ];
 
+    const isLight = this.isLightTheme();
+    const accentCyan = this.getCssVar('--accent-cyan', isLight ? '#0284c7' : '#00f3ff');
+    const textSecondary = this.getCssVar('--text-secondary', isLight ? '#475569' : '#94a3b8');
+    const textPrimary = this.getCssVar('--text-primary', isLight ? '#0f172a' : '#f0f6fc');
+    const bgPrimary = this.getCssVar('--bg-primary', isLight ? '#f8fafc' : '#070a12');
+
     periods.forEach((prd, idx) => {
       const x1 = padLeft + ((prd.start - 1) / 117) * plotW;
       const x2 = padLeft + ((prd.end - 1) / 117) * plotW;
-      ctx.fillStyle = idx % 2 === 0 ? 'rgba(0, 243, 255, 0.03)' : 'rgba(255, 255, 255, 0.015)';
+      ctx.fillStyle = idx % 2 === 0
+        ? this.withAlpha(accentCyan, isLight ? 0.06 : 0.03)
+        : (isLight ? 'rgba(15, 23, 42, 0.03)' : 'rgba(255, 255, 255, 0.015)');
       ctx.fillRect(x1, padTop, x2 - x1, plotH);
 
       // Period label at bottom
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
+      ctx.fillStyle = isLight ? this.withAlpha(textSecondary, 0.85) : 'rgba(148, 163, 184, 0.4)';
       ctx.font = '10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`P${prd.num}`, (x1 + x2) / 2, padTop + plotH + 16);
@@ -757,9 +846,9 @@ class PeriodicTable {
     }
 
     // Gridlines (4 horizontal)
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 1;
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+    ctx.fillStyle = isLight ? this.withAlpha(textSecondary, 0.9) : 'rgba(148, 163, 184, 0.7)';
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
 
@@ -775,7 +864,7 @@ class PeriodicTable {
     }
 
     // X Axis line
-    ctx.strokeStyle = 'rgba(0, 243, 255, 0.3)';
+    ctx.strokeStyle = this.withAlpha(accentCyan, isLight ? 0.55 : 0.3);
     ctx.beginPath();
     ctx.moveTo(padLeft, padTop + plotH);
     ctx.lineTo(padLeft + plotW, padTop + plotH);
@@ -801,28 +890,30 @@ class PeriodicTable {
           ctx.lineTo(x, y);
         }
       });
-      ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
+      ctx.strokeStyle = this.withAlpha(accentCyan, isLight ? 0.65 : 0.35);
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       // Draw point markers
       validPts.forEach(pt => {
         const isHovered = this.scatterHoveredZ === pt.z;
-        const catColor = window.app ? window.app.getCategoryColor(pt.el.category) : '#00f3ff';
+        const catColor = window.app
+          ? this.resolveCssColor(window.app.getCategoryColor(pt.el.category), accentCyan)
+          : accentCyan;
         const r = isHovered ? 6.5 : 3.5;
 
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = isHovered ? '#ffffff' : catColor;
+        ctx.fillStyle = isHovered ? (isLight ? textPrimary : '#ffffff') : catColor;
         ctx.fill();
-        ctx.strokeStyle = isHovered ? '#00f3ff' : '#070a12';
+        ctx.strokeStyle = isHovered ? accentCyan : bgPrimary;
         ctx.lineWidth = isHovered ? 2.5 : 1;
         ctx.stroke();
       });
     }
 
     // X-Axis Title
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+    ctx.fillStyle = isLight ? this.withAlpha(textSecondary, 0.9) : 'rgba(148, 163, 184, 0.7)';
     ctx.font = '11px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('Atomic Number (Z = 1 to 118)', padLeft + plotW / 2, padTop + plotH + 32);
@@ -941,6 +1032,11 @@ class PeriodicTable {
     ];
 
     const count = axes.length;
+    const isLight = this.isLightTheme();
+    const textSecondary = this.getCssVar('--text-secondary', isLight ? '#475569' : '#94a3b8');
+    const c1 = this.getCssVar('--accent-cyan', isLight ? '#0284c7' : '#00f3ff');
+    const c2 = this.getCssVar('--accent-rose', isLight ? '#e11d48' : '#ff2a6d');
+    const c3 = this.getCssVar('--accent-amber', isLight ? '#d97706' : '#ffb800');
 
     // Draw concentric 5-gons
     for (let level = 1; level <= 4; level++) {
@@ -954,7 +1050,7 @@ class PeriodicTable {
         else ctx.lineTo(x, y);
       }
       ctx.closePath();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.08)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -967,13 +1063,13 @@ class PeriodicTable {
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(x, y);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(255, 255, 255, 0.12)';
       ctx.stroke();
 
       // Axis label
       const lx = cx + Math.cos(angle) * (maxR + 18);
       const ly = cy + Math.sin(angle) * (maxR + 18);
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.8)';
+      ctx.fillStyle = isLight ? this.withAlpha(textSecondary, 0.95) : 'rgba(148, 163, 184, 0.8)';
       ctx.font = '10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -982,9 +1078,9 @@ class PeriodicTable {
 
     // Draw element polygons
     const colors = [
-      { fill: 'rgba(0, 243, 255, 0.25)', stroke: '#00f3ff' },
-      { fill: 'rgba(255, 42, 109, 0.25)', stroke: '#ff2a6d' },
-      { fill: 'rgba(255, 184, 0, 0.25)', stroke: '#ffb800' }
+      { fill: this.withAlpha(c1, isLight ? 0.2 : 0.25), stroke: c1 },
+      { fill: this.withAlpha(c2, isLight ? 0.2 : 0.25), stroke: c2 },
+      { fill: this.withAlpha(c3, isLight ? 0.2 : 0.25), stroke: c3 }
     ];
 
     elements.forEach((el, elIdx) => {

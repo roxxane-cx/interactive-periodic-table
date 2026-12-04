@@ -21,6 +21,7 @@ class AlchemistLab {
     this.deltaTK = 0.0;
     this.currentPH = 7.0;
     this.indicator = 'universal';
+    this.lastCompound = null;
 
     this.stockReagents = [
       { formula: 'HCl', name: 'Hydrochloric Acid', type: 'acid', pH: 1.0, elements: { H: 1, Cl: 1 } },
@@ -37,6 +38,19 @@ class AlchemistLab {
     ];
 
     this.initEvents();
+  }
+
+  isLightTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'academic-light';
+  }
+
+  refreshTheme() {
+    this.renderShelf();
+    this.updateBeakerUI();
+    const prec = document.getElementById('beaker-precipitate');
+    if (this.lastCompound && prec && prec.style.height && prec.style.height !== '0%') {
+      this.applyPrecipitateStyle(this.lastCompound);
+    }
   }
 
   setElements(elements) {
@@ -136,7 +150,7 @@ class AlchemistLab {
         btn.style.padding = '4px 8px';
         btn.title = `Add ${reagent.name} (${reagent.formula}) to crucible`;
         btn.innerHTML = `
-          <span class="sym" style="font-size: 0.85rem; color: ${reagent.type === 'acid' ? '#ff2a6d' : reagent.type === 'base' ? '#00f3ff' : '#ffe600'}">${reagent.formula}</span>
+          <span class="sym" style="font-size: 0.85rem; color: ${reagent.type === 'acid' ? 'var(--accent-rose)' : reagent.type === 'base' ? 'var(--accent-cyan)' : 'var(--accent-amber)'}">${reagent.formula}</span>
           <span style="font-size: 0.65rem; color: var(--text-muted); display: block;">${reagent.name}</span>
         `;
         btn.addEventListener('click', () => {
@@ -160,7 +174,7 @@ class AlchemistLab {
 
     filtered.forEach(el => {
       const z = el.number || el.atomic_number;
-      const catColor = window.app ? window.app.getCategoryColor(el.category) : '#00f3ff';
+      const catColor = window.app ? window.app.getCategoryColor(el.category) : 'var(--accent-cyan, #00f3ff)';
       const btn = document.createElement('div');
       btn.className = 'shelf-element-btn';
       btn.title = `Add ${el.name} to beaker`;
@@ -212,6 +226,7 @@ class AlchemistLab {
   clearBeaker() {
     if (this.beaker.size === 0) return;
     this.beaker.clear();
+    this.lastCompound = null;
     window.soundSynth?.playBeakerClear();
     this.updateBeakerUI();
     this.logReaction('[STANDBY] Crucible cleared. Ready for new reactants.');
@@ -330,7 +345,11 @@ class AlchemistLab {
     const ind = this.indicator || 'universal';
 
     if (ind === 'phenolphthalein') {
-      if (ph < 8.2) return 'linear-gradient(180deg, rgba(200, 230, 255, 0.35), rgba(150, 200, 255, 0.5))';
+      if (ph < 8.2) {
+        return this.isLightTheme()
+          ? 'linear-gradient(180deg, rgba(147, 197, 253, 0.45), rgba(96, 165, 250, 0.6))'
+          : 'linear-gradient(180deg, rgba(200, 230, 255, 0.35), rgba(150, 200, 255, 0.5))';
+      }
       return 'linear-gradient(180deg, #ff007f, #d6006c)';
     }
 
@@ -369,7 +388,8 @@ class AlchemistLab {
       const t = this.currentTempK.toFixed(1);
       const dt = this.deltaTK.toFixed(1);
       const sign = this.deltaTK >= 0 ? '+' : '';
-      tempVal.innerHTML = `${t} K <span id="lab-temp-delta" style="font-size: 0.7rem; color: ${this.deltaTK > 0 ? '#ff5e57' : this.deltaTK < 0 ? '#60a5fa' : 'var(--text-muted)'};">(ΔT ${sign}${dt} K)</span>`;
+      const deltaColor = this.deltaTK > 0 ? 'var(--accent-rose)' : this.deltaTK < 0 ? 'var(--accent-blue)' : 'var(--text-muted)';
+      tempVal.innerHTML = `${t} K <span id="lab-temp-delta" style="font-size: 0.7rem; color: ${deltaColor};">(ΔT ${sign}${dt} K)</span>`;
     }
 
     if (steamEl) {
@@ -481,27 +501,43 @@ class AlchemistLab {
     const dT = apiData.temperatureChangeKelvin || 18.5;
     this.deltaTK = dT;
     this.currentTempK = 298.15 + this.deltaTK;
+    this.lastCompound = comp;
     this.updateInstrumentsUI();
 
+    if (this.applyPrecipitateStyle(comp)) {
+      window.soundSynth?.playPrecipitate();
+    }
+  }
+
+  applyPrecipitateStyle(comp) {
     // Precipitate check
     const prec = document.getElementById('beaker-precipitate');
-    if (!prec) return;
+    if (!prec || !comp) return false;
 
+    const isLight = this.isLightTheme();
     const f = (comp.formula || '').toUpperCase();
     let precColor = null;
-    if (f.includes('AGCL') || f.includes('BASO4') || f.includes('CACO3')) precColor = '#ffffff';
-    else if (f.includes('PBI2')) precColor = '#ffcc00';
-    else if (f.includes('CU(OH)2') || f.includes('CU')) precColor = '#00d2d3';
-    else if (f.includes('FE(OH)3') || f.includes('FE2O3')) precColor = '#c0392b';
+    if (f.includes('AGCL') || f.includes('BASO4') || f.includes('CACO3')) {
+      precColor = isLight ? 'linear-gradient(180deg, #e2e8f0, #cbd5e1)' : '#ffffff';
+    } else if (f.includes('PBI2')) {
+      precColor = isLight ? '#eab308' : '#ffcc00';
+    } else if (f.includes('CU(OH)2') || f.includes('CU')) {
+      precColor = isLight ? '#0891b2' : '#00d2d3';
+    } else if (f.includes('FE(OH)3') || f.includes('FE2O3')) {
+      precColor = '#c0392b';
+    }
 
     if (precColor) {
       prec.style.height = '28%';
       prec.style.background = precColor;
+      prec.style.borderTop = isLight ? '1px solid rgba(15, 23, 42, 0.18)' : 'none';
       prec.classList.add('anim-precipitate');
-      window.soundSynth?.playPrecipitate();
+      return true;
     } else {
       prec.style.height = '0%';
+      prec.style.borderTop = 'none';
       prec.classList.remove('anim-precipitate');
+      return false;
     }
   }
 

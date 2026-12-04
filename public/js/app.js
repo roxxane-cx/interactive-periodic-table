@@ -9,7 +9,11 @@ class AppCoordinator {
     this.elements = [];
     this.compounds = [];
     this.activeTab = 'grid';
-    this.theme = localStorage.getItem('periodic_theme') || 'cyber-dark';
+    this.theme = this.normalizeTheme(
+      localStorage.getItem('periodic_theme') ||
+      document.documentElement.getAttribute('data-theme') ||
+      'cyber-dark'
+    );
 
     // Sub-modules
     this.table = null;
@@ -27,8 +31,43 @@ class AppCoordinator {
     this.fetchData();
   }
 
+  normalizeTheme(theme) {
+    const val = String(theme || '').trim().toLowerCase();
+    if (val === 'light' || val === 'academic-light') return 'academic-light';
+    if (val === 'synth' || val === 'synthwave') return 'synthwave';
+    if (val === 'dark' || val === 'cyber' || val === 'cyber-dark') return 'cyber-dark';
+    return 'cyber-dark';
+  }
+
+  getThemeMetadata(theme = this.theme) {
+    const normalized = this.normalizeTheme(theme);
+    const metaMap = {
+      'cyber-dark': {
+        label: 'Cyber',
+        title: 'Theme: Cyber Dark — Switch to Light (T)',
+        aria: 'Current theme: Cyber Dark. Click to switch to Academic Light',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+      },
+      'academic-light': {
+        label: 'Light',
+        title: 'Theme: Academic Light — Switch to Synth (T)',
+        aria: 'Current theme: Academic Light. Click to switch to Synthwave',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`
+      },
+      'synthwave': {
+        label: 'Synth',
+        title: 'Theme: Synthwave — Switch to Cyber (T)',
+        aria: 'Current theme: Synthwave. Click to switch to Cyber Dark',
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
+      }
+    };
+    return metaMap[normalized];
+  }
+
   initTheme() {
+    this.theme = this.normalizeTheme(this.theme);
     document.documentElement.setAttribute('data-theme', this.theme);
+    this.updateThemeButtonUI();
 
     const btnTheme = document.getElementById('btn-theme-toggle');
     if (btnTheme) {
@@ -55,17 +94,50 @@ class AppCoordinator {
     }
   }
 
-  cycleTheme() {
-    const themes = ['cyber-dark', 'academic-light', 'synthwave'];
-    const nextIdx = (themes.indexOf(this.theme) + 1) % themes.length;
-    this.theme = themes[nextIdx];
+  setTheme(theme) {
+    this.theme = this.normalizeTheme(theme);
     document.documentElement.setAttribute('data-theme', this.theme);
     localStorage.setItem('periodic_theme', this.theme);
-    window.soundSynth?.playClick();
+    this.updateThemeButtonUI();
+    this.refreshThemeViews();
+    return this.theme;
+  }
 
-    // Trigger redraw for 3D and Bohr canvases with new palette
+  cycleTheme() {
+    const themes = ['cyber-dark', 'academic-light', 'synthwave'];
+    const current = this.normalizeTheme(this.theme);
+    const nextIdx = (themes.indexOf(current) + 1) % themes.length;
+    this.setTheme(themes[nextIdx]);
+    window.soundSynth?.playClick();
+  }
+
+  refreshThemeViews() {
+    // Trigger redraw for all theme-sensitive views and canvases
     this.view3d?.render();
     this.atom?.render();
+    this.atom?.renderSpectra?.();
+    this.atom?.renderAufbau?.();
+    this.table?.refreshTheme?.();
+    this.lab?.refreshTheme?.();
+  }
+
+  updateThemeButtonUI() {
+    const btn = document.getElementById('btn-theme-toggle');
+    if (!btn) return;
+    const meta = this.getThemeMetadata(this.theme);
+    const iconEl = document.getElementById('theme-icon');
+    const labelEl = document.getElementById('theme-label');
+
+    if (iconEl && labelEl) {
+      iconEl.innerHTML = meta.icon;
+      labelEl.textContent = meta.label;
+    } else {
+      btn.innerHTML = `<span id="theme-icon" class="theme-icon" aria-hidden="true">${meta.icon}</span><span id="theme-label" class="theme-label">${meta.label}</span>`;
+    }
+
+    btn.title = meta.title;
+    btn.setAttribute('aria-label', meta.aria);
+    btn.dataset.themeActive = this.theme;
   }
 
   updateSoundButtonUI() {
@@ -616,7 +688,7 @@ class AppCoordinator {
   }
 
   getCategoryColor(category) {
-    if (!category) return '#8395a7';
+    if (!category) return 'var(--cat-unknown)';
     const cat = category.toLowerCase();
     if (cat.includes('alkali metal')) return 'var(--cat-alkali)';
     if (cat.includes('alkaline earth')) return 'var(--cat-alkaline)';
